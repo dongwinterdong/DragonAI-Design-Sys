@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Components · Cards</title><link rel="stylesheet" href="_base.css"><style>
+.grid { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.c { background: var(--da-paper); border: 1px solid var(--da-line); padding: 22px 20px 18px; position: relative; }
+.c .num { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-red-600); letter-spacing: 0.2em; font-weight: 500; }
+.c h4 { font-family: var(--da-font-serif); font-weight: 700; font-size: 22px; margin: 16px 0 8px; line-height: 1.15; letter-spacing: -0.01em; color: var(--da-ink); }
+.c p { font-family: var(--da-font-han); font-size: 13px; line-height: 1.6; color: var(--da-ink-2); margin: 0 0 14px; }
+.c .meta { font-family: var(--da-font-mono); font-size: 9.5px; color: var(--da-ink-3); letter-spacing: 0.1em; text-transform: uppercase; padding-top: 10px; border-top: 1px solid var(--da-line); display:flex; justify-content: space-between; }
+.c.featured { background: var(--da-red-600); color: #FAF7F2; }
+.c.featured h4 { color: #FAF7F2; }
+.c.featured p { color: rgba(250,247,242,0.85); }
+.c.featured .meta { color: rgba(250,247,242,0.5); border-color: rgba(250,247,242,0.14); }
+.c.featured .num { color: var(--da-orange-400); }
+.c.featured::before { content:""; position:absolute; left: 20px; top: 0; width: 32px; height: 3px; background: var(--da-red-600); }
+.c.outline { background: transparent; }
+.c.split { padding: 0; display:flex; }
+.c.split .l { flex: 1; padding: 22px 20px; border-right: 1px solid var(--da-line); }
+.c.split .r { width: 110px; background: linear-gradient(180deg, #FBEFEE, #FAF7F2); display:flex; align-items:center; justify-content:center; font-family: var(--da-font-serif); font-weight:900; font-size:42px; color: var(--da-red-600); }
+.c.split .l h4 { font-size: 18px; margin-top: 0; }
+.c.split .l p { font-size: 12.5px; }
+.c.split .l .meta { padding-top: 8px; }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left"><span class="eyebrow">CARDS · 卡片</span></div>
+  <span class="coord">4 VARIANTS · 1 PX LINE</span>
+</div>
+<div class="grid">
+  <div class="c"><span class="num">01 / 03</span><h4>智能排程 Agent</h4><p>对接 MES 排程系统,基于订单与设备状态自动生成最优排程。</p><div class="meta"><span>制造业</span><span>v 1.4</span></div></div>
+  <div class="c featured"><span class="num">02 / 03</span><h4>风控审核 Agent</h4><p>毫秒级风险拦截,适配核心交易系统,完全可解释推理。</p><div class="meta"><span>金融业</span><span>v 2.1</span></div></div>
+  <div class="c outline"><span class="num">03 / 03</span><h4>能耗调度 Agent</h4><p>电力 / 燃气 / 蒸汽多源调度,峰谷电价感知,降本 18%。</p><div class="meta"><span>能源业</span><span>v 1.0</span></div></div>
+  <div class="c split"><div class="l"><span class="num">FEATURE</span><h4>合同审阅</h4><p>条款比对 + 风险高亮,30 秒完成。</p><div class="meta"><span>法务</span></div></div><div class="r">合</div></div>
+</div>
+<div class="foot"><span>NUM EYEBROW · SERIF TITLE · HAN BODY</span><span>STACK 16 / 8 / 14</span></div>
+</div></body></html>

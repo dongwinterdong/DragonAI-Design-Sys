@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Tech · Marks</title><link rel="stylesheet" href="_base.css"><style>
+.spec { display:grid; grid-template-columns: 130px 1fr 110px; gap: 14px; align-items:center; padding: 12px 0; border-bottom: 1px solid var(--da-line); }
+.spec:last-child { border:0; }
+.k { font-family: var(--da-font-mono); font-size: 9.5px; color: var(--da-red-600); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; }
+.meta { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.06em; text-transform: uppercase; text-align: right; }
+.eyebrow-tech { font-family: var(--da-font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.18em; color: var(--da-red-600); text-transform: uppercase; display:inline-flex; align-items: center; gap:8px; }
+.eyebrow-tech::before { content:""; width:7px; height:7px; background: var(--da-red-600); transform: rotate(45deg); }
+.eyebrow-tech .sep { color: var(--da-ink-4); margin: 0 4px; font-weight: 400; }
+.code { font-family: var(--da-font-mono); font-size: 14px; color: var(--da-ink-1); }
+.code .red { color: var(--da-red-600); }
+.code .gray { color: var(--da-ink-3); }
+.coord-row { font-family: var(--da-font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--da-ink-3); }
+.coord-row b { color: var(--da-ink-1); font-weight: 500; }
+.lbl-solid { font-family: var(--da-font-mono); font-size: 11px; font-weight: 500; padding: 4px 10px; background: var(--da-red-600); color: #FAF7F2; display:inline-flex; align-items:center; gap: 6px; letter-spacing: 0.08em; }
+.lbl-solid::before { content:""; width: 5px; height: 5px; background: var(--da-orange-500); border-radius: 50%; }
+.lbl-out { font-family: var(--da-font-mono); font-size: 11px; font-weight: 500; padding: 4px 10px; border: 1px solid var(--da-ink-1); color: var(--da-ink-1); display:inline-block; letter-spacing: 0.08em; }
+.lbl-red { font-family: var(--da-font-mono); font-size: 11px; font-weight: 500; padding: 4px 10px; background: var(--da-red-600); color: #FAF7F2; display:inline-block; letter-spacing: 0.08em; }
+.divider-tick { position: relative; height: 14px; }
+.divider-tick .base { position: absolute; top: 7px; left: 0; right: 0; height: 1px; background: var(--da-line); }
+.divider-tick i { position: absolute; top: 4px; width: 1px; height: 7px; background: var(--da-red-600); }
+.divider-tick i.s { background: var(--da-ink-3); height: 5px; top: 5px; }
+.fingerprint { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-1); letter-spacing: 0.06em; }
+.fingerprint .dot { display:inline-block; width: 4px; height: 4px; background: var(--da-red-600); margin: 0 6px; vertical-align: 2px; }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left"><span class="eyebrow">TECH MARKS · 单字距 · 锐角标签</span></div>
+  <span class="coord">8 SPECIMENS</span>
+</div>
+<div class="spec"><span class="k">EYEBROW · TECH</span><span class="eyebrow-tech">SYS / 02 <span class="sep">·</span> RUNTIME</span><span class="meta">MONO · 0.18 EM</span></div>
+<div class="spec"><span class="k">CODE · INLINE</span><span class="code"><span class="gray">function </span><span class="red">deploy</span>(agent, env)</span><span class="meta">JETBRAINS · 14</span></div>
+<div class="spec"><span class="k">COORD · TAG</span><span class="coord-row"><b>1280×0720</b> · Q2.2026 · CN-BJ</span><span class="meta">META · 11</span></div>
+<div class="spec"><span class="k">LABEL · SOLID</span><span class="lbl-solid">LIVE · RUNNING</span><span class="meta">INK BG</span></div>
+<div class="spec"><span class="k">LABEL · OUTLINE</span><span class="lbl-out">PRIVATE BETA</span><span class="meta">OUTLINE</span></div>
+<div class="spec"><span class="k">LABEL · ACCENT</span><span class="lbl-red">DEPLOYED</span><span class="meta">RED-600</span></div>
+<div class="spec"><span class="k">DIVIDER · TICK</span>
+  <div class="divider-tick">
+    <div class="base"></div>
+    <i style="left:0"></i><i class="s" style="left:25%"></i><i style="left:50%"></i><i class="s" style="left:75%"></i><i style="left:100%"></i>
+  </div>
+  <span class="meta">MAJOR + MINOR</span>
+</div>
+<div class="spec"><span class="k">FINGERPRINT</span><span class="fingerprint">RUN_2026-04-26_8A3F<span class="dot"></span>SHA · 412 MS</span><span class="meta">RUN ID</span></div>
+<div class="foot"><span>PRECISION OVER PRETTY</span><span>MONO · ALL-CAPS</span></div>
+</div></body></html>

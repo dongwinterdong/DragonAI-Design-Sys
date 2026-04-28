@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Brand · Logo</title><link rel="stylesheet" href="_base.css"><style>
+.lockup {
+  background: var(--da-paper);
+  border: 1px solid var(--da-line);
+  padding: 32px 36px;
+  display: grid;
+  grid-template-columns: 140px 1px 1fr;
+  gap: 28px;
+  align-items: center;
+  position: relative;
+}
+.lockup::before, .lockup::after {
+  content:""; position: absolute; width: 8px; height: 8px;
+  border: 1px solid var(--da-red-600);
+}
+.lockup::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.lockup::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+.lockup .mark { position: relative; }
+.lockup .mark img { width: 140px; height: 140px; object-fit: contain; display: block; }
+.lockup .rule { width: 1px; height: 100%; background: var(--da-line); position: relative; }
+.lockup .rule::before, .lockup .rule::after {
+  content: ""; position: absolute; left: -2px; width: 5px; height: 5px;
+  background: var(--da-red-600); transform: rotate(45deg);
+}
+.lockup .rule::before { top: 12px; }
+.lockup .rule::after { bottom: 12px; }
+.lockup .word .zh {
+  font-family: var(--da-font-serif);
+  font-weight: 900;
+  font-size: 44px;
+  letter-spacing: 0.06em;
+  color: var(--da-ink);
+  line-height: 1.0;
+}
+.lockup .word .en {
+  font-family: Inter, sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.42em;
+  color: var(--da-red-600);
+  margin-top: 14px;
+}
+.lockup .word .bar {
+  width: 32px; height: 2px; background: var(--da-red-600); margin: 14px 0 12px;
+}
+.lockup .word .desc {
+  font-family: var(--da-font-han);
+  font-size: 12px;
+  color: var(--da-ink-3);
+  letter-spacing: 0.04em;
+}
+.coords {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 14px;
+  border: 1px solid var(--da-line);
+}
+.coords .c {
+  padding: 10px 12px;
+  border-right: 1px solid var(--da-line);
+  background: var(--da-bg);
+}
+.coords .c:last-child { border-right: 0; }
+.coords .c .k { font-family: var(--da-font-mono); font-size: 9px; letter-spacing: 0.16em; color: var(--da-ink-3); text-transform: uppercase; }
+.coords .c .v { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-1); margin-top: 4px; font-weight: 500; }
+.coords .c .v.red { color: var(--da-red-600); }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left">
+    <span class="eyebrow">PRIMARY LOCKUP · 主标识</span>
+  </div>
+  <span class="coord">MARK + WORDMARK · LOCK</span>
+</div>
+<div class="lockup">
+  <div class="mark"><img src="../assets/logo-dragonai-full.png" alt="DragonAI" /></div>
+  <div class="rule"></div>
+  <div class="word">
+    <div class="zh">烛龙智元</div>
+    <div class="en">DRAGONAI</div>
+    <div class="bar"></div>
+    <div class="desc">Vertical-industry AI agents · 垂直行业 Agent 平台</div>
+  </div>
+</div>
+<div class="coords">
+  <div class="c"><div class="k">MARK</div><div class="v">DRAGON · 烛龙</div></div>
+  <div class="c"><div class="k">WORD-ZH</div><div class="v">SERIF 900</div></div>
+  <div class="c"><div class="k">WORD-EN</div><div class="v red">INTER · 0.42 em</div></div>
+  <div class="c"><div class="k">RATIO</div><div class="v">1 : 1.4</div></div>
+</div>
+<div class="foot"><span>NEVER ROTATE · NEVER COLOR-SHIFT</span><span>EXPORT @ 1×, 2×, SVG</span></div>
+</div></body></html>

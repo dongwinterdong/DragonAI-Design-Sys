@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Tech · Patterns</title><link rel="stylesheet" href="_base.css"><style>
+.row { display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bx { aspect-ratio: 1.15/1; position: relative; overflow: hidden; border: 1px solid var(--da-line); background: var(--da-bg); }
+.lbl { position: absolute; bottom: 8px; left: 10px; font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.1em; text-transform: uppercase; background: rgba(250,247,242,0.9); padding: 2px 6px; }
+.num { position: absolute; top: 8px; left: 10px; font-family: var(--da-font-mono); font-size: 9px; color: var(--da-red-600); letter-spacing: 0.16em; font-weight:500; }
+
+/* 1 grid */
+.p1 { background-image:
+  linear-gradient(to right,  rgba(43,43,43,0.06) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(43,43,43,0.06) 1px, transparent 1px);
+  background-size: 22px 22px; }
+
+/* 2 grid + red wash */
+.p2 { background-image:
+  linear-gradient(to right,  rgba(43,43,43,0.06) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(43,43,43,0.06) 1px, transparent 1px),
+  radial-gradient(80% 70% at 78% 22%, rgba(168,32,26,0.22), transparent 55%);
+  background-size: 28px 28px, 28px 28px, auto; }
+
+/* 3 corner brackets */
+.p3 i { position:absolute; width: 16px; height: 16px; border: 1.5px solid var(--da-red-600); }
+.p3 i.tl { top:14px; left:14px; border-right:0; border-bottom:0; }
+.p3 i.tr { top:14px; right:14px; border-left:0; border-bottom:0; }
+.p3 i.bl { bottom:14px; left:14px; border-right:0; border-top:0; }
+.p3 i.br { bottom:14px; right:14px; border-left:0; border-top:0; }
+.p3 .c { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-1); letter-spacing: 0.18em; font-weight: 500; }
+
+/* 4 telemetry rule */
+.p4 { padding: 22px 18px; display:flex; flex-direction:column; gap: 16px; justify-content: center; }
+.rule { height: 1px; background: var(--da-line); position: relative; }
+.rule i { position: absolute; top: -3px; width: 1px; height: 7px; background: var(--da-ink-3); }
+.rule i.r { background: var(--da-red-600); height: 9px; top: -4px; }
+.rule .v { position: absolute; top: 8px; font-family: var(--da-font-mono); font-size: 8.5px; color: var(--da-ink-3); letter-spacing: 0.08em; transform: translateX(-50%); }
+
+/* 5 live signal */
+.p5 .dot { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:8px; height:8px; background: var(--da-red-600); border-radius:50%; z-index:2; }
+.p5 .ring { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:50%; }
+.p5 .r1 { width: 50px; height: 50px; border: 1px solid rgba(168,32,26,0.4); animation: pulse 2.4s ease-out infinite; }
+.p5 .r2 { width: 90px; height: 90px; border: 1px solid rgba(168,32,26,0.22); animation: pulse 2.4s ease-out infinite; animation-delay: 0.4s; }
+.p5 .r3 { width: 130px; height: 130px; border: 1px solid rgba(168,32,26,0.12); animation: pulse 2.4s ease-out infinite; animation-delay: 0.8s; }
+@keyframes pulse { 0% { opacity: 1; } 100% { opacity: 0.2; } }
+.p5 .crosshair { position:absolute; left:50%; top:50%; transform: translate(-50%,-50%); width: 160px; height: 160px; pointer-events: none; }
+.p5 .crosshair::before, .p5 .crosshair::after { content:""; position: absolute; background: var(--da-line); }
+.p5 .crosshair::before { top: 50%; left: 0; right: 0; height: 1px; }
+.p5 .crosshair::after { left: 50%; top: 0; bottom: 0; width: 1px; }
+
+/* 6 low-poly + trace */
+.p6 svg { position:absolute; inset:0; width:100%; height:100%; }
+
+/* 7 isobars / rings */
+.p7 svg { position:absolute; inset:0; width:100%; height:100%; }
+
+/* 8 stripe */
+.p8 { background: repeating-linear-gradient(135deg, var(--da-bg) 0 14px, var(--da-bg-2) 14px 15px); }
+.p8 .pin { position:absolute; left: 50%; top:50%; transform: translate(-50%,-50%); width: 40px; height: 40px; background: var(--da-red-600); display:flex; align-items:center; justify-content:center; color: #FAF7F2; font-family: var(--da-font-mono); font-size: 14px; font-weight: 500; }
+
+/* 9 dotted constellation */
+.p9 { background-image: radial-gradient(circle, rgba(43,43,43,0.18) 0.8px, transparent 0.8px); background-size: 12px 12px; }
+.p9 svg { position:absolute; inset:0; width:100%; height:100%; }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left"><span class="eyebrow">PATTERNS · 科技底纹</span></div>
+  <span class="coord">9 PRIMITIVES · LIGHT</span>
+</div>
+<div class="row">
+  <div class="bx p1"><span class="num">01</span><span class="lbl">GRID · 22 PX</span></div>
+  <div class="bx p2"><span class="num">02</span><span class="lbl">GRID + RED WASH</span></div>
+  <div class="bx p3"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="c">SCOPE / 04</div><span class="num">03</span><span class="lbl">CORNER BRACKETS</span></div>
+  <div class="bx p4">
+    <div class="rule"><i style="left:0"></i><i class="r" style="left:50%"></i><i style="left:100%"></i><span class="v" style="left:0">00:00</span><span class="v" style="left:50%">12:00</span><span class="v" style="left:100%">24:00</span></div>
+    <div class="rule"><i style="left:0"></i><i style="left:25%"></i><i style="left:75%"></i><i class="r" style="left:100%"></i></div>
+    <span class="num">04</span><span class="lbl">TELEMETRY RULE</span>
+  </div>
+  <div class="bx p5"><div class="crosshair"></div><div class="r3 ring"></div><div class="r2 ring"></div><div class="r1 ring"></div><div class="dot"></div><span class="num">05</span><span class="lbl">LIVE SIGNAL</span></div>
+  <div class="bx p6">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polygon points="0,0 65,0 32,42" fill="#A8201A" opacity="0.12"/>
+      <polygon points="65,0 100,0 100,55 32,42" fill="#A8201A" opacity="0.06"/>
+      <polygon points="100,55 100,100 50,100" fill="#E94E1B" opacity="0.10"/>
+      <polyline points="0,80 18,72 32,78 48,64 62,70 78,52 92,58 100,46" stroke="#A8201A" stroke-width="0.8" fill="none"/>
+      <circle cx="32" cy="78" r="1.5" fill="#A8201A"/>
+      <circle cx="78" cy="52" r="1.5" fill="#E94E1B"/>
+    </svg>
+    <span class="num">06</span><span class="lbl">LOW-POLY + TRACE</span>
+  </div>
+  <div class="bx p7">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <ellipse cx="50" cy="50" rx="48" ry="14" fill="none" stroke="#A8201A" stroke-width="0.6" opacity="0.5"/>
+      <ellipse cx="50" cy="50" rx="36" ry="22" fill="none" stroke="#A8201A" stroke-width="0.6" opacity="0.5" transform="rotate(40 50 50)"/>
+      <ellipse cx="50" cy="50" rx="22" ry="34" fill="none" stroke="#A8201A" stroke-width="0.6" opacity="0.5" transform="rotate(80 50 50)"/>
+      <circle cx="50" cy="50" r="3.5" fill="#A8201A"/>
+    </svg>
+    <span class="num">07</span><span class="lbl">ORBIT / FIELD</span>
+  </div>
+  <div class="bx p8"><div class="pin">↗</div><span class="num">08</span><span class="lbl">STRIPE WAYFIND</span></div>
+  <div class="bx p9">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <line x1="20" y1="30" x2="62" y2="58" stroke="#A8201A" stroke-width="0.5"/>
+      <line x1="62" y1="58" x2="80" y2="32" stroke="#A8201A" stroke-width="0.5"/>
+      <line x1="62" y1="58" x2="44" y2="80" stroke="#A8201A" stroke-width="0.5"/>
+      <circle cx="20" cy="30" r="1.6" fill="#A8201A"/>
+      <circle cx="62" cy="58" r="2.2" fill="#A8201A"/>
+      <circle cx="80" cy="32" r="1.6" fill="#E94E1B"/>
+      <circle cx="44" cy="80" r="1.6" fill="#A8201A"/>
+    </svg>
+    <span class="num">09</span><span class="lbl">CONSTELLATION</span>
+  </div>
+</div>
+<div class="foot"><span>ONE PER LAYOUT · NEVER STACKED</span><span>9 / 9 PRIMITIVES</span></div>
+</div></body></html>

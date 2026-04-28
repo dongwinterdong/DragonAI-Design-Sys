@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Iconography</title><link rel="stylesheet" href="_base.css"><script src="https://unpkg.com/lucide@latest"></script><style>
+.section-h { font-family: var(--da-font-mono); font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--da-red-600); margin: 4px 0 10px; font-weight: 500; display:flex; justify-content: space-between; align-items: baseline; }
+.section-h .meta { color: var(--da-ink-3); font-weight: 400; letter-spacing: 0.1em; }
+.row-i { display:grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.bx { aspect-ratio: 1/1; background: var(--da-paper); border: 1px solid var(--da-line); display:flex; align-items:center; justify-content:center; color: var(--da-ink-1); position: relative; }
+.bx i, .bx svg { width: 22px; height: 22px; stroke-width: 1.75; }
+.bx .nm { position: absolute; bottom: 4px; left: 0; right: 0; text-align:center; font-family: var(--da-font-mono); font-size: 7.5px; color: var(--da-ink-3); letter-spacing: 0.04em; text-transform: uppercase; }
+.bx.dom { background: var(--da-red-600); color: #FAF7F2; }
+.bx.dom .nm { color: rgba(250,247,242,0.7); }
+.sizes { display:flex; gap: 18px; align-items: end; padding: 14px 16px; background: var(--da-paper); border: 1px solid var(--da-line); margin-top: 14px; }
+.sizes .item { display:flex; flex-direction: column; align-items: center; gap: 6px; }
+.sizes .item .holder { display:flex; align-items: center; justify-content:center; }
+.sizes .item .lab { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.08em; }
+.sizes .item .ctx { font-family: var(--da-font-han); font-size: 11px; color: var(--da-ink-1); }
+.guides { margin-left: auto; display:flex; gap: 10px; align-items: center; font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.1em; text-transform: uppercase; }
+.guides .swatch { width: 12px; height: 12px; border: 1px solid var(--da-ink-1); }
+.guides .swatch.r { border-color: var(--da-red-600); }
+.guides .swatch.o { border-color: var(--da-orange-500); }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left"><span class="eyebrow">ICONOGRAPHY · 1.75 STROKE · LUCIDE</span></div>
+  <span class="coord">LINEAR · NO FILL</span>
+</div>
+<div class="section-h">SYSTEM · UI ICONS<span class="meta">currentColor</span></div>
+<div class="row-i">
+  <div class="bx"><i data-lucide="zap"></i><span class="nm">zap</span></div>
+  <div class="bx"><i data-lucide="bot"></i><span class="nm">bot</span></div>
+  <div class="bx"><i data-lucide="cpu"></i><span class="nm">cpu</span></div>
+  <div class="bx"><i data-lucide="brain-circuit"></i><span class="nm">brain</span></div>
+  <div class="bx"><i data-lucide="workflow"></i><span class="nm">workflow</span></div>
+  <div class="bx"><i data-lucide="git-branch"></i><span class="nm">branch</span></div>
+  <div class="bx"><i data-lucide="database"></i><span class="nm">database</span></div>
+  <div class="bx"><i data-lucide="terminal"></i><span class="nm">terminal</span></div>
+  <div class="bx"><i data-lucide="line-chart"></i><span class="nm">chart</span></div>
+  <div class="bx"><i data-lucide="search"></i><span class="nm">search</span></div>
+  <div class="bx"><i data-lucide="settings-2"></i><span class="nm">settings</span></div>
+  <div class="bx"><i data-lucide="shield-check"></i><span class="nm">shield</span></div>
+  <div class="bx"><i data-lucide="play"></i><span class="nm">play</span></div>
+  <div class="bx"><i data-lucide="pause"></i><span class="nm">pause</span></div>
+  <div class="bx"><i data-lucide="arrow-right" style="color: var(--da-red-600)"></i><span class="nm">arrow ★</span></div>
+  <div class="bx"><i data-lucide="flame" style="color: var(--da-orange-500)"></i><span class="nm">flame ★</span></div>
+</div>
+<div class="section-h" style="margin-top:18px;">DOMAIN · 行业图标<span class="meta">on ink</span></div>
+<div class="row-i">
+  <div class="bx dom"><i data-lucide="factory"></i><span class="nm">制造</span></div>
+  <div class="bx dom"><i data-lucide="landmark"></i><span class="nm">金融</span></div>
+  <div class="bx dom"><i data-lucide="zap"></i><span class="nm">能源</span></div>
+  <div class="bx dom"><i data-lucide="hospital"></i><span class="nm">医疗</span></div>
+  <div class="bx dom"><i data-lucide="truck"></i><span class="nm">物流</span></div>
+  <div class="bx dom"><i data-lucide="gavel"></i><span class="nm">法务</span></div>
+  <div class="bx dom"><i data-lucide="store"></i><span class="nm">零售</span></div>
+  <div class="bx dom"><i data-lucide="building-2"></i><span class="nm">政府</span></div>
+</div>
+<div class="sizes">
+  <div class="item"><div class="holder"><i data-lucide="zap" style="width:16px;height:16px"></i></div><span class="lab">16 PX</span><span class="ctx">inline</span></div>
+  <div class="item"><div class="holder"><i data-lucide="zap" style="width:20px;height:20px"></i></div><span class="lab">20 PX</span><span class="ctx">UI</span></div>
+  <div class="item"><div class="holder"><i data-lucide="zap" style="width:24px;height:24px"></i></div><span class="lab">24 PX</span><span class="ctx">marketing</span></div>
+  <div class="item"><div class="holder"><i data-lucide="zap" style="width:32px;height:32px"></i></div><span class="lab">32 PX</span><span class="ctx">feature</span></div>
+  <div class="guides">
+    <span class="swatch"></span>DEFAULT
+    <span class="swatch r"></span>ACCENT
+    <span class="swatch o"></span>FLAME
+  </div>
+</div>
+<script>lucide.createIcons();</script>
+<div class="foot"><span>★ ARROW &amp; FLAME · BRAND MOMENTS</span><span>1.75 STROKE · 4 SIZES</span></div>
+</div></body></html>

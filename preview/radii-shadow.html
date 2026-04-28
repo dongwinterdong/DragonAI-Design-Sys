@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Radii & Shadows</title><link rel="stylesheet" href="_base.css"><style>
+.section-h { font-family: var(--da-font-mono); font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--da-red-600); margin: 4px 0 10px; font-weight:500; }
+.row-r { display:grid; grid-template-columns: repeat(5,1fr); gap: 10px; }
+.r { background: var(--da-paper); border: 1px solid var(--da-line); padding: 14px 12px; aspect-ratio: 1/1; display:flex; flex-direction:column; justify-content:space-between; }
+.r .swatch { width: 100%; flex: 1; background: var(--da-red-100); border: 1px solid var(--da-red-200); margin-bottom: 8px; }
+.r .nm { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-1); font-weight: 500; }
+.r .v { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.04em; }
+.row-s { display:grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 18px; }
+.s { background: var(--da-paper); padding: 16px; border-radius: 2px; }
+.s .nm { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-1); font-weight: 500; }
+.s .lvl { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); margin-top: 4px; letter-spacing: 0.06em; }
+.s.s1 { box-shadow: 0 1px 0 rgba(43,43,43,0.04), 0 1px 2px rgba(43,43,43,0.06); }
+.s.s2 { box-shadow: 0 2px 4px rgba(43,43,43,0.06), 0 8px 24px -8px rgba(43,43,43,0.10); }
+.s.s3 { box-shadow: 0 12px 32px -12px rgba(92,15,12,0.18); }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left"><span class="eyebrow">RADII &amp; SHADOWS · 圆角与阴影</span></div>
+  <span class="coord">RIGHT-ANGLE BIAS</span>
+</div>
+<div class="section-h">RADII · 5 STEPS</div>
+<div class="row-r">
+  <div class="r"><div class="swatch" style="border-radius:0"></div><span class="nm">r-0</span><span class="v">0 PX</span></div>
+  <div class="r"><div class="swatch" style="border-radius:2px"></div><span class="nm">r-1 ★</span><span class="v">2 PX</span></div>
+  <div class="r"><div class="swatch" style="border-radius:4px"></div><span class="nm">r-2</span><span class="v">4 PX</span></div>
+  <div class="r"><div class="swatch" style="border-radius:8px"></div><span class="nm">r-3</span><span class="v">8 PX</span></div>
+  <div class="r"><div class="swatch" style="border-radius:999px"></div><span class="nm">pill</span><span class="v">CHIPS ONLY</span></div>
+</div>
+<div class="section-h" style="margin-top: 18px;">SHADOWS · WARM, NEVER COLORED</div>
+<div class="row-s">
+  <div class="s s1"><div class="nm">shadow-1</div><div class="lvl">RESTING CARD</div></div>
+  <div class="s s2"><div class="nm">shadow-2</div><div class="lvl">DROPDOWN · MENU</div></div>
+  <div class="s s3"><div class="nm">shadow-3 · red</div><div class="lvl">CTA AT REST</div></div>
+</div>
+<div class="foot"><span>★ R-1 · DEFAULT · 2 PX</span><span>NO SOFT 12+ CARDS</span></div>
+</div></body></html>

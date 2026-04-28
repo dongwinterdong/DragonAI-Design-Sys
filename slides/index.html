@@ -1,0 +1,1962 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>DragonAI · Slides v3 · 30-page library</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_components.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--da-bg-2); font-family: var(--da-font-han); }
+  .deck { display:flex; flex-direction:column; gap: 32px; padding: 32px; align-items: center; }
+  .lib-head { width: 1280px; padding: 0 0 12px; display:flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #d4ccbe; color: #2B2B2B; }
+  .lib-head h2 { font-family: var(--da-font-serif); font-weight: 900; font-size: 28px; margin: 0; letter-spacing: -0.02em; }
+  .lib-head h2 .red { color: var(--da-red-600); }
+  .lib-head .meta { font-family: var(--da-font-mono); font-size: 11px; color: #5C5C5C; letter-spacing: 0.16em; text-transform: uppercase; }
+  .slide-label { width: 1280px; font-family: var(--da-font-mono); font-size: 11px; color: #5C5C5C; letter-spacing: 0.18em; text-transform: uppercase; display:flex; align-items:center; gap: 12px; margin-top: 8px; }
+  .slide-label::before { content:""; width: 6px; height: 6px; background: var(--da-red-600); transform: rotate(45deg); }
+  .slide-label .num { font-family: var(--da-font-mono); color: var(--da-red-600); font-weight: 500; }
+  .slide-label .desc { color: #8A8580; }
+  .slide { width: 1280px; height: 720px; background: var(--da-bg); position: relative; overflow: hidden; box-shadow: 0 24px 80px -28px rgba(0,0,0,0.55); color: #2B2B2B; }
+
+  /* ───────── universal chrome ───────── */
+  .pgnum { position:absolute; bottom: 28px; right: 36px; font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); letter-spacing: 0.16em; }
+  .pgnum b { color: var(--da-ink-1); font-weight: 500; }
+  .mark { position:absolute; bottom: 28px; left: 36px; display:flex; align-items:center; gap: 10px; }
+  .mark img { width: 22px; height: 22px; }
+  .mark .nm { font-family: var(--da-font-han); font-size: 12px; font-weight: 600; color: var(--da-ink-2); letter-spacing: 0.04em; }
+  .mark .ver { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); margin-left: 6px; padding-left: 10px; border-left: 1px solid var(--da-line); letter-spacing: 0.1em; }
+  .topbar { position:absolute; top: 24px; left: 36px; right: 36px; display: flex; justify-content: space-between; font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; pointer-events: none; }
+  .topbar .l, .topbar .r { display:flex; align-items: center; gap: 10px; }
+  .topbar .l::before { content:""; width: 6px; height: 6px; background: var(--da-red-600); transform: rotate(45deg); }
+  .corner-tick { position: absolute; width: 14px; height: 14px; pointer-events: none; }
+  .corner-tick::before, .corner-tick::after { content:""; position: absolute; background: var(--da-red-600); }
+  .corner-tick::before { top: 0; left: 0; width: 14px; height: 1px; }
+  .corner-tick::after { top: 0; left: 0; width: 1px; height: 14px; }
+  .corner-tick.tr { top: 18px; right: 18px; transform: scaleX(-1); }
+  .corner-tick.tl { top: 18px; left: 18px; }
+  .corner-tick.bl { bottom: 18px; left: 18px; transform: scaleY(-1); }
+  .corner-tick.br { bottom: 18px; right: 18px; transform: scale(-1, -1); }
+  .ov { font-family: var(--da-font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.22em; color: var(--da-red-600); text-transform: uppercase; display:inline-flex; align-items:center; gap: 8px; }
+  .ov::before { content:""; width: 6px; height: 6px; background: var(--da-red-600); transform: rotate(45deg); }
+  .h-serif { font-family: var(--da-font-serif); font-weight: 700; letter-spacing: -0.02em; color: var(--da-ink); margin: 0; }
+
+  /* ─── 01 COVER ─── */
+  .cover { background:
+    linear-gradient(to right,  rgba(43,43,43,0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(to bottom, rgba(43,43,43,0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+    radial-gradient(900px 600px at 95% -10%, rgba(168,32,26,0.12), transparent 55%), var(--da-bg);
+  }
+  .cover .stage { padding: 96px 88px; height:100%; display:flex; flex-direction:column; justify-content:space-between; position:relative; }
+  .cover .dragon { position:absolute; right: -80px; top: 30px; width: 540px; opacity: 0.95; transform: rotate(-2deg); pointer-events:none; }
+  .cover .ov-l { font-family: var(--da-font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.32em; color: var(--da-red-600); text-transform: uppercase; display:inline-flex; align-items:center; gap: 10px; position:relative; z-index:2; }
+  .cover .ov-l::before { content:""; width: 7px; height: 7px; background: var(--da-red-600); transform: rotate(45deg); }
+  .cover h1 { font-family: var(--da-font-serif); font-weight: 900; font-size: 124px; line-height: 0.98; letter-spacing: -0.035em; color: var(--da-ink); margin: 32px 0 24px; position: relative; z-index: 2; }
+  .cover h1 .accent { color: var(--da-red-600); }
+  .cover .sub { font-family: var(--da-font-han); font-size: 22px; color: var(--da-ink-2); max-width: 32ch; line-height: 1.45; position: relative; z-index: 2; }
+  .cover .sub::before { content:""; display: block; width: 36px; height: 2px; background: var(--da-red-600); margin-bottom: 18px; }
+  .cover .meta-row { display:flex; gap: 56px; align-items: flex-end; position: relative; z-index: 2; padding-top: 24px; border-top: 1px solid var(--da-line); }
+  .cover .meta-row .item .k { font-family: var(--da-font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--da-ink-3); }
+  .cover .meta-row .item .v { font-family: var(--da-font-han); font-weight: 500; font-size: 15px; color: var(--da-ink-1); margin-top: 6px; }
+  .cover .meta-row .timeline { margin-left: auto; height: 1px; flex: 1; background: var(--da-line); position: relative; max-width: 280px; }
+  .cover .meta-row .timeline i { position:absolute; top: -3px; width: 1px; height: 7px; background: var(--da-ink-4); }
+  .cover .meta-row .timeline i.r { background: var(--da-red-600); height: 9px; top: -4px; }
+
+  /* ─── 02 SECTION HEADER ─── */
+  .section { background: var(--da-paper); }
+  .section .stage { padding: 96px; height:100%; display:flex; flex-direction:column; justify-content:center; position: relative; }
+  .section .grid-bg { position:absolute; inset: 0; background-image:
+    linear-gradient(to right,  rgba(43,43,43,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43,43,43,0.04) 1px, transparent 1px);
+    background-size: 28px 28px; opacity: 0.7; pointer-events:none;
+  }
+  .section .crumb { font-family: var(--da-font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.32em; color: var(--da-red-600); text-transform: uppercase; display:inline-flex; align-items: center; gap: 12px; }
+  .section .crumb .sep { color: var(--da-ink-4); font-weight: 400; }
+  .section .num-big { font-family: var(--da-font-serif); font-weight: 900; font-size: 240px; line-height: 0.9; color: var(--da-red-600); margin-top: 28px; letter-spacing: -0.04em; position: relative; }
+  .section .num-big::before { content:""; position: absolute; left: -24px; top: 18%; width: 4px; height: 64%; background: var(--da-red-600); }
+  .section h1 { font-family: var(--da-font-serif); font-weight: 900; font-size: 96px; line-height: 1.0; letter-spacing: -0.03em; color: var(--da-ink); margin: 16px 0 0; }
+  .section .en { font-family: Inter; font-size: 19px; color: var(--da-ink-2); margin-top: 22px; max-width: 38ch; line-height: 1.5; }
+  .section .en::before { content:""; display:inline-block; width: 24px; height: 1px; background: var(--da-ink-2); vertical-align: 6px; margin-right: 12px; }
+  .section .legend { position:absolute; right: 96px; top: 50%; transform: translateY(-50%); font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.16em; text-transform: uppercase; display:flex; flex-direction: column; gap: 14px; align-items: flex-end; }
+  .section .legend .l { display:flex; align-items: center; gap: 10px; }
+  .section .legend .l::after { content:""; width: 28px; height: 1px; background: var(--da-line); }
+  .section .legend .l.cur::after { background: var(--da-red-600); height: 2px; }
+  .section .legend .l.cur { color: var(--da-red-600); }
+
+  /* ─── 03 THREE PILLARS ─── */
+  .three .stage { padding: 80px 88px; height:100%; display:flex; flex-direction:column; }
+  .three .head { display:flex; align-items: flex-end; justify-content: space-between; padding-bottom: 32px; margin-bottom: 56px; border-bottom: 1.5px solid var(--da-ink-1); }
+  .three .head h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em; color: var(--da-ink); margin: 16px 0 0; max-width: 22ch; }
+  .three .head .right { display:flex; gap: 36px; align-items: flex-end; }
+  .three .head .right .stat { text-align: right; }
+  .three .head .right .stat .v { font-family: var(--da-font-mono); font-weight: 500; font-size: 22px; color: var(--da-red-600); letter-spacing: -0.02em; }
+  .three .head .right .stat .v .u { color: var(--da-ink-3); font-size: 13px; margin-left: 2px; }
+  .three .head .right .stat .k { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.16em; text-transform: uppercase; margin-top: 4px; }
+  .three .grid3 { display:grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .three .col { padding: 24px 0 0; position: relative; }
+  .three .col .top { display:flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--da-ink-1); }
+  .three .col .top .n { font-family: var(--da-font-mono); font-size: 13px; color: var(--da-ink-1); font-weight: 500; letter-spacing: 0.16em; }
+  .three .col .top .n .red { color: var(--da-red-600); }
+  .three .col .top .ic { width: 22px; height: 22px; color: var(--da-red-600); stroke-width: 1.75; }
+  .three .col h3 { font-family: var(--da-font-serif); font-weight: 700; font-size: 32px; line-height: 1.1; color: var(--da-ink); margin: 22px 0 14px; }
+  .three .col h3 .en { font-family: Inter; font-weight: 500; font-size: 14px; color: var(--da-red-600); display: block; margin-top: 6px; letter-spacing: 0.06em; }
+  .three .col p { font-family: var(--da-font-han); font-size: 15px; line-height: 1.6; color: var(--da-ink-2); margin: 0 0 22px; }
+  .three .col .kpis { display:grid; grid-template-columns: 1fr 1fr; gap: 0; padding-top: 14px; border-top: 1px solid var(--da-line); }
+  .three .col .kpi .v { font-family: var(--da-font-mono); font-size: 18px; color: var(--da-ink); font-weight: 500; letter-spacing: -0.02em; }
+  .three .col .kpi .v .u { font-size: 11px; color: var(--da-ink-3); margin-left: 2px; }
+  .three .col .kpi .k { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 4px; }
+  .three .col.featured { padding: 24px; background: var(--da-paper); border: 1px solid var(--da-line); margin-top: -24px; position: relative; }
+  .three .col.featured::before { content:""; position:absolute; top: 0; right: 0; border-style: solid; border-width: 0 28px 28px 0; border-color: transparent var(--da-red-600) transparent transparent; }
+  .three .col.featured .top { padding-bottom: 14px; border-bottom: 1px solid var(--da-ink-1); }
+
+  /* ─── 04 QUOTE ─── */
+  .quote { background: var(--da-paper); }
+  .quote .stage { padding: 96px 120px; height:100%; display:flex; flex-direction:column; justify-content:center; position: relative; }
+  .quote::before { content:""; position:absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--da-red-600); }
+  .quote .ov-l { font-family: var(--da-font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.32em; color: var(--da-red-600); text-transform: uppercase; display:inline-flex; align-items:center; gap: 12px; margin-bottom: 36px; }
+  .quote .ov-l::before { content:""; width: 24px; height: 1px; background: var(--da-red-600); }
+  .quote .glyph { font-family: var(--da-font-serif); font-weight: 900; font-size: 280px; line-height: 0.6; color: var(--da-red-600); height: 96px; margin-left: -16px; }
+  .quote h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 72px; line-height: 1.18; letter-spacing: -0.02em; color: var(--da-ink); margin: 0 0 56px; max-width: 22ch; }
+  .quote h1 em { font-style: normal; color: var(--da-red-600); }
+  .quote .attr { display:flex; align-items: center; gap: 20px; padding-top: 28px; border-top: 1px solid var(--da-line); }
+  .quote .attr .badge { width: 48px; height: 48px; background: var(--da-red-600); color: #FAF7F2; display:flex; align-items: center; justify-content: center; font-family: var(--da-font-serif); font-weight: 900; font-size: 22px; }
+  .quote .attr .meta-x .name { font-family: var(--da-font-han); font-weight: 600; font-size: 18px; color: var(--da-ink-1); }
+  .quote .attr .meta-x .role { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 4px; }
+  .quote .attr .src { margin-left: auto; font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.14em; text-transform: uppercase; text-align: right; }
+  .quote .attr .src b { display:block; color: var(--da-ink-1); font-family: var(--da-font-mono); font-weight: 500; font-size: 14px; margin-top: 4px; letter-spacing: 0.06em; }
+
+  /* ─── 05 COMPARISON ─── */
+  .comp .stage { padding: 64px 80px; height:100%; display:flex; flex-direction:column; }
+  .comp .head { display:flex; justify-content: space-between; align-items: flex-end; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1.5px solid var(--da-ink-1); }
+  .comp .head h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 50px; line-height: 1.06; color: var(--da-ink); margin: 14px 0 0; }
+  .comp .head .vs { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; }
+  .comp .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; flex: 1; }
+  .comp .col-x { padding: 36px 32px; background: var(--da-bg); border: 1px solid var(--da-line); position: relative; display:flex; flex-direction: column; }
+  .comp .col-x .ov-c { font-family: var(--da-font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.2em; color: var(--da-ink-3); text-transform: uppercase; }
+  .comp .col-x h2 { font-family: var(--da-font-serif); font-weight: 700; font-size: 32px; line-height: 1.1; color: var(--da-ink); margin: 12px 0 22px; padding-bottom: 18px; border-bottom: 1px solid var(--da-line); }
+  .comp .col-x .li { display:flex; align-items: flex-start; gap: 14px; padding: 13px 0; font-family: var(--da-font-han); font-size: 15px; line-height: 1.55; color: var(--da-ink-2); }
+  .comp .col-x .li svg { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; stroke-width: 1.75; }
+  .comp .col-x .li .axn { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.12em; flex-shrink: 0; width: 28px; padding-top: 2px; }
+  .comp .col-x.hi { background: var(--da-paper); border-color: var(--da-red-600); }
+  .comp .col-x.hi .ov-c { color: var(--da-red-600); }
+  .comp .col-x.hi .li { color: var(--da-ink-1); }
+  .comp .col-x.hi .li svg { color: var(--da-red-600); }
+  .comp .col-x.hi .li .axn { color: var(--da-red-600); font-weight: 500; }
+  .comp .col-x.hi::before { content:""; position:absolute; top: 0; right: 0; border-style: solid; border-width: 0 36px 36px 0; border-color: transparent var(--da-red-600) transparent transparent; }
+  .comp .col-x .foot-x { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--da-line); display:flex; justify-content: space-between; align-items: center; font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.12em; text-transform: uppercase; }
+  .comp .col-x.hi .foot-x { color: var(--da-red-600); }
+  .comp .col-x.hi .foot-x b { color: var(--da-red-600); font-weight: 500; }
+
+  /* ─── 06 STAT ─── */
+  .stat-s .stage { padding: 80px 88px; height:100%; display:flex; flex-direction:column; justify-content: space-between; position: relative; }
+  .stat-s .head { display:flex; justify-content: space-between; align-items: flex-end; padding-bottom: 24px; border-bottom: 1.5px solid var(--da-ink-1); }
+  .stat-s .head h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 44px; line-height: 1.1; color: var(--da-ink); margin: 14px 0 0; max-width: 22ch; }
+  .stat-s .head .right { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.16em; text-transform: uppercase; text-align: right; }
+  .stat-s .head .right b { display:block; color: var(--da-ink-1); font-family: var(--da-font-mono); font-weight: 500; font-size: 14px; margin-top: 4px; letter-spacing: 0.08em; }
+  .stat-s .nums { display:grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .stat-s .item { padding: 0 36px; border-right: 1px solid var(--da-line); position: relative; }
+  .stat-s .item:first-child { padding-left: 0; }
+  .stat-s .item:last-child { border-right: 0; padding-right: 0; }
+  .stat-s .item .k { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-red-600); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
+  .stat-s .item .v { font-family: var(--da-font-serif); font-weight: 900; font-size: 152px; line-height: 0.95; letter-spacing: -0.04em; color: var(--da-ink); margin: 18px 0; }
+  .stat-s .item .v .accent { color: var(--da-red-600); }
+  .stat-s .item .v .unit { font-size: 56px; font-weight: 700; color: var(--da-ink-3); margin-left: 2px; }
+  .stat-s .item .lbl { font-family: var(--da-font-han); font-size: 16px; color: var(--da-ink-2); margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--da-line); line-height: 1.45; max-width: 22ch; }
+  .stat-s .item .delta { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-1); margin-top: 14px; letter-spacing: 0.06em; display:inline-flex; align-items: center; gap: 6px; }
+
+  /* ─── 07 CLOSING ─── */
+  .close-s { background: var(--da-bg); }
+  .close-s .stage { padding: 88px 96px 96px; height:100%; display:flex; flex-direction:column; justify-content:center; position: relative; }
+  .close-s .dragon { position:absolute; right: -120px; bottom: -80px; width: 600px; opacity: 0.08; pointer-events:none; transform: rotate(8deg); }
+  .close-s .ov-l { font-family: var(--da-font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.32em; color: var(--da-red-600); text-transform: uppercase; display:inline-flex; align-items:center; gap: 12px; }
+  .close-s .ov-l::before { content:""; width: 24px; height: 1px; background: var(--da-red-600); }
+  .close-s h1 { font-family: var(--da-font-serif); font-weight: 900; font-size: 108px; line-height: 0.98; letter-spacing: -0.035em; color: var(--da-ink); margin: 32px 0 28px; max-width: 16ch; position: relative; z-index: 2; }
+  .close-s h1 em { font-style: normal; color: var(--da-red-600); }
+  .close-s .sub { font-family: var(--da-font-han); font-size: 22px; color: var(--da-ink-2); margin-bottom: 56px; max-width: 32ch; line-height: 1.45; position: relative; z-index: 2; }
+  .close-s .actions { display:flex; gap: 16px; align-items: center; position: relative; z-index: 2; }
+  .close-s .cta { font-family: var(--da-font-han); font-weight: 500; font-size: 16px; padding: 14px 28px; background: var(--da-red-600); color: #FAF7F2; border: 0; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 12px 32px -12px rgba(168,32,26,0.5); }
+  .close-s .cta svg { width: 16px; height: 16px; stroke-width: 2; }
+  .close-s .cta-ghost { font-family: var(--da-font-han); font-weight: 500; font-size: 14px; padding: 14px 24px; border: 1px solid var(--da-ink-1); color: var(--da-ink-1); }
+  .close-s .footline { display:grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--da-line); width: 100%; position: relative; z-index: 2; }
+  .close-s .ft .k { font-family: var(--da-font-mono); font-size: 9.5px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; }
+  .close-s .ft .v { font-family: var(--da-font-han); font-size: 13px; color: var(--da-ink-1); margin-top: 5px; font-weight: 500; }
+  .close-s .ft .v.mono { font-family: var(--da-font-mono); }
+
+  /* ═════════ NEW VARIANTS ═════════ */
+
+  /* ─── 08 AGENDA / TOC ─── */
+  .agenda .stage { padding: 88px 96px; height: 100%; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 80px; align-items: center; position: relative; }
+  .agenda .left h1 { font-family: var(--da-font-serif); font-weight: 900; font-size: 80px; line-height: 0.98; letter-spacing: -0.03em; color: var(--da-ink); margin: 28px 0 24px; }
+  .agenda .left .sub { font-family: var(--da-font-han); font-size: 17px; color: var(--da-ink-2); line-height: 1.55; max-width: 28ch; }
+  .agenda .left .sub::before { content:""; display:block; width: 36px; height: 2px; background: var(--da-red-600); margin-bottom: 18px; }
+  .agenda ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--da-ink-1); }
+  .agenda ol li { display: grid; grid-template-columns: 64px 1fr auto; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--da-line); align-items: center; }
+  .agenda ol li .nx { font-family: var(--da-font-mono); font-size: 13px; color: var(--da-ink-3); letter-spacing: 0.16em; }
+  .agenda ol li .tx { font-family: var(--da-font-serif); font-weight: 700; font-size: 26px; color: var(--da-ink); }
+  .agenda ol li .tx .en { display:block; font-family: Inter; font-weight: 400; font-size: 12px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 4px; }
+  .agenda ol li .pg { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); letter-spacing: 0.14em; }
+  .agenda ol li.cur { background: linear-gradient(to right, rgba(168,32,26,0.04), transparent 60%); border-bottom-color: var(--da-red-600); }
+  .agenda ol li.cur .nx { color: var(--da-red-600); font-weight: 500; }
+  .agenda ol li.cur .tx { color: var(--da-red-600); }
+  .agenda ol li.cur .pg { color: var(--da-red-600); }
+  .agenda ol li.cur .nx::before { content:"▸ "; }
+
+  /* ─── 09 PROCESS / TIMELINE 4-step ─── */
+  .process .stage { padding: 80px 88px; height: 100%; display:flex; flex-direction:column; }
+  .process .head { display:flex; justify-content: space-between; align-items: flex-end; padding-bottom: 24px; margin-bottom: 60px; border-bottom: 1.5px solid var(--da-ink-1); }
+  .process .head h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 48px; line-height: 1.05; margin: 14px 0 0; }
+  .process .rail { position: relative; padding: 56px 0 0; }
+  .process .rail::before { content:""; position: absolute; top: 80px; left: 4%; right: 4%; height: 1px; background: var(--da-line-2); }
+  .process .rail::after { content:""; position: absolute; top: 76px; left: 4%; width: 24%; height: 9px; border: 1px solid var(--da-red-600); background: var(--da-bg); border-radius: 1px; }
+  .process .steps { display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; }
+  .process .step { padding: 0 12px; }
+  .process .step .dot { width: 14px; height: 14px; background: var(--da-bg); border: 1.5px solid var(--da-ink-1); transform: rotate(45deg); margin-bottom: 32px; }
+  .process .step.done .dot { background: var(--da-red-600); border-color: var(--da-red-600); }
+  .process .step.active .dot { background: var(--da-red-600); border-color: var(--da-red-600); box-shadow: 0 0 0 4px rgba(168,32,26,0.18); }
+  .process .step .ph { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; }
+  .process .step.active .ph { color: var(--da-red-600); }
+  .process .step h3 { font-family: var(--da-font-serif); font-weight: 700; font-size: 26px; color: var(--da-ink); margin: 8px 0 14px; line-height: 1.15; }
+  .process .step p { font-family: var(--da-font-han); font-size: 14px; color: var(--da-ink-2); line-height: 1.55; margin: 0 0 16px; }
+  .process .step .tag { display:inline-block; font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-1); letter-spacing: 0.1em; padding: 4px 8px; border: 1px solid var(--da-ink-4); }
+  .process .step.active .tag { color: var(--da-red-600); border-color: var(--da-red-600); }
+
+  /* ─── 10 ARCHITECTURE / STACK ─── */
+  .arch .stage { padding: 64px 80px 84px; height: 100%; display:flex; flex-direction:column; }
+  .arch .head { display:flex; justify-content: space-between; align-items: flex-end; padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1.5px solid var(--da-ink-1); }
+  .arch .head h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 36px; line-height: 1.05; margin: 10px 0 0; }
+  .arch .head .meta-h { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.16em; text-transform: uppercase; text-align: right; }
+  .arch .head .meta-h b { color: var(--da-ink-1); font-weight: 500; }
+  .arch .stack { display:flex; flex-direction:column; gap: 8px; flex: 1; }
+  .arch .layer { display: grid; grid-template-columns: 180px 1fr 96px; gap: 18px; padding: 11px 18px; border: 1px solid var(--da-line); background: var(--da-paper); align-items: center; position: relative; }
+  .arch .layer .lbl-l { display:flex; flex-direction: column; gap: 2px; }
+  .arch .layer .lbl-l .k { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; }
+  .arch .layer .lbl-l .v { font-family: var(--da-font-serif); font-weight: 700; font-size: 20px; color: var(--da-ink); }
+  .arch .layer .blocks { display:grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .arch .layer .blocks .b { padding: 9px 12px; border: 1px solid var(--da-line); font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-1); background: var(--da-bg); display:flex; flex-direction:column; gap: 2px; }
+  .arch .layer .blocks .b small { font-family: var(--da-font-mono); font-size: 8.5px; color: var(--da-ink-3); letter-spacing: 0.14em; text-transform: uppercase; }
+  .arch .layer .ver-x { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); letter-spacing: 0.12em; text-transform: uppercase; text-align: right; }
+  .arch .layer.hl { background: var(--da-vellum); border-color: var(--da-red-600); }
+  .arch .layer.hl::before { content:""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 4px; background: var(--da-red-600); }
+  .arch .layer.hl .lbl-l .v { color: var(--da-red-600); }
+  .arch .layer.hl .blocks .b { border-color: var(--da-line-red); }
+
+  /* ─── 11 KPI DASHBOARD ─── */
+  .kpi-d .stage { padding: 56px 76px 96px; height: 100%; display:flex; flex-direction:column; }
+  .kpi-d .head { display:flex; justify-content: space-between; align-items: flex-end; padding-bottom: 20px; margin-bottom: 28px; border-bottom: 1.5px solid var(--da-ink-1); }
+  .kpi-d .head h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 40px; line-height: 1.05; margin: 12px 0 0; }
+  .kpi-d .head .ver-h { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.16em; text-transform: uppercase; text-align: right; }
+  .kpi-d .head .ver-h b { color: var(--da-ink-1); font-weight: 500; }
+  .kpi-d .row { display:grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+  .kpi-d .card { padding: 20px; background: var(--da-paper); border: 1px solid var(--da-line); position: relative; min-height: 156px; display:flex; flex-direction: column; justify-content: space-between; }
+  .kpi-d .card .top { display:flex; justify-content: space-between; align-items: center; }
+  .kpi-d .card .top .k { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.16em; text-transform: uppercase; }
+  .kpi-d .card .top .ico { width: 16px; height: 16px; color: var(--da-ink-3); stroke-width: 1.75; }
+  .kpi-d .card .v { font-family: var(--da-font-serif); font-weight: 900; font-size: 50px; line-height: 1; color: var(--da-ink); letter-spacing: -0.03em; }
+  .kpi-d .card .v .u { font-size: 22px; color: var(--da-ink-3); margin-left: 2px; }
+  .kpi-d .card .v .accent { color: var(--da-red-600); }
+  .kpi-d .card .delta { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-1); letter-spacing: 0.06em; }
+  .kpi-d .card .delta.up { color: var(--da-red-600); }
+  .kpi-d .card.hl { background: var(--da-vellum); border-color: var(--da-red-600); }
+  .kpi-d .card.hl::after { content:""; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 24px 24px 0; border-color: transparent var(--da-red-600) transparent transparent; }
+  .kpi-d .chart { flex: 1; padding: 16px 24px 14px; background: var(--da-paper); border: 1px solid var(--da-line); display:flex; flex-direction:column; }
+  .kpi-d .chart .ct { display:flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--da-line); margin-bottom: 12px; }
+  .kpi-d .chart .ct .k { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; }
+  .kpi-d .chart .ct .ax { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.14em; }
+  .kpi-d .chart .area { flex: 1; position: relative; }
+
+  /* ─── 12 BIG IMAGE / TEXT-LEFT ─── */
+  .big-i .stage { display:grid; grid-template-columns: 0.92fr 1.08fr; height: 100%; }
+  .big-i .left-x { padding: 76px 56px 80px 88px; display:flex; flex-direction:column; justify-content: space-between; background: var(--da-bg); }
+  .big-i .left-x h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 56px; line-height: 1.08; letter-spacing: -0.02em; color: var(--da-ink); margin: 24px 0 18px; }
+  .big-i .left-x p { font-family: var(--da-font-han); font-size: 16px; line-height: 1.65; color: var(--da-ink-2); margin: 0; max-width: 32ch; }
+  .big-i .left-x p::before { content:""; display:block; width: 36px; height: 2px; background: var(--da-red-600); margin-bottom: 18px; }
+  .big-i .left-x .pts { display:grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--da-line); }
+  .big-i .left-x .pts .pt { display:flex; gap: 12px; }
+  .big-i .left-x .pts .pt .nm { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-red-600); letter-spacing: 0.14em; min-width: 24px; }
+  .big-i .left-x .pts .pt .tx { font-family: var(--da-font-han); font-size: 14px; color: var(--da-ink-1); line-height: 1.45; }
+  .big-i .right-x { background: var(--da-red-600); position: relative; overflow: hidden; }
+  .big-i .right-x .img-ph { position:absolute; inset: 0; background:
+    radial-gradient(700px 500px at 50% 35%, rgba(255,200,180,0.22), transparent 60%),
+    radial-gradient(800px 700px at 25% 130%, rgba(243,146,0,0.18), transparent 60%),
+    linear-gradient(135deg, #A8201A 0%, #7A1714 100%);
+  }
+  .big-i .right-x .grid { position:absolute; inset:0; background-image:
+    linear-gradient(to right, rgba(255,255,255,0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .big-i .right-x .dragon-x { position:absolute; right: -40px; top: 50%; transform: translateY(-50%); width: 480px; opacity: 0.95; filter: drop-shadow(0 0 60px rgba(0,0,0,0.25)) brightness(1.15); }
+  .big-i .right-x .caption-x { position:absolute; bottom: 28px; left: 28px; right: 28px; display:flex; justify-content: space-between; font-family: var(--da-font-mono); font-size: 10px; color: rgba(255,255,255,0.75); letter-spacing: 0.18em; text-transform: uppercase; }
+
+  /* ─── 13 TIMELINE / ROADMAP ─── */
+  .timeline-r .stage { padding: 80px 88px; height: 100%; display:flex; flex-direction:column; }
+  .timeline-r .head { display:flex; justify-content: space-between; align-items: flex-end; padding-bottom: 20px; margin-bottom: 56px; border-bottom: 1.5px solid var(--da-ink-1); }
+  .timeline-r .head h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 44px; line-height: 1.05; margin: 12px 0 0; }
+  .timeline-r .axis { display:grid; grid-template-columns: repeat(5, 1fr); position: relative; padding-top: 24px; }
+  .timeline-r .axis::before { content:""; position:absolute; top: 56px; left: 0; right: 0; height: 1px; background: var(--da-ink-1); }
+  .timeline-r .axis::after { content:""; position:absolute; top: 56px; right: 0; width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent var(--da-ink-1); transform: translateY(-4px); }
+  .timeline-r .col-r { padding: 0 18px; position: relative; }
+  .timeline-r .col-r .y { font-family: var(--da-font-mono); font-size: 12px; color: var(--da-ink-3); letter-spacing: 0.18em; }
+  .timeline-r .col-r .qmark { width: 14px; height: 14px; background: var(--da-bg); border: 1.5px solid var(--da-ink-1); border-radius: 50%; margin: 18px 0; position: relative; }
+  .timeline-r .col-r.done .qmark { background: var(--da-red-600); border-color: var(--da-red-600); }
+  .timeline-r .col-r.now .qmark { background: var(--da-red-600); border-color: var(--da-red-600); box-shadow: 0 0 0 4px rgba(168,32,26,0.18); }
+  .timeline-r .col-r .yt { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); letter-spacing: 0.16em; text-transform: uppercase; margin-top: 4px; }
+  .timeline-r .col-r.now .y, .timeline-r .col-r.now .yt { color: var(--da-red-600); }
+  .timeline-r .col-r h3 { font-family: var(--da-font-serif); font-weight: 700; font-size: 22px; line-height: 1.15; margin: 14px 0 10px; }
+  .timeline-r .col-r ul { font-family: var(--da-font-han); font-size: 13px; color: var(--da-ink-2); line-height: 1.55; margin: 0; padding: 0; list-style: none; }
+  .timeline-r .col-r ul li { padding-left: 14px; position: relative; margin-bottom: 4px; }
+  .timeline-r .col-r ul li::before { content:""; position:absolute; left: 0; top: 9px; width: 6px; height: 1px; background: var(--da-ink-3); }
+  .timeline-r .col-r.done ul li::before { background: var(--da-red-600); }
+
+  /* ─── 14 TEAM / 4 PEOPLE ─── */
+  .team .stage { padding: 72px 88px 84px; height: 100%; display:flex; flex-direction:column; }
+  .team .head { display:flex; justify-content: space-between; align-items: flex-end; padding-bottom: 18px; margin-bottom: 40px; border-bottom: 1.5px solid var(--da-ink-1); }
+  .team .head h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 44px; line-height: 1.05; margin: 12px 0 0; }
+  .team .grid-t { display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .team .card-p { background: var(--da-paper); border: 1px solid var(--da-line); padding: 0; display:flex; flex-direction: column; }
+  .team .card-p .ph { aspect-ratio: 1/1; background: linear-gradient(135deg, #2B2B2B 0%, #5C5C5C 100%); position: relative; overflow: hidden; }
+  .team .card-p .ph .glyph-p { position:absolute; inset: 0; display:flex; align-items: center; justify-content: center; font-family: var(--da-font-serif); font-weight: 900; font-size: 84px; color: var(--da-bg); opacity: 0.85; }
+  .team .card-p .ph::after { content:""; position:absolute; top: 12px; left: 12px; width: 12px; height: 12px; border-top: 1px solid var(--da-bg); border-left: 1px solid var(--da-bg); }
+  .team .card-p .ph::before { content:""; position:absolute; bottom: 12px; right: 12px; width: 12px; height: 12px; border-bottom: 1px solid var(--da-bg); border-right: 1px solid var(--da-bg); }
+  .team .card-p .info { padding: 16px 18px; border-top: 2px solid var(--da-red-600); }
+  .team .card-p .info .nm { font-family: var(--da-font-serif); font-weight: 700; font-size: 19px; color: var(--da-ink); }
+  .team .card-p .info .nm .en { font-family: Inter; font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.18em; display:block; margin-top: 2px; }
+  .team .card-p .info .role { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-red-600); letter-spacing: 0.16em; text-transform: uppercase; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--da-line); }
+  .team .card-p .info .bio { font-family: var(--da-font-han); font-size: 11.5px; color: var(--da-ink-2); line-height: 1.5; margin-top: 6px; }
+
+  /* ─── 15 LOGO WALL / CLIENTS ─── */
+  .logos .stage { padding: 80px 88px; height: 100%; display:flex; flex-direction:column; }
+  .logos .head { padding-bottom: 20px; margin-bottom: 32px; border-bottom: 1.5px solid var(--da-ink-1); display:flex; justify-content: space-between; align-items: flex-end; }
+  .logos .head h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 40px; line-height: 1.05; margin: 12px 0 0; }
+  .logos .head .meta-h { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; }
+  .logos .head .meta-h b { color: var(--da-red-600); font-size: 22px; font-weight: 500; letter-spacing: -0.02em; display:block; }
+  .logos .grid-l { display:grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1px solid var(--da-line); border-left: 1px solid var(--da-line); }
+  .logos .cell { aspect-ratio: 16/9; border-right: 1px solid var(--da-line); border-bottom: 1px solid var(--da-line); display:flex; align-items: center; justify-content: center; font-family: var(--da-font-serif); font-weight: 700; font-size: 18px; color: var(--da-ink-1); position: relative; padding: 16px; text-align: center; }
+  .logos .cell .meta-c { position:absolute; top: 8px; left: 10px; font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-4); letter-spacing: 0.14em; text-transform: uppercase; }
+  .logos .cell.hl { background: var(--da-paper); }
+  .logos .cell.hl .meta-c { color: var(--da-red-600); }
+  .logos .summary { display:grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--da-line); }
+  .logos .summary .s .v { font-family: var(--da-font-mono); font-weight: 500; font-size: 24px; color: var(--da-red-600); letter-spacing: -0.02em; }
+  .logos .summary .s .v .u { color: var(--da-ink-3); font-size: 13px; margin-left: 2px; }
+  .logos .summary .s .k { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 4px; }
+
+  /* ─── 16 CASE STUDY DETAIL ─── */
+  .case-d .stage { padding: 48px 76px 64px; height: 100%; display: grid; grid-template-columns: 1fr 1.2fr; grid-template-rows: 1fr; gap: 48px; min-height: 0; }
+  .case-d .left-c, .case-d .right-c { min-height: 0; }
+  .case-d .left-c { display:flex; flex-direction: column; min-height: 0; }
+  .case-d .left-c .tag-c { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-red-600); letter-spacing: 0.22em; text-transform: uppercase; padding-bottom: 14px; border-bottom: 1px solid var(--da-red-600); display:inline-block; align-self: flex-start; }
+  .case-d .left-c h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 46px; line-height: 1.05; letter-spacing: -0.02em; margin: 16px 0 14px; color: var(--da-ink); }
+  .case-d .left-c .lead { font-family: var(--da-font-han); font-size: 15px; color: var(--da-ink-2); line-height: 1.55; margin: 0 0 22px; }
+  .case-d .left-c .quote-c { padding: 14px 18px; background: var(--da-paper); border-left: 3px solid var(--da-red-600); font-family: var(--da-font-han); font-size: 13px; color: var(--da-ink-1); line-height: 1.55; font-style: italic; margin-bottom: 18px; }eight: 1.55; font-style: italic; margin-bottom: 22px; }
+  .case-d .left-c .quote-c .src-c { font-family: var(--da-font-mono); font-style: normal; font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 10px; }
+  .case-d .left-c .meta-c { display:grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--da-line); }
+  .case-d .left-c .meta-c .item { display:flex; flex-direction: column; gap: 4px; }
+  .case-d .left-c .meta-c .item .k { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.16em; text-transform: uppercase; }
+  .case-d .left-c .meta-c .item .v { font-family: var(--da-font-han); font-size: 13px; color: var(--da-ink-1); font-weight: 500; }
+  .case-d .right-c { background: var(--da-paper); border: 1px solid var(--da-line); padding: 32px; display:flex; flex-direction: column; }
+  .case-d .right-c .ct-c { display:flex; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--da-ink-1); }
+  .case-d .right-c .ct-c .k { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-1); font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; }
+  .case-d .right-c .ct-c .ax { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.14em; }
+  .case-d .right-c .results { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 24px 0; }
+  .case-d .right-c .results .r { padding: 22px 24px; border-right: 1px solid var(--da-line); border-bottom: 1px solid var(--da-line); }
+  .case-d .right-c .results .r:nth-child(2n) { border-right: 0; }
+  .case-d .right-c .results .r:nth-child(n+3) { border-bottom: 0; }
+  .case-d .right-c .results .r .k { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; }
+  .case-d .right-c .results .r .v { font-family: var(--da-font-serif); font-weight: 900; font-size: 56px; color: var(--da-red-600); margin: 8px 0 0; line-height: 0.95; letter-spacing: -0.03em; }
+  .case-d .right-c .results .r .v .u { font-size: 22px; color: var(--da-ink-3); margin-left: 2px; }
+  .case-d .right-c .results .r .lbl { font-family: var(--da-font-han); font-size: 13px; color: var(--da-ink-2); margin-top: 8px; line-height: 1.4; }
+  .case-d .right-c .chart-c { flex: 1; display:flex; flex-direction:column; padding-top: 20px; border-top: 1px solid var(--da-line); }
+  .case-d .right-c .chart-c .ct2 { display:flex; justify-content: space-between; font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; }
+
+  /* ─── 17 FEATURE GRID 2x3 ─── */
+  .features .stage { padding: 64px 76px; height: 100%; display:flex; flex-direction:column; }
+  .features .head { display:flex; justify-content: space-between; align-items: flex-end; padding-bottom: 20px; margin-bottom: 28px; border-bottom: 1.5px solid var(--da-ink-1); }
+  .features .head h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 40px; line-height: 1.05; margin: 12px 0 0; }
+  .features .grid-f { display:grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 0; border-top: 1px solid var(--da-line); border-left: 1px solid var(--da-line); flex: 1; }
+  .features .ft { padding: 24px 28px; border-right: 1px solid var(--da-line); border-bottom: 1px solid var(--da-line); display:flex; flex-direction: column; gap: 10px; position: relative; }
+  .features .ft .nm-f { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); letter-spacing: 0.18em; }
+  .features .ft .nm-f .red { color: var(--da-red-600); }
+  .features .ft .ic { width: 24px; height: 24px; color: var(--da-red-600); stroke-width: 1.6; margin-bottom: 6px; }
+  .features .ft h3 { font-family: var(--da-font-serif); font-weight: 700; font-size: 22px; line-height: 1.15; color: var(--da-ink); margin: 0; }
+  .features .ft p { font-family: var(--da-font-han); font-size: 13.5px; line-height: 1.55; color: var(--da-ink-2); margin: 0; }
+  .features .ft .badge-f { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-1); letter-spacing: 0.12em; padding: 3px 8px; border: 1px solid var(--da-line-2); display:inline-block; align-self: flex-start; margin-top: auto; }
+  .features .ft.hl { background: var(--da-vellum); }
+  .features .ft.hl .badge-f { color: var(--da-red-600); border-color: var(--da-red-600); }
+
+  /* ─── 18 CHART SLIDE (line + bar combo) ─── */
+  .chart-s .stage { padding: 64px 76px; height: 100%; display:flex; flex-direction:column; }
+  .chart-s .head { display:flex; justify-content: space-between; align-items: flex-end; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1.5px solid var(--da-ink-1); }
+  .chart-s .head h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 40px; line-height: 1.05; margin: 12px 0 0; }
+  .chart-s .head .legend-h { display:flex; gap: 24px; font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-2); letter-spacing: 0.12em; text-transform: uppercase; }
+  .chart-s .head .legend-h .lg { display:flex; align-items: center; gap: 8px; }
+  .chart-s .head .legend-h .lg::before { content:""; width: 18px; height: 2px; background: var(--da-ink-1); }
+  .chart-s .head .legend-h .lg.r::before { background: var(--da-red-600); }
+  .chart-s .body { display:grid; grid-template-columns: 1fr 280px; gap: 32px; flex: 1; }
+  .chart-s .left-c { display:flex; flex-direction:column; }
+  .chart-s .left-c .ct { display:flex; justify-content: space-between; padding-bottom: 12px; font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.14em; text-transform: uppercase; }
+  .chart-s .left-c .area-c { flex: 1; position: relative; padding: 12px 0 32px; border-bottom: 1px solid var(--da-line-2); }
+  .chart-s .right-c { display:flex; flex-direction:column; gap: 14px; }
+  .chart-s .right-c .insight { padding: 18px 20px; background: var(--da-paper); border: 1px solid var(--da-line); }
+  .chart-s .right-c .insight .k { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-red-600); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
+  .chart-s .right-c .insight h4 { font-family: var(--da-font-serif); font-weight: 700; font-size: 18px; color: var(--da-ink); margin: 8px 0 6px; line-height: 1.2; }
+  .chart-s .right-c .insight p { font-family: var(--da-font-han); font-size: 13px; color: var(--da-ink-2); line-height: 1.5; margin: 0; }
+
+  /* ─── 19 BIG NUMBER (single hero stat) ─── */
+  .hero-n { background: var(--da-red-600); color: #FAF7F2; }
+  .hero-n .stage { padding: 88px 96px; height: 100%; display:flex; flex-direction:column; justify-content: space-between; position: relative; }
+  .hero-n .grid-n { position:absolute; inset: 0; background-image:
+    linear-gradient(to right,  rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 40px 40px; pointer-events:none;
+  }
+  .hero-n .corner-tick::before, .hero-n .corner-tick::after { background: #FAF7F2; }
+  .hero-n .ov-h { font-family: var(--da-font-mono); font-size: 12px; color: rgba(250,247,242,0.7); letter-spacing: 0.32em; text-transform: uppercase; display:inline-flex; align-items:center; gap: 12px; position: relative; z-index: 2; }
+  .hero-n .ov-h::before { content:""; width: 24px; height: 1px; background: rgba(250,247,242,0.7); }
+  .hero-n .v-big { font-family: var(--da-font-serif); font-weight: 900; font-size: 360px; line-height: 0.85; color: #FAF7F2; letter-spacing: -0.05em; margin: 0; position: relative; z-index: 2; }
+  .hero-n .v-big .accent { color: var(--da-orange-400); }
+  .hero-n .v-big .unit { font-size: 96px; color: rgba(250,247,242,0.6); margin-left: 8px; }
+  .hero-n .ctx { display:grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 48px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.16); position: relative; z-index: 2; }
+  .hero-n .ctx h2 { font-family: var(--da-font-serif); font-weight: 700; font-size: 28px; color: #FAF7F2; margin: 0 0 8px; line-height: 1.15; }
+  .hero-n .ctx p { font-family: var(--da-font-han); font-size: 13px; color: rgba(250,247,242,0.7); line-height: 1.55; margin: 0; }
+  .hero-n .ctx .item .k { font-family: var(--da-font-mono); font-size: 10px; color: rgba(250,247,242,0.5); letter-spacing: 0.18em; text-transform: uppercase; }
+  .hero-n .ctx .item .v { font-family: var(--da-font-mono); font-size: 16px; color: #FAF7F2; margin-top: 8px; font-weight: 500; }
+  .hero-n .ctx .item .v .red { color: var(--da-orange-400); }
+  .hero-n .pgnum { color: rgba(250,247,242,0.5); }
+  .hero-n .pgnum b { color: #FAF7F2; }
+  .hero-n .mark .nm { color: rgba(250,247,242,0.7); }
+  .hero-n .mark .ver { color: rgba(250,247,242,0.4); border-left-color: rgba(255,255,255,0.16); }
+  .hero-n .topbar { color: rgba(250,247,242,0.4); }
+
+  /* ─── 21 INDEX CARD (catalog/specimen) ─── */
+  .index-c { background: var(--da-vellum); }
+  .index-c .stage { padding: 56px 76px 84px; height: 100%; display:flex; flex-direction:column; }
+  .index-c .head { display:grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: end; padding-bottom: 18px; border-bottom: 2px solid var(--da-ink-1); margin-bottom: 24px; }
+  .index-c .head .cat-no { font-family: var(--da-font-serif); font-weight: 900; font-size: 96px; line-height: 0.85; letter-spacing: -0.04em; color: var(--da-red-600); }
+  .index-c .head .cat-no sup { font-family: var(--da-font-mono); font-size: 14px; color: var(--da-ink-3); font-weight: 400; letter-spacing: 0.16em; vertical-align: 60px; }
+  .index-c .head .ttl { font-family: var(--da-font-serif); font-weight: 700; font-size: 36px; line-height: 1.1; color: var(--da-ink); }
+  .index-c .head .ttl .en { display:block; font-family: Inter; font-weight: 500; font-size: 12px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 6px; }
+  .index-c .head .stamp { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-red-600); border: 1.5px solid var(--da-red-600); padding: 8px 14px; letter-spacing: 0.16em; transform: rotate(-3deg); text-align: center; line-height: 1.2; }
+  .index-c .head .stamp b { display:block; font-family: var(--da-font-serif); font-weight: 700; font-size: 14px; color: var(--da-red-600); margin-top: 4px; letter-spacing: 0; }
+  .index-c .body-c { display:grid; grid-template-columns: 1.3fr 1fr; gap: 36px; flex: 1; }
+  .index-c .body-c .left-i { padding-right: 32px; border-right: 1px solid var(--da-line); }
+  .index-c .body-c .lead-i { font-family: var(--da-font-serif); font-weight: 500; font-size: 22px; line-height: 1.45; color: var(--da-ink); margin: 0 0 24px; max-width: 26ch; }
+  .index-c .body-c .lead-i::first-letter { font-family: var(--da-font-serif); font-weight: 900; font-size: 64px; line-height: 0.85; color: var(--da-red-600); float: left; padding: 6px 12px 0 0; }
+  .index-c .body-c p { font-family: var(--da-font-han); font-size: 14px; line-height: 1.7; color: var(--da-ink-2); margin: 0 0 14px; columns: 2; column-gap: 24px; column-rule: 1px solid var(--da-line); }
+  .index-c .body-c .right-i .meta-i { display:grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--da-ink-1); }
+  .index-c .body-c .right-i .meta-i .item { padding: 14px 0; border-bottom: 1px solid var(--da-line); }
+  .index-c .body-c .right-i .meta-i .item:nth-child(odd) { padding-right: 18px; border-right: 1px solid var(--da-line); }
+  .index-c .body-c .right-i .meta-i .item:nth-child(even) { padding-left: 18px; }
+  .index-c .body-c .right-i .meta-i .k { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.2em; text-transform: uppercase; }
+  .index-c .body-c .right-i .meta-i .v { font-family: var(--da-font-han); font-weight: 500; font-size: 14px; color: var(--da-ink-1); margin-top: 4px; }
+  .index-c .body-c .right-i .meta-i .v.mono { font-family: var(--da-font-mono); }
+  .index-c .body-c .right-i .seal { margin-top: 24px; padding: 18px; border: 1.5px dashed var(--da-line-2); display:flex; align-items: center; gap: 16px; }
+  .index-c .body-c .right-i .seal .glyph-s { font-family: var(--da-font-serif); font-weight: 900; font-size: 56px; color: var(--da-red-600); line-height: 1; }
+  .index-c .body-c .right-i .seal .tx { font-family: var(--da-font-han); font-size: 12px; color: var(--da-ink-2); line-height: 1.4; }
+  .index-c .body-c .right-i .seal .tx b { display:block; font-family: var(--da-font-mono); font-weight: 500; color: var(--da-ink-1); letter-spacing: 0.12em; margin-bottom: 4px; }
+
+  /* ─── 22 EDITORIAL · vertical headline ─── */
+  .editorial { background: var(--da-paper); }
+  .editorial .stage { padding: 48px 72px 84px; height: 100%; display:grid; grid-template-columns: 100px 1fr 1fr; gap: 48px; }
+  .editorial .gutter-l { writing-mode: vertical-rl; transform: rotate(180deg); display:flex; flex-direction:column; justify-content: space-between; align-items: flex-start; padding: 8px 0; border-right: 1px solid var(--da-ink-1); }
+  .editorial .gutter-l .top-g { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); letter-spacing: 0.32em; text-transform: uppercase; }
+  .editorial .gutter-l .han-g { font-family: var(--da-font-serif); font-weight: 900; font-size: 32px; color: var(--da-red-600); letter-spacing: 0.2em; }
+  .editorial .gutter-l .bot-g { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.18em; }
+  .editorial .center-e { display:flex; flex-direction: column; padding-top: 8px; }
+  .editorial .center-e .kicker-e { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-red-600); letter-spacing: 0.22em; text-transform: uppercase; padding-bottom: 14px; border-bottom: 1px solid var(--da-red-600); display:inline-block; align-self: flex-start; }
+  .editorial .center-e h1 { font-family: var(--da-font-serif); font-weight: 900; font-size: 88px; line-height: 0.96; letter-spacing: -0.035em; color: var(--da-ink); margin: 28px 0 24px; }
+  .editorial .center-e h1 em { font-style: normal; color: var(--da-red-600); position: relative; }
+  .editorial .center-e h1 em::after { content:""; position:absolute; bottom: -2px; left: 0; right: 0; height: 6px; background: rgba(168,32,26,0.16); z-index: -1; }
+  .editorial .center-e .deck-e { font-family: var(--da-font-han); font-size: 17px; line-height: 1.55; color: var(--da-ink-2); padding-top: 24px; border-top: 1px solid var(--da-line); }
+  .editorial .center-e .byline-e { display:flex; gap: 18px; margin-top: auto; padding-top: 24px; border-top: 1px solid var(--da-ink-1); font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; }
+  .editorial .center-e .byline-e b { color: var(--da-ink-1); font-weight: 500; }
+  .editorial .right-e { display:flex; flex-direction: column; gap: 0; padding-top: 8px; }
+  .editorial .right-e .pull { font-family: var(--da-font-serif); font-weight: 700; font-size: 28px; line-height: 1.25; color: var(--da-ink); padding: 22px 0; border-top: 2px solid var(--da-red-600); border-bottom: 1px solid var(--da-line); position: relative; }
+  .editorial .right-e .pull::before { content:"❝"; font-family: var(--da-font-serif); font-size: 64px; color: var(--da-red-600); position:absolute; top: -8px; left: -4px; line-height: 1; opacity: 0.18; }
+  .editorial .right-e .body-e { font-family: var(--da-font-han); font-size: 14px; line-height: 1.75; color: var(--da-ink-2); margin: 22px 0 0; columns: 1; }
+  .editorial .right-e .body-e p { margin: 0 0 14px; }
+  .editorial .right-e .body-e p::first-letter { color: var(--da-red-600); font-weight: 600; }
+  .editorial .right-e .footnotes { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--da-line); font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.06em; line-height: 1.55; }
+  .editorial .right-e .footnotes b { color: var(--da-red-600); }
+
+  /* ─── 23 DATA MATRIX (table-like grid) ─── */
+  .matrix-x .stage { padding: 48px 64px 84px; height: 100%; display:flex; flex-direction:column; }
+  .matrix-x .head { display:flex; justify-content: space-between; align-items: flex-end; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px solid var(--da-ink-1); }
+  .matrix-x .head h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 32px; line-height: 1.05; margin: 6px 0 0; }
+  .matrix-x .head .meta-h { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.18em; text-align: right; }
+  .matrix-x .head .meta-h b { color: var(--da-red-600); font-size: 14px; font-weight: 500; display:block; margin-top: 4px; }
+  .matrix-x table { width: 100%; border-collapse: collapse; font-family: var(--da-font-han); font-size: 13px; }
+  .matrix-x thead th { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--da-line); font-weight: 500; }
+  .matrix-x thead th.r { text-align: right; }
+  .matrix-x tbody td { padding: 9px 12px; border-bottom: 1px solid var(--da-line); color: var(--da-ink-1); vertical-align: middle; }
+  .matrix-x tbody td.r { text-align: right; font-family: var(--da-font-mono); font-size: 13px; letter-spacing: -0.01em; }
+  .matrix-x tbody tr:hover, .matrix-x tbody tr.hl { background: var(--da-vellum); }
+  .matrix-x tbody tr.hl td { color: var(--da-red-600); font-weight: 500; }
+  .matrix-x tbody td .ix-x { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.14em; margin-right: 14px; }
+  .matrix-x tbody tr.hl td .ix-x { color: var(--da-red-600); }
+  .matrix-x tbody td .nm-x { font-family: var(--da-font-serif); font-weight: 700; font-size: 15px; }
+  .matrix-x tbody td .sub-x { font-family: var(--da-font-han); font-size: 11px; color: var(--da-ink-3); display: inline; margin-left: 10px; font-weight: 400; }
+  .matrix-x tbody tr.hl td .sub-x { color: var(--da-red-400); }
+  .matrix-x tbody td .bar-x { display:inline-block; vertical-align: middle; height: 4px; background: var(--da-line-2); width: 64px; position: relative; margin-right: 10px; }
+  .matrix-x tbody td .bar-x i { position:absolute; left: 0; top: 0; bottom: 0; background: var(--da-red-600); }
+  .matrix-x tbody td .pill-x { font-family: var(--da-font-mono); font-size: 10px; padding: 3px 10px; border: 1px solid var(--da-line-2); display:inline-block; letter-spacing: 0.1em; }
+  .matrix-x tbody tr.hl .pill-x { border-color: var(--da-red-600); color: var(--da-red-600); }
+  .matrix-x tfoot td { padding: 11px 12px; border-top: 2px solid var(--da-ink-1); font-family: var(--da-font-mono); font-size: 10.5px; color: var(--da-ink-1); font-weight: 500; }
+  .matrix-x tfoot td.r { text-align: right; font-size: 15px; color: var(--da-red-600); }
+
+  /* ─── 24 BLUEPRINT (technical schematic) ─── */
+  .blueprint { background:
+    linear-gradient(to right,  rgba(43,43,43,0.03) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(to bottom, rgba(43,43,43,0.03) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(to right,  rgba(43,43,43,0.07) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(to bottom, rgba(43,43,43,0.07) 1px, transparent 1px) 0 0 / 80px 80px,
+    var(--da-vellum);
+  }
+  .blueprint .stage { padding: 48px 72px 84px; height: 100%; display:flex; flex-direction:column; }
+  .blueprint .head { display:flex; justify-content: space-between; align-items: flex-end; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1.5px solid var(--da-ink-1); }
+  .blueprint .head h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 36px; line-height: 1.05; margin: 6px 0 0; }
+  .blueprint .head .scale-b { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.16em; text-transform: uppercase; text-align: right; }
+  .blueprint .head .scale-b b { color: var(--da-ink-1); font-weight: 500; display:block; margin-top: 4px; }
+  .blueprint .canvas-b { flex: 1; position: relative; }
+  .blueprint .canvas-b svg { width: 100%; height: 100%; }
+  .blueprint .legend-b { display:flex; gap: 28px; padding-top: 16px; margin-top: 12px; border-top: 1px solid var(--da-line); font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-2); letter-spacing: 0.14em; text-transform: uppercase; }
+  .blueprint .legend-b .lg-b { display:flex; align-items: center; gap: 8px; }
+  .blueprint .legend-b .lg-b::before { content:""; width: 18px; height: 2px; background: var(--da-ink-1); }
+  .blueprint .legend-b .lg-b.r::before { background: var(--da-red-600); }
+  .blueprint .legend-b .lg-b.d::before { background: transparent; border-top: 1.5px dashed var(--da-ink-3); }
+
+  /* ─── 25 MAGAZINE SPREAD (asymmetric editorial) ─── */
+  .mag { background: var(--da-bg); }
+  .mag .stage { display:grid; grid-template-columns: 1fr 1.4fr; height: 100%; }
+  .mag .mag-l { padding: 56px 48px 80px 76px; background: var(--da-red-600); color: #FAF7F2; display:flex; flex-direction:column; justify-content: space-between; position: relative; overflow: hidden; }}
+  .mag .mag-l .grid-m { position:absolute; inset: 0; background-image:
+    linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 32px 32px; pointer-events:none;
+  }
+  .mag .mag-l .issue-m { font-family: var(--da-font-mono); font-size: 11px; color: rgba(250,247,242,0.7); letter-spacing: 0.32em; text-transform: uppercase; position: relative; z-index: 2; }
+  .mag .mag-l .issue-m::before { content:""; display:inline-block; width: 24px; height: 1px; background: rgba(250,247,242,0.7); vertical-align: 4px; margin-right: 12px; }
+  .mag .mag-l h2 { font-family: var(--da-font-serif); font-weight: 900; font-size: 88px; line-height: 0.92; color: #FAF7F2; margin: 24px 0 24px; letter-spacing: -0.035em; position: relative; z-index: 2; }
+  .mag .mag-l .deck-m { font-family: var(--da-font-han); font-size: 17px; color: rgba(250,247,242,0.92); line-height: 1.55; max-width: 24ch; position: relative; z-index: 2; }
+  .mag .mag-l .deck-m::before { content:""; display:block; width: 36px; height: 2px; background: var(--da-orange-400); margin-bottom: 16px; }
+  .mag .mag-l .meta-m { display:grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-top: 22px; margin-top: auto; border-top: 1px solid rgba(255,255,255,0.22); position: relative; z-index: 2; }
+  .mag .mag-l .meta-m .k { font-family: var(--da-font-mono); font-size: 9px; color: rgba(250,247,242,0.6); letter-spacing: 0.2em; text-transform: uppercase; }
+  .mag .mag-l .meta-m .v { font-family: var(--da-font-han); font-size: 13px; color: #FAF7F2; margin-top: 4px; font-weight: 500; }
+  .mag .mag-l .meta-m .v.mono { font-family: var(--da-font-mono); }
+  .mag .mag-l .seal-m { position: absolute; top: 28px; right: 32px; font-family: var(--da-font-serif); font-weight: 900; font-size: 88px; color: rgba(255,255,255,0.18); line-height: 1; transform: rotate(-6deg); z-index: 2; }
+  .mag .mark .nm { color: rgba(250,247,242,0.9); }
+  .mag .mark .ver { color: rgba(250,247,242,0.55); border-left-color: rgba(255,255,255,0.2); }
+  .mag .mark img { filter: invert(1) brightness(2); }
+  .mag .mag-r { padding: 56px 76px 80px 56px; display:flex; flex-direction: column; position: relative; }
+  .mag .mag-r .col-counter { position:absolute; top: 32px; right: 76px; font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.18em; }
+  .mag .mag-r .lead-m { font-family: var(--da-font-serif); font-weight: 500; font-size: 22px; line-height: 1.4; color: var(--da-ink); margin: 0 0 28px; max-width: 32ch; }
+  .mag .mag-r .lead-m::first-letter { font-family: var(--da-font-serif); font-weight: 900; font-size: 96px; line-height: 0.85; color: var(--da-red-600); float: left; padding: 8px 14px 0 0; }
+  .mag .mag-r .body-m { font-family: var(--da-font-han); font-size: 13.5px; line-height: 1.75; color: var(--da-ink-2); columns: 2; column-gap: 32px; column-rule: 1px solid var(--da-line); margin-bottom: 24px; }
+  .mag .mag-r .body-m p { margin: 0 0 12px; break-inside: avoid; }
+  .mag .mag-r .body-m p b { color: var(--da-red-600); font-weight: 500; }
+  .mag .mag-r .stats-m { display:grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 18px 0; border-top: 2px solid var(--da-ink-1); border-bottom: 1px solid var(--da-line); margin-top: auto; }
+  .mag .mag-r .stats-m .s-m { padding: 0 18px; border-right: 1px solid var(--da-line); }
+  .mag .mag-r .stats-m .s-m:first-child { padding-left: 0; }
+  .mag .mag-r .stats-m .s-m:last-child { border-right: 0; padding-right: 0; }
+  .mag .mag-r .stats-m .v { font-family: var(--da-font-serif); font-weight: 900; font-size: 38px; color: var(--da-red-600); line-height: 1; letter-spacing: -0.02em; }
+  .mag .mag-r .stats-m .v .u { font-size: 16px; color: var(--da-ink-3); margin-left: 2px; }
+  .mag .mag-r .stats-m .k { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 8px; }
+
+  /* ─── 26 MANIFESTO (centered minimal) ─── */
+  .manifesto { background: var(--da-vellum); position: relative; }
+  .manifesto::before { content:""; position:absolute; top: 60px; left: 60px; right: 60px; bottom: 60px; border: 1px solid var(--da-line-2); pointer-events:none; }
+  .manifesto::after { content:""; position:absolute; top: 70px; left: 70px; right: 70px; bottom: 70px; border: 1px solid var(--da-line); pointer-events:none; }
+  .manifesto .stage { padding: 96px; height: 100%; display:flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; position: relative; }
+  .manifesto .top-m { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-red-600); letter-spacing: 0.4em; text-transform: uppercase; display:flex; align-items: center; gap: 16px; }
+  .manifesto .top-m::before, .manifesto .top-m::after { content:""; width: 32px; height: 1px; background: var(--da-red-600); }
+  .manifesto .center-m { display:flex; flex-direction: column; align-items: center; }
+  .manifesto .seal-big { font-family: var(--da-font-serif); font-weight: 900; font-size: 140px; color: var(--da-red-600); line-height: 1; padding: 12px 24px; border: 4px double var(--da-red-600); margin-bottom: 28px; }
+  .manifesto h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 60px; line-height: 1.18; letter-spacing: -0.015em; color: var(--da-ink); margin: 0 0 20px; max-width: 22ch; }
+  .manifesto h1 em { font-style: normal; color: var(--da-red-600); }
+  .manifesto .three-m { display:flex; gap: 0; align-items: center; padding: 18px 0; border-top: 1px solid var(--da-line); border-bottom: 1px solid var(--da-line); margin-top: 28px; }
+  .manifesto .three-m .w { font-family: var(--da-font-serif); font-weight: 700; font-size: 26px; color: var(--da-ink); padding: 0 28px; }
+  .manifesto .three-m .w em { font-style: normal; color: var(--da-red-600); }
+  .manifesto .three-m .sep { font-family: var(--da-font-mono); font-size: 14px; color: var(--da-ink-4); }
+  .manifesto .bot-m { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); letter-spacing: 0.32em; text-transform: uppercase; display:flex; gap: 32px; align-items: center; }
+  .manifesto .bot-m b { color: var(--da-ink-1); font-family: var(--da-font-serif); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; }
+  .manifesto .corner-orn { position:absolute; width: 18px; height: 18px; }
+  .manifesto .corner-orn::before, .manifesto .corner-orn::after { content:""; position:absolute; background: var(--da-red-600); }
+  .manifesto .corner-orn::before { width: 100%; height: 1px; top: 50%; }
+  .manifesto .corner-orn::after { height: 100%; width: 1px; left: 50%; }
+  .manifesto .corner-orn.tl { top: 56px; left: 56px; }
+  .manifesto .corner-orn.tr { top: 56px; right: 56px; }
+  .manifesto .corner-orn.bl { bottom: 56px; left: 56px; }
+  .manifesto .corner-orn.br { bottom: 56px; right: 56px; }
+
+  /* ─── 20 DIVIDER (intermission) ─── */
+  .divider-x { background: var(--da-red-600); color: #FAF7F2; }
+  .divider-x .stage { padding: 96px; height: 100%; display:flex; flex-direction: column; justify-content:center; position: relative; }
+  .divider-x .corner-tick::before, .divider-x .corner-tick::after { background: #FAF7F2; }
+  .divider-x .grid-d { position:absolute; inset: 0; background-image:
+    linear-gradient(to right,  rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .divider-x .ov-d { font-family: var(--da-font-mono); font-size: 12px; color: rgba(250,247,242,0.6); letter-spacing: 0.32em; text-transform: uppercase; display:inline-flex; align-items:center; gap: 12px; position: relative; z-index: 2; }
+  .divider-x .ov-d::before { content:""; width: 24px; height: 1px; background: rgba(250,247,242,0.6); }
+  .divider-x h1 { font-family: var(--da-font-serif); font-weight: 900; font-size: 140px; line-height: 0.95; color: #FAF7F2; margin: 28px 0 24px; letter-spacing: -0.04em; position: relative; z-index: 2; }
+  .divider-x .sub-d { font-family: var(--da-font-han); font-size: 22px; color: rgba(250,247,242,0.85); max-width: 32ch; line-height: 1.45; position: relative; z-index: 2; }
+  .divider-x .footer-d { display:flex; justify-content: space-between; padding-top: 28px; margin-top: auto; border-top: 1px solid rgba(255,255,255,0.2); font-family: var(--da-font-mono); font-size: 11px; color: rgba(250,247,242,0.7); letter-spacing: 0.18em; text-transform: uppercase; position: relative; z-index: 2; }
+  .divider-x .pgnum { color: rgba(250,247,242,0.6); }
+  .divider-x .pgnum b { color: #FAF7F2; }
+  .divider-x .mark .nm { color: rgba(250,247,242,0.85); }
+  .divider-x .mark .ver { color: rgba(250,247,242,0.5); border-left-color: rgba(255,255,255,0.2); }
+  .divider-x .topbar { color: rgba(250,247,242,0.5); }
+  .divider-x .topbar .l::before { background: #FAF7F2; }
+
+</style></head>
+<body><div class="deck">
+
+<!-- ═══════════ SECTION A · ESTABLISHED VARIANTS (1–7) ═══════════ -->
+<div class="lib-head"><h2><span class="red">Section A.</span> Established</h2><div class="meta">7 LAYOUTS · COVER → CLOSE</div></div>
+
+<!-- 01 COVER -->
+<div class="slide-label"><span class="num">01</span> COVER <span class="desc">— book-end · brand fullbleed</span></div>
+<section class="slide cover" data-screen-label="01 Cover">
+  <img class="dragon" src="../assets/logo-dragonai-full-cutout.png" alt=""/>
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">SYS · 02 / RUNTIME · CN-BJ</span><span class="r">REV 2.4 · CONFIDENTIAL</span></div>
+  <div class="stage">
+    <div>
+      <span class="ov-l">VERTICAL AI · 烛龙智元</span>
+      <h1>东方力量,<br/><span class="accent">现代</span>智能。</h1>
+      <div class="sub">为制造、能源、金融场景打造的企业级 Agent 平台。</div>
+    </div>
+    <div class="meta-row">
+      <div class="item"><div class="k">DOCUMENT</div><div class="v">商业计划摘要 / Pitch Deck</div></div>
+      <div class="item"><div class="k">VERSION</div><div class="v">2026 · Q2</div></div>
+      <div class="item"><div class="k">AUDIENCE</div><div class="v">仅限受邀方阅览</div></div>
+      <div class="timeline"><i style="left:0"></i><i style="left:25%"></i><i class="r" style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div>
+    </div>
+  </div>
+  <div class="pgnum"><b>01</b> / 30</div>
+</section>
+
+<!-- 02 SECTION HEADER -->
+<div class="slide-label"><span class="num">02</span> SECTION HEADER <span class="desc">— chapter break · big numeral</span></div>
+<section class="slide section" data-screen-label="02 Section">
+  <div class="grid-bg"></div>
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">CHAPTER 01 · PROBLEM</span><span class="r">SECTION OF 03</span></div>
+  <div class="stage">
+    <span class="crumb">CHAPTER <span class="sep">/</span> 01 <span class="sep">·</span> PROBLEM</span>
+    <div class="num-big">01</div>
+    <h1>问题在哪里</h1>
+    <div class="en">Vertical industries don't need bigger models — they need agents that work inside the systems already running their business.</div>
+    <div class="legend">
+      <div class="l cur">CHAPTER 01 · PROBLEM</div>
+      <div class="l">CHAPTER 02 · APPROACH</div>
+      <div class="l">CHAPTER 03 · RESULTS</div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>02</b> / 30</div>
+</section>
+
+<!-- 03 THREE PILLARS -->
+<div class="slide-label"><span class="num">03</span> THREE PILLARS <span class="desc">— 3-col w/ KPI strip + featured</span></div>
+<section class="slide three" data-screen-label="03 Three pillars">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">FRAME · 03 / OFFERING</span><span class="r">3 AGENTS · 3 INDUSTRIES</span></div>
+  <div class="stage">
+    <div class="head">
+      <div class="left"><span class="ov">THREE PILLARS · 三个支柱</span><h1>我们做什么</h1></div>
+      <div class="right">
+        <div class="stat"><div class="v">9<span class="u">家</span></div><div class="k">DEPLOYED</div></div>
+        <div class="stat"><div class="v">99.97<span class="u">%</span></div><div class="k">UPTIME</div></div>
+        <div class="stat"><div class="v">412<span class="u">MS</span></div><div class="k">P95</div></div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="col">
+        <div class="top"><span class="n"><span class="red">01</span> / 制造</span><svg class="ic" data-lucide="factory"></svg></div>
+        <h3>智能排程 Agent<span class="en">SCHEDULE · v3</span></h3>
+        <p>对接 MES、SCADA,根据订单与设备状态自动生成最优生产排程,以最小化切换损耗为目标。</p>
+        <div class="kpis"><div class="kpi"><div class="v">−18<span class="u">%</span></div><div class="k">SWITCHING LOSS</div></div><div class="kpi"><div class="v">+24<span class="u">%</span></div><div class="k">THROUGHPUT</div></div></div>
+      </div>
+      <div class="col featured">
+        <div class="top"><span class="n"><span class="red">02</span> / 能源</span><svg class="ic" data-lucide="zap"></svg></div>
+        <h3>电网巡检 Agent<span class="en">GRID-INSPECT</span></h3>
+        <p>多模态视觉与日志分析,7×24 持续监测变电站异常,自动生成工单,无人值守。</p>
+        <div class="kpis"><div class="kpi"><div class="v">7×24</div><div class="k">COVERAGE</div></div><div class="kpi"><div class="v">−62<span class="u">%</span></div><div class="k">FIELD COST</div></div></div>
+      </div>
+      <div class="col">
+        <div class="top"><span class="n"><span class="red">03</span> / 金融</span><svg class="ic" data-lucide="landmark"></svg></div>
+        <h3>风控审核 Agent<span class="en">RISK-CORE</span></h3>
+        <p>结合行内核心系统,毫秒级识别欺诈与异常交易,推理可解释,完全私有化部署。</p>
+        <div class="kpis"><div class="kpi"><div class="v">8<span class="u">MS</span></div><div class="k">DECISION</div></div><div class="kpi"><div class="v">99.4<span class="u">%</span></div><div class="k">RECALL</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>03</b> / 30</div>
+</section>
+
+<!-- 04 QUOTE -->
+<div class="slide-label"><span class="num">04</span> QUOTE <span class="desc">— field voice · oversize glyph</span></div>
+<section class="slide quote" data-screen-label="04 Quote">
+  <span class="corner-tick tr"></span><span class="corner-tick br"></span>
+  <div class="topbar" style="left: 96px;"><span class="l">VOICE · CIO PANEL · 2026.03</span><span class="r">CHAPTER 01 / 04</span></div>
+  <div class="stage">
+    <span class="ov-l">FROM THE FIELD · 来自现场</span>
+    <div class="glyph">"</div>
+    <h1>真正的价值不是更大的模型,<br/>而是 <em>Agent 能否走进现场</em>。</h1>
+    <div class="attr">
+      <div class="badge">王</div>
+      <div class="meta-x"><div class="name">王某 · CIO</div><div class="role">某头部能源集团</div></div>
+      <div class="src">SOURCE<b>INTERNAL · 2026.03.12</b></div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>04</b> / 30</div>
+</section>
+
+<!-- 05 COMPARISON -->
+<div class="slide-label"><span class="num">05</span> COMPARISON <span class="desc">— A vs B w/ axis-numbered list</span></div>
+<section class="slide comp" data-screen-label="05 Comparison">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">COMPARE · 05 / POSITIONING</span><span class="r">2 COLUMNS · 4 AXES</span></div>
+  <div class="stage">
+    <div class="head">
+      <div class="left"><span class="ov">POSITIONING · 定位</span><h1>水平大模型 <em style="color:var(--da-red-600); font-style:normal">vs</em> 垂直 Agent</h1></div>
+      <div class="vs">A — B / 4 AXES</div>
+    </div>
+    <div class="pair">
+      <div class="col-x">
+        <span class="ov-c">A · HORIZONTAL LLM · 水平模型</span>
+        <h2>通用,但不落地</h2>
+        <div class="li"><span class="axn">A1</span><svg data-lucide="circle-dashed"></svg><span>面向所有人,不深入任何一个行业流程</span></div>
+        <div class="li"><span class="axn">A2</span><svg data-lucide="circle-dashed"></svg><span>无法对接 MES / SCADA / 核心系统</span></div>
+        <div class="li"><span class="axn">A3</span><svg data-lucide="circle-dashed"></svg><span>无私有化方案,数据离开企业</span></div>
+        <div class="li"><span class="axn">A4</span><svg data-lucide="circle-dashed"></svg><span>价值停留在对话与文档生成</span></div>
+        <div class="foot-x"><span>SCOPE · BROAD</span><span>DEPTH · SHALLOW</span></div>
+      </div>
+      <div class="col-x hi">
+        <span class="ov-c">B · DRAGONAI · 垂直 AGENT</span>
+        <h2>专精,且能动手</h2>
+        <div class="li"><span class="axn">B1</span><svg data-lucide="check"></svg><span>每个行业一支 Agent,深度建模</span></div>
+        <div class="li"><span class="axn">B2</span><svg data-lucide="check"></svg><span>原生对接已有工业 / 金融系统</span></div>
+        <div class="li"><span class="axn">B3</span><svg data-lucide="check"></svg><span>可完全私有化,数据不出企业</span></div>
+        <div class="li"><span class="axn">B4</span><svg data-lucide="check"></svg><span>直接执行业务动作,而非给建议</span></div>
+        <div class="foot-x"><span>SCOPE · <b>VERTICAL</b></span><span>DEPTH · <b>EXECUTIVE</b></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>05</b> / 30</div>
+</section>
+
+<!-- 06 STAT -->
+<div class="slide-label"><span class="num">06</span> STAT TRIO <span class="desc">— 3 large numbers w/ deltas</span></div>
+<section class="slide stat-s" data-screen-label="06 Stats">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">RESULTS · 06 / TRACTION</span><span class="r">18 MONTHS · 9 ACCOUNTS</span></div>
+  <div class="stage">
+    <div class="head">
+      <div class="left"><span class="ov">NUMBERS · 18 个月运行数据</span><h1>结果 · The Outcome</h1></div>
+      <div class="right">PERIOD<b>2024.10 → 2026.04</b></div>
+    </div>
+    <div class="nums">
+      <div class="item"><div class="k">PILLAR · 01 · 制造</div><div class="v"><span class="accent">−18</span><span class="unit">%</span></div><div class="lbl">制造排程切换损耗下降<br/>覆盖 4 家头部工厂</div><div class="delta">vs BASELINE Q3·24</div></div>
+      <div class="item"><div class="k">PILLAR · 02 · 能源</div><div class="v"><span class="accent">7</span><span class="unit">×24</span></div><div class="lbl">电网巡检无人值守<br/>0 漏检 · 30 天</div><div class="delta">UPTIME 99.97%</div></div>
+      <div class="item"><div class="k">PILLAR · 03 · 客户</div><div class="v"><span class="accent">9</span><span class="unit">家</span></div><div class="lbl">头部企业客户已签约部署<br/>3 行业 · 2 央企</div><div class="delta">+5 IN PILOT</div></div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>06</b> / 30</div>
+</section>
+
+<!-- 07 CLOSING -->
+<div class="slide-label"><span class="num">07</span> CLOSING <span class="desc">— CTA + footline manifest</span></div>
+<section class="slide close-s" data-screen-label="07 Closing">
+  <img class="dragon" src="../assets/logo-dragonai-full-cutout.png" alt=""/>
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">END · 07 / NEXT STEPS</span><span class="r">REQUEST ACCESS</span></div>
+  <div class="stage">
+    <span class="ov-l">NEXT STEPS · 下一步</span>
+    <h1>欢迎走进<br/>我们的<em>现场</em>。</h1>
+    <div class="sub">三个行业,三周内完成 PoC 部署。剩下的事,Agent 会动手做完。</div>
+    <div class="actions">
+      <button class="cta">REQUEST ACCESS · 申请试用 <svg data-lucide="arrow-right"></svg></button>
+      <span class="cta-ghost">VIEW DOCS · 查看文档</span>
+    </div>
+    <div class="footline">
+      <div class="ft"><div class="k">CONTACT</div><div class="v">contact@dragonai.cn</div></div>
+      <div class="ft"><div class="k">DOCS</div><div class="v">dragonai.cn / docs</div></div>
+      <div class="ft"><div class="k">RUN ID</div><div class="v mono">2026-Q2 · 8A3F</div></div>
+      <div class="ft"><div class="k">REV</div><div class="v mono">2.4 · CN / EN</div></div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>07</b> / 30</div>
+</section>
+
+<!-- ═══════════ SECTION B · NEW VARIANTS (8–20) ═══════════ -->
+<div class="lib-head"><h2><span class="red">Section B.</span> New variants</h2><div class="meta">11 LAYOUTS · CONTENT-RICH + RHYTHM</div></div>
+
+<!-- 08 AGENDA -->
+<div class="slide-label"><span class="num">08</span> AGENDA / TOC <span class="desc">— 5-item table of contents</span></div>
+<section class="slide agenda" data-screen-label="08 Agenda">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">TOC · 08 / AGENDA</span><span class="r">5 CHAPTERS · 28 MIN</span></div>
+  <div class="stage">
+    <div class="left">
+      <span class="ov">AGENDA · 议程</span>
+      <h1>今天讲<br/>什么</h1>
+      <div class="sub">5 章 · 28 分钟。每章末尾留 2 分钟提问,最后整体 Q&A 10 分钟。</div>
+    </div>
+    <ol>
+      <li><span class="nx">01</span><div class="tx">问题在哪里<span class="en">PROBLEM · 4 MIN</span></div><span class="pg">→ 02</span></li>
+      <li class="cur"><span class="nx">02</span><div class="tx">我们的方法<span class="en">APPROACH · 6 MIN · NOW</span></div><span class="pg">→ 09</span></li>
+      <li><span class="nx">03</span><div class="tx">三大 Agent<span class="en">PRODUCT · 6 MIN</span></div><span class="pg">→ 14</span></li>
+      <li><span class="nx">04</span><div class="tx">客户与结果<span class="en">RESULTS · 6 MIN</span></div><span class="pg">→ 22</span></li>
+      <li><span class="nx">05</span><div class="tx">下一步<span class="en">NEXT · 4 MIN</span></div><span class="pg">→ 28</span></li>
+    </ol>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>08</b> / 30</div>
+</section>
+
+<!-- 09 PROCESS -->
+<div class="slide-label"><span class="num">09</span> PROCESS / 4-STEP <span class="desc">— phased timeline w/ active state</span></div>
+<section class="slide process" data-screen-label="09 Process">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">PROCESS · 09 / 4-PHASE DELIVERY</span><span class="r">3 WEEKS · POC</span></div>
+  <div class="stage">
+    <div class="head"><div class="left"><span class="ov">DELIVERY · 落地节奏</span><h1>3 周交付一个 Agent</h1></div></div>
+    <div class="rail">
+      <div class="steps">
+        <div class="step done"><div class="dot"></div><div class="ph">PHASE 01 · DAY 1–3</div><h3>现场调研</h3><p>梳理现有系统接口、权限边界、关键业务事件,形成 Agent 工作清单。</p><span class="tag">SCOPE LOCKED</span></div>
+        <div class="step active"><div class="dot"></div><div class="ph">PHASE 02 · DAY 4–10</div><h3>场景建模</h3><p>把每一个业务动作拆成可执行原子步骤,形成 Agent 决策图。</p><span class="tag">IN PROGRESS</span></div>
+        <div class="step"><div class="dot"></div><div class="ph">PHASE 03 · DAY 11–17</div><h3>影子运行</h3><p>Agent 与人类操作并行运行,沉淀差异样本,持续微调。</p><span class="tag">SHADOW MODE</span></div>
+        <div class="step"><div class="dot"></div><div class="ph">PHASE 04 · DAY 18–21</div><h3>正式交接</h3><p>切换为主路径,人类只在异常时介入。建立 SLA 与告警链。</p><span class="tag">HAND-OVER</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>09</b> / 30</div>
+</section>
+
+<!-- 10 ARCHITECTURE -->
+<div class="slide-label"><span class="num">10</span> ARCHITECTURE <span class="desc">— stacked layer diagram</span></div>
+<section class="slide arch" data-screen-label="10 Architecture">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">ARCH · 10 / STACK</span><span class="r">5 LAYERS · 4 RUNTIMES</span></div>
+  <div class="stage">
+    <div class="head"><div class="left"><span class="ov">ARCHITECTURE · 系统架构</span><h1>烛龙平台 · 五层栈</h1></div><div class="meta-h">PRIVATE-DEPLOY<b>K8S · ARM/X86</b></div></div>
+    <div class="stack">
+      <div class="layer"><div class="lbl-l"><div class="k">L5 · INTERFACE</div><div class="v">界面层</div></div><div class="blocks"><div class="b">控制台<small>CONSOLE</small></div><div class="b">Web SDK<small>WEB</small></div><div class="b">Agent API<small>REST/GRPC</small></div><div class="b">移动端<small>MOBILE</small></div></div><div class="ver-x">v 2.4</div></div>
+      <div class="layer hl"><div class="lbl-l"><div class="k">L4 · AGENT CORE</div><div class="v">智能体内核</div></div><div class="blocks"><div class="b">规划器<small>PLANNER</small></div><div class="b">记忆库<small>MEMORY</small></div><div class="b">工具调用<small>TOOLS</small></div><div class="b">反思<small>REFLECT</small></div></div><div class="ver-x">v 3.1</div></div>
+      <div class="layer"><div class="lbl-l"><div class="k">L3 · MODEL</div><div class="v">模型层</div></div><div class="blocks"><div class="b">行业 LLM<small>72B / 32B</small></div><div class="b">视觉<small>VLM</small></div><div class="b">语音<small>ASR/TTS</small></div><div class="b">嵌入<small>EMBED</small></div></div><div class="ver-x">v 2.0</div></div>
+      <div class="layer"><div class="lbl-l"><div class="k">L2 · ADAPTERS</div><div class="v">系统接入</div></div><div class="blocks"><div class="b">MES / SCADA<small>INDUSTRY</small></div><div class="b">核心银行<small>FINANCE</small></div><div class="b">SAP / 钉钉<small>ENTERPRISE</small></div><div class="b">摄像头<small>VISION</small></div></div><div class="ver-x">28 CONN.</div></div>
+      <div class="layer"><div class="lbl-l"><div class="k">L1 · INFRA</div><div class="v">基础设施</div></div><div class="blocks"><div class="b">推理集群<small>GPU/NPU</small></div><div class="b">向量库<small>VECTOR DB</small></div><div class="b">审计日志<small>AUDIT</small></div><div class="b">国密<small>SM2/SM4</small></div></div><div class="ver-x">PRIV.</div></div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>10</b> / 30</div>
+</section>
+
+<!-- 11 KPI DASHBOARD -->
+<div class="slide-label"><span class="num">11</span> KPI DASHBOARD <span class="desc">— 4 cards + bottom chart strip</span></div>
+<section class="slide kpi-d" data-screen-label="11 KPI dashboard">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">METRICS · 11 / Q2-2026</span><span class="r">LIVE · UPDATED 09:42</span></div>
+  <div class="stage">
+    <div class="head"><div class="left"><span class="ov">METRICS · 实时指标</span><h1>平台运行状况</h1></div><div class="ver-h">PERIOD<b>2026.04.01 — 2026.04.28</b></div></div>
+    <div class="row">
+      <div class="card hl"><div class="top"><span class="k">UPTIME</span><svg class="ico" data-lucide="activity"></svg></div><div class="v"><span class="accent">99.97</span><span class="u">%</span></div><div class="delta up">+0.04 vs 上月</div></div>
+      <div class="card"><div class="top"><span class="k">P95 LATENCY</span><svg class="ico" data-lucide="zap"></svg></div><div class="v">412<span class="u">ms</span></div><div class="delta up">−18ms</div></div>
+      <div class="card"><div class="top"><span class="k">AGENT RUNS</span><svg class="ico" data-lucide="play"></svg></div><div class="v">2.41<span class="u">M</span></div><div class="delta up">+11.2%</div></div>
+      <div class="card"><div class="top"><span class="k">AUTO-RESOLVE</span><svg class="ico" data-lucide="check-circle-2"></svg></div><div class="v">94.6<span class="u">%</span></div><div class="delta up">+2.1%</div></div>
+    </div>
+    <div class="chart">
+      <div class="ct"><span class="k">DAILY · AGENT RUNS / AUTO-RESOLVE</span><span class="ax">28 DAYS</span></div>
+      <div class="area">
+        <svg viewBox="0 0 1100 240" preserveAspectRatio="none" style="width:100%; height:100%;">
+          <g stroke="#E4DED3" stroke-width="1">
+            <line x1="0" y1="0" x2="1100" y2="0"/><line x1="0" y1="60" x2="1100" y2="60"/><line x1="0" y1="120" x2="1100" y2="120"/><line x1="0" y1="180" x2="1100" y2="180"/>
+          </g>
+          <polyline fill="none" stroke="#2B2B2B" stroke-width="1.5" points="0,180 40,170 80,168 120,160 160,150 200,148 240,140 280,135 320,130 360,128 400,118 440,114 480,108 520,100 560,96 600,90 640,86 680,80 720,72 760,68 800,60 840,56 880,50 920,44 960,38 1000,30 1040,28 1080,22"/>
+          <polyline fill="rgba(168,32,26,0.12)" stroke="#A8201A" stroke-width="2" points="0,210 40,200 80,205 120,190 160,185 200,180 240,170 280,160 320,165 360,150 400,140 440,135 480,125 520,118 560,108 600,102 640,90 680,82 720,76 760,68 800,60 840,52 880,44 920,38 960,32 1000,28 1040,22 1080,18 1080,240 0,240"/>
+          <g fill="#A8201A">
+            <circle cx="320" cy="165" r="3"/><circle cx="600" cy="102" r="3"/><circle cx="1080" cy="18" r="4"/>
+          </g>
+          <g font-family="JetBrains Mono" font-size="9" fill="#8A8580">
+            <text x="0" y="234">04.01</text><text x="540" y="234">04.14</text><text x="1060" y="234" text-anchor="end">04.28</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>11</b> / 30</div>
+</section>
+
+<!-- 12 BIG IMAGE -->
+<div class="slide-label"><span class="num">12</span> IMAGE / TEXT-LEFT <span class="desc">— 50/50 hero w/ dark feature panel</span></div>
+<section class="slide big-i" data-screen-label="12 Image left">
+  <span class="corner-tick tl"></span><span class="corner-tick bl"></span>
+  <div class="topbar"><span class="l">FEATURE · 12 / VISION</span><span class="r">CASE · INDUSTRIAL</span></div>
+  <div class="stage">
+    <div class="left-x">
+      <div>
+        <span class="ov">CASE · 现场视角</span>
+        <h1>当 Agent<br/>走进车间。</h1>
+        <p>不是更智能的对话框,而是一只能看懂仪表、能开工单、能跨班次接力的数字工人。</p>
+      </div>
+      <div class="pts">
+        <div class="pt"><span class="nm">01</span><span class="tx">看得懂 4K 工业相机的实时画面</span></div>
+        <div class="pt"><span class="nm">02</span><span class="tx">读得懂 PLC 与 SCADA 历史日志</span></div>
+        <div class="pt"><span class="nm">03</span><span class="tx">写得了 MES 的工单与排程</span></div>
+        <div class="pt"><span class="nm">04</span><span class="tx">说得清每一步推理的依据</span></div>
+      </div>
+    </div>
+    <div class="right-x">
+      <div class="img-ph"></div>
+      <div class="grid"></div>
+      <img class="dragon-x" src="../assets/logo-dragonai-full-cutout.png" alt=""/>
+      <div class="caption-x"><span>RUNTIME · GRID-INSPECT v3</span><span>FRAME 02:14:38 · CN-BJ-08</span></div>
+    </div>
+  </div>
+  <div class="pgnum"><b>12</b> / 30</div>
+</section>
+
+<!-- 13 ROADMAP -->
+<div class="slide-label"><span class="num">13</span> ROADMAP <span class="desc">— 5-quarter horizontal timeline</span></div>
+<section class="slide timeline-r" data-screen-label="13 Roadmap">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">ROADMAP · 13 / 18-MONTH HORIZON</span><span class="r">5 QUARTERS</span></div>
+  <div class="stage">
+    <div class="head"><div class="left"><span class="ov">ROADMAP · 路线图</span><h1>未来 18 个月</h1></div></div>
+    <div class="axis">
+      <div class="col-r done"><div class="y">2025</div><div class="qmark"></div><div class="yt">Q4 · DONE</div><h3>核心内核 v3</h3><ul><li>规划器重构</li><li>多 Agent 协作</li><li>3 行业模板</li></ul></div>
+      <div class="col-r now"><div class="y">2026</div><div class="qmark"></div><div class="yt">Q2 · NOW</div><h3>开放接入</h3><ul><li>开放 SDK & 文档</li><li>新增金融模板</li><li>5 家头部签约</li></ul></div>
+      <div class="col-r"><div class="y">2026</div><div class="qmark"></div><div class="yt">Q3 · NEXT</div><h3>国际化</h3><ul><li>东南亚试点</li><li>多语言推理</li><li>合规框架</li></ul></div>
+      <div class="col-r"><div class="y">2026</div><div class="qmark"></div><div class="yt">Q4</div><h3>生态市场</h3><ul><li>第三方 Agent 商店</li><li>合作伙伴计划</li></ul></div>
+      <div class="col-r"><div class="y">2027</div><div class="qmark"></div><div class="yt">Q1</div><h3>下一行业</h3><ul><li>医疗 / 物流</li><li>OEM 合作</li></ul></div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>13</b> / 30</div>
+</section>
+
+<!-- 14 TEAM -->
+<div class="slide-label"><span class="num">14</span> TEAM <span class="desc">— 4 founders · serif glyph portrait</span></div>
+<section class="slide team" data-screen-label="14 Team">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">TEAM · 14 / FOUNDERS</span><span class="r">4 PEOPLE · 60 YRS</span></div>
+  <div class="stage">
+    <div class="head"><div class="left"><span class="ov">TEAM · 团队</span><h1>谁在做这件事</h1></div></div>
+    <div class="grid-t">
+      <div class="card-p"><div class="ph"><div class="glyph-p">陈</div></div><div class="info"><div class="nm">陈某<span class="en">CHEN · CEO</span></div><div class="role">CEO · 创始人</div><div class="bio">15 年工业软件经验,前 ABB 中国研发负责人。</div></div></div>
+      <div class="card-p"><div class="ph"><div class="glyph-p">林</div></div><div class="info"><div class="nm">林某<span class="en">LIN · CTO</span></div><div class="role">CTO · 技术合伙人</div><div class="bio">前阿里达摩院,LLM 训练与 Agent 框架专家。</div></div></div>
+      <div class="card-p"><div class="ph"><div class="glyph-p">赵</div></div><div class="info"><div class="nm">赵某<span class="en">ZHAO · COO</span></div><div class="role">COO · 运营合伙人</div><div class="bio">前华为政企,主导多个央企数字化交付。</div></div></div>
+      <div class="card-p"><div class="ph"><div class="glyph-p">周</div></div><div class="info"><div class="nm">周某<span class="en">ZHOU · CSO</span></div><div class="role">CSO · 战略</div><div class="bio">前麦肯锡咨询合伙人,行业落地路径设计。</div></div></div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>14</b> / 30</div>
+</section>
+
+<!-- 15 LOGO WALL -->
+<div class="slide-label"><span class="num">15</span> CLIENT LOGOS <span class="desc">— 5×3 wall + summary strip</span></div>
+<section class="slide logos" data-screen-label="15 Client logos">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">CLIENTS · 15 / DEPLOYED</span><span class="r">9 ACCOUNTS · 3 INDUSTRIES</span></div>
+  <div class="stage">
+    <div class="head">
+      <div class="left"><span class="ov">CLIENTS · 客户</span><h1>谁在用</h1></div>
+      <div class="meta-h">DEPLOYED · 已签约<b>9 家头部</b></div>
+    </div>
+    <div class="grid-l">
+      <div class="cell hl"><span class="meta-c">M01 · 制造</span>东方电气</div>
+      <div class="cell"><span class="meta-c">M02 · 制造</span>三一重工</div>
+      <div class="cell"><span class="meta-c">M03 · 制造</span>美的集团</div>
+      <div class="cell"><span class="meta-c">M04 · 制造</span>海尔智家</div>
+      <div class="cell"><span class="meta-c">E01 · 能源</span>国家电网</div>
+      <div class="cell"><span class="meta-c">E02 · 能源</span>中国石油</div>
+      <div class="cell hl"><span class="meta-c">E03 · 能源</span>南方电网</div>
+      <div class="cell"><span class="meta-c">F01 · 金融</span>工商银行</div>
+      <div class="cell"><span class="meta-c">F02 · 金融</span>招商银行</div>
+      <div class="cell"><span class="meta-c">— · 试点</span>+ 5 在试</div>
+    </div>
+    <div class="summary">
+      <div class="s"><div class="v">9<span class="u">家</span></div><div class="k">SIGNED</div></div>
+      <div class="s"><div class="v">5<span class="u">家</span></div><div class="k">PILOT</div></div>
+      <div class="s"><div class="v">2<span class="u">家</span></div><div class="k">CENTRAL SOE</div></div>
+      <div class="s"><div class="v">¥ 41<span class="u">M</span></div><div class="k">CONTRACT TCV</div></div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>15</b> / 30</div>
+</section>
+
+<!-- 16 CASE STUDY DETAIL -->
+<div class="slide-label"><span class="num">16</span> CASE STUDY <span class="desc">— story / quote left · 4 results + chart right</span></div>
+<section class="slide case-d" data-screen-label="16 Case study">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">CASE · 16 / GRID-INSPECT</span><span class="r">CN · POWER GRID</span></div>
+  <div class="stage">
+    <div class="left-c">
+      <span class="tag-c">CASE STUDY · 01 / 能源</span>
+      <h1>无人值守的<br/>变电站。</h1>
+      <p class="lead">某省网公司 38 座变电站,每天巡检 1.4 万次,以前需要 26 名巡检员轮班 7×24,现在 Agent 自己看、自己开工单。</p>
+      <div class="quote-c">"上线第三周,我们才发现两位老员工在偷偷看 Agent 写的工单 — 写得比他们清楚。"<div class="src-c">— 运维总监 · 2026.02</div></div>
+      <div class="meta-c">
+        <div class="item"><div class="k">DURATION</div><div class="v">8 周 PoC + 12 周 GA</div></div>
+        <div class="item"><div class="k">SCOPE</div><div class="v">38 站 · 612 路视频</div></div>
+        <div class="item"><div class="k">DEPLOYMENT</div><div class="v">私有化 · 国密</div></div>
+        <div class="item"><div class="k">STATUS</div><div class="v">PRODUCTION · GA</div></div>
+      </div>
+    </div>
+    <div class="right-c">
+      <div class="ct-c"><span class="k">RESULTS · 18 个月</span><span class="ax">2024.10 → 2026.04</span></div>
+      <div class="results">
+        <div class="r"><div class="k">FIELD COST</div><div class="v">−62<span class="u">%</span></div><div class="lbl">现场巡检成本下降</div></div>
+        <div class="r"><div class="k">DETECTION</div><div class="v">+34<span class="u">%</span></div><div class="lbl">隐患发现率提升</div></div>
+        <div class="r"><div class="k">RESPONSE</div><div class="v">8<span class="u">分</span></div><div class="lbl">从发现到工单中位数</div></div>
+        <div class="r"><div class="k">MISSED</div><div class="v">0</div><div class="lbl">连续 30 天 0 漏检</div></div>
+      </div>
+      <div class="chart-c">
+        <div class="ct2"><span>DETECTIONS / DAY</span><span>BASELINE → AGENT</span></div>
+        <svg viewBox="0 0 480 130" preserveAspectRatio="none" style="width:100%; height:100%;">
+          <g stroke="#E4DED3" stroke-width="1"><line x1="0" y1="20" x2="480" y2="20"/><line x1="0" y1="65" x2="480" y2="65"/><line x1="0" y1="110" x2="480" y2="110"/></g>
+          <polyline fill="none" stroke="#8A8580" stroke-width="1" stroke-dasharray="2,3" points="0,80 60,82 120,75 180,82 240,78 300,82 360,80 420,78 480,80"/>
+          <polyline fill="rgba(168,32,26,0.14)" stroke="#A8201A" stroke-width="2" points="0,82 60,76 120,68 180,55 240,46 300,36 360,30 420,24 480,18 480,130 0,130"/>
+          <g font-family="JetBrains Mono" font-size="9" fill="#8A8580"><text x="0" y="126">M0</text><text x="240" y="126">M9</text><text x="476" y="126" text-anchor="end">M18</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>16</b> / 30</div>
+</section>
+
+<!-- 17 FEATURE GRID -->
+<div class="slide-label"><span class="num">17</span> FEATURE GRID 2×3 <span class="desc">— 6 capabilities</span></div>
+<section class="slide features" data-screen-label="17 Feature grid">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">CAPABILITIES · 17 / 6 PILLARS</span><span class="r">PLATFORM-WIDE</span></div>
+  <div class="stage">
+    <div class="head"><div class="left"><span class="ov">CAPABILITIES · 平台能力</span><h1>Agent 工作所需的一切</h1></div></div>
+    <div class="grid-f">
+      <div class="ft hl"><span class="nm-f"><span class="red">F·01</span> / PLANNING</span><svg class="ic" data-lucide="git-branch"></svg><h3>多步规划</h3><p>把模糊目标拆成可执行原子动作,失败回滚,过程可追溯。</p><span class="badge-f">CORE</span></div>
+      <div class="ft"><span class="nm-f"><span class="red">F·02</span> / TOOLS</span><svg class="ic" data-lucide="wrench"></svg><h3>工具调用</h3><p>200+ 内置工具,自定义 OpenAPI 接入只需 5 分钟。</p><span class="badge-f">200+ TOOLS</span></div>
+      <div class="ft"><span class="nm-f"><span class="red">F·03</span> / MEMORY</span><svg class="ic" data-lucide="database"></svg><h3>长期记忆</h3><p>跨会话沉淀业务知识与个人偏好,完全私有化向量存储。</p><span class="badge-f">PRIVATE</span></div>
+      <div class="ft"><span class="nm-f"><span class="red">F·04</span> / VISION</span><svg class="ic" data-lucide="eye"></svg><h3>多模态感知</h3><p>实时视频流、图纸、传感器,统一进入推理上下文。</p><span class="badge-f">VLM</span></div>
+      <div class="ft"><span class="nm-f"><span class="red">F·05</span> / GUARDRAILS</span><svg class="ic" data-lucide="shield"></svg><h3>安全护栏</h3><p>策略引擎 + 审计日志 + 紧急熔断,合规审查随时可追溯。</p><span class="badge-f">SOC 2</span></div>
+      <div class="ft"><span class="nm-f"><span class="red">F·06</span> / EVAL</span><svg class="ic" data-lucide="line-chart"></svg><h3>持续评估</h3><p>每个 Agent 自带评估集,质量回归自动报警。</p><span class="badge-f">EVAL HARNESS</span></div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>17</b> / 30</div>
+</section>
+
+<!-- 18 CHART -->
+<div class="slide-label"><span class="num">18</span> CHART + INSIGHTS <span class="desc">— line chart left, takeaways right</span></div>
+<section class="slide chart-s" data-screen-label="18 Chart">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">DATA · 18 / TRACTION</span><span class="r">CONTRACT TCV · 18 MO</span></div>
+  <div class="stage">
+    <div class="head">
+      <div class="left"><span class="ov">DATA · 增长曲线</span><h1>合同金额 · 18 个月</h1></div>
+      <div class="legend-h"><div class="lg">BASELINE</div><div class="lg r">CONTRACT TCV</div></div>
+    </div>
+    <div class="body">
+      <div class="left-c">
+        <div class="ct"><span>¥ MILLIONS</span><span>2024.10 → 2026.04</span></div>
+        <div class="area-c">
+          <svg viewBox="0 0 700 280" preserveAspectRatio="none" style="width:100%; height:100%;">
+            <g stroke="#E4DED3" stroke-width="1">
+              <line x1="0" y1="40" x2="700" y2="40"/><line x1="0" y1="100" x2="700" y2="100"/><line x1="0" y1="160" x2="700" y2="160"/><line x1="0" y1="220" x2="700" y2="220"/>
+            </g>
+            <g font-family="JetBrains Mono" font-size="10" fill="#8A8580">
+              <text x="0" y="36">¥40M</text><text x="0" y="96">¥30M</text><text x="0" y="156">¥20M</text><text x="0" y="216">¥10M</text>
+            </g>
+            <polyline fill="none" stroke="#8A8580" stroke-width="1.2" stroke-dasharray="3,3" points="60,250 120,245 180,238 240,232 300,225 360,218 420,210 480,202 540,194 600,186 660,180"/>
+            <polyline fill="rgba(168,32,26,0.10)" stroke="#A8201A" stroke-width="2.5" points="60,260 120,250 180,238 240,225 300,205 360,180 420,150 480,118 540,90 600,60 660,28 660,280 60,280"/>
+            <g fill="#A8201A"><circle cx="180" cy="238" r="3"/><circle cx="360" cy="180" r="3"/><circle cx="540" cy="90" r="3"/><circle cx="660" cy="28" r="4"/></g>
+            <g font-family="JetBrains Mono" font-size="9" fill="#8A8580">
+              <text x="60" y="276">10·24</text><text x="240" y="276">04·25</text><text x="420" y="276">10·25</text><text x="660" y="276" text-anchor="end">04·26</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="right-c">
+        <div class="insight"><div class="k">INSIGHT · 01</div><h4>S 型增长拐点</h4><p>第 9 个月签约速度翻倍,行业模板带来复制效应。</p></div>
+        <div class="insight"><div class="k">INSIGHT · 02</div><h4>毛利结构优化</h4><p>从首单 28% 提升到 Q1·26 的 61%,平台型杠杆显现。</p></div>
+        <div class="insight"><div class="k">INSIGHT · 03</div><h4>下一阶段假设</h4><p>2026 全年保守 ¥120M 合同金额,2 个新行业进入试点。</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>18</b> / 30</div>
+</section>
+
+<!-- 19 BIG NUMBER (DARK) -->
+<div class="slide-label"><span class="num">19</span> BIG NUMBER · DARK <span class="desc">— hero stat on ink ground</span></div>
+<section class="slide hero-n" data-screen-label="19 Big number">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="grid-n"></div>
+  <div class="topbar"><span class="l">HERO · 19 / SINGLE METRIC</span><span class="r">FY · 2026 PROJECTION</span></div>
+  <div class="stage">
+    <span class="ov-h">FY 2026 · PROJECTED OUTCOME</span>
+    <div class="v-big"><span class="accent">2.41</span><span class="unit">M</span></div>
+    <div class="ctx">
+      <div>
+        <h2>每月 240 万次<br/>Agent 自主执行</h2>
+        <p>跨 9 家客户、3 个行业的真实生产负载,全部经过审计与回放,人类只在异常时介入。</p>
+      </div>
+      <div class="item"><div class="k">PEAK · QPS</div><div class="v"><span class="red">4,180</span> / s</div></div>
+      <div class="item"><div class="k">AUTO-RESOLVE</div><div class="v"><span class="red">94.6</span> %</div></div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full-cutout.png" style="filter: invert(1) brightness(2)"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>19</b> / 30</div>
+</section>
+
+<!-- 20 DIVIDER (RED) -->
+<div class="slide-label"><span class="num">20</span> DIVIDER · RED <span class="desc">— full-bleed intermission / chapter break</span></div>
+<section class="slide divider-x" data-screen-label="20 Divider">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="grid-d"></div>
+  <div class="topbar"><span class="l">INTERMISSION · 20 / —</span><span class="r">CHAPTER BREAK</span></div>
+  <div class="stage">
+    <span class="ov-d">PART TWO · 第二部分</span>
+    <h1>看完是什么。<br/>接下来,看怎么做。</h1>
+    <div class="sub-d">从「为什么」到「怎么做」 — 接下来的章节聚焦交付节奏与运行数据。</div>
+    <div class="footer-d"><span>BREAK · 03 MIN</span><span>UP NEXT · CH·02 / APPROACH</span></div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full-cutout.png" style="filter: invert(1) brightness(2)"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>20</b> / 30</div>
+</section>
+
+<!-- 21 INDEX CARD -->
+<div class="slide-label"><span class="num">21</span> INDEX CARD <span class="desc">— catalog · drop-cap · seal</span></div>
+<section class="slide index-c" data-screen-label="21 Index card">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">SPECIMEN · 21 / FILED</span><span class="r">CATALOG · DA·004</span></div>
+  <div class="stage">
+    <div class="head">
+      <div class="cat-no">04<sup>DA·SPEC·004</sup></div>
+      <div class="ttl">烛龙智元 · 智能体规范<span class="en">DragonAI · Agent Specification</span></div>
+      <div class="stamp">FILED · 2026<b>已归档</b></div>
+    </div>
+    <div class="body-c">
+      <div class="left-i">
+        <p class="lead-i">每一个智能体都是一份契约 — 在它被部署之前,必须先讲清楚它的职责边界、数据来源与失败回退。</p>
+        <p>智能体不是黑盒。它是一份可被审计、可被回放、可被裁剪的工作流。在烛龙智元的体系里,任何上线的智能体都必须通过四项审查:权限范围、可观测性、回退路径、合规边界。这不是束缚 — 这是让它能进入关键业务的前提条件。</p>
+        <p>我们把这套规范命名为 <b style="color:var(--da-red-600); font-weight:500;">Specimen</b> — 标本。每一份标本都被编号、归档、可被同行复核。它既是工程交付物,也是组织信任的载体。</p>
+      </div>
+      <div class="right-i">
+        <div class="meta-i">
+          <div class="item"><div class="k">Authority</div><div class="v">智能体管理委员会</div></div>
+          <div class="item"><div class="k">Effective</div><div class="v mono">2026·04·01</div></div>
+          <div class="item"><div class="k">Revision</div><div class="v mono">v2.4 · stable</div></div>
+          <div class="item"><div class="k">Domain</div><div class="v">All Industry Verticals</div></div>
+          <div class="item"><div class="k">Audit</div><div class="v">每季度 · Q-cycle</div></div>
+          <div class="item"><div class="k">Compliance</div><div class="v mono">ISO 42001 · GB/T</div></div>
+        </div>
+        <div class="seal">
+          <div class="glyph-s">龙</div>
+          <div class="tx"><b>SEALED · 已用印</b>本规范由烛龙智元伦理委员会复核并加印,任何修订须提交三方会签。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full-cutout.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>21</b> / 30</div>
+</section>
+
+<!-- 22 EDITORIAL -->
+<div class="slide-label"><span class="num">22</span> EDITORIAL <span class="desc">— vertical gutter · pull-quote · 2-col</span></div>
+<section class="slide editorial" data-screen-label="22 Editorial">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">EDITORIAL · 22 / VOICE</span><span class="r">FEATURE · LONG-FORM</span></div>
+  <div class="stage">
+    <div class="gutter-l">
+      <div class="top-g">ISSUE · 04 · 2026</div>
+      <div class="han-g">长读</div>
+      <div class="bot-g">CH · 02 / 12</div>
+    </div>
+    <div class="center-e">
+      <span class="kicker-e">FEATURE · 长读 · 04 / 2026</span>
+      <h1>在被自动化之前,<br/>先把<em>责任</em>讲清楚。</h1>
+      <div class="deck-e">真正能进入关键业务的 AI,不是更聪明的那一个,而是更<b style="color:var(--da-red-600); font-weight:500;">能被托付</b>的那一个 — 我们花了三年,只为把"托付"这件事做成产品。</div>
+      <div class="byline-e"><span><b>BY</b> 编辑部</span><span><b>READ</b> 12 MIN</span><span><b>FILED</b> 04·02·2026</span></div>
+    </div>
+    <div class="right-e">
+      <div class="pull">"先把边界写在合同里 — 然后,智能体才能动手。这不是工程问题,这是责任设计。"</div>
+      <div class="body-e">
+        <p>过去三十六个月里,我们在九家头部企业里部署了智能体。每一次,真正卡住交付节奏的不是模型能力,而是责任不清。</p>
+        <p>谁来为一次错误的发货负责?谁可以越过审批阈值?谁拥有撤销权?这些问题在传统 SaaS 里被合同回避,但在智能体这里,必须被写进系统本身。</p>
+        <p>我们的做法是:每一个上线智能体,都附带一份 <b>Specimen</b> 文件 — 它定义可执行域、阈值、回退、审计。这份文件不在配置里,它<b>就是配置</b>。</p>
+      </div>
+      <div class="footnotes"><b>① </b>引自《智能体伦理白皮书 · 2026 》第 14 节<br/><b>② </b>截至 2026·Q1 累计部署 27 套</div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full-cutout.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>22</b> / 30</div>
+</section>
+
+<!-- 23 DATA MATRIX -->
+<div class="slide-label"><span class="num">23</span> DATA MATRIX <span class="desc">— ranked specimen table · highlight row</span></div>
+<section class="slide matrix-x" data-screen-label="23 Data matrix">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">PORTFOLIO · 23 / SPECIMENS</span><span class="r">9 ACTIVE · Q1·2026</span></div>
+  <div class="stage">
+    <div class="head">
+      <div>
+        <div style="font-family: var(--da-font-mono); font-size: 11px; color: var(--da-red-600); letter-spacing: 0.22em; text-transform: uppercase;">Specimen Registry · 智能体名录</div>
+        <h1>八套智能体 · 一张总表。</h1>
+      </div>
+      <div class="meta-h">SORTED BY · CONTRACT TCV<b>¥ 135.6M · TOTAL</b></div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 28%;">Specimen · 智能体</th>
+          <th style="width: 14%;">Domain</th>
+          <th style="width: 12%;">Status</th>
+          <th class="r" style="width: 16%;">Coverage</th>
+          <th class="r" style="width: 14%;">Calls / mo</th>
+          <th class="r" style="width: 16%;">TCV</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hl">
+          <td><span class="ix-x">DA·001</span><span class="nm-x">烛龙 · 巡检</span><div class="sub-x">Industrial Inspection Agent</div></td>
+          <td>能源 · 电力</td>
+          <td><span class="pill-x">RUNNING</span></td>
+          <td class="r"><span class="bar-x"><i style="width: 92%"></i></span>92%</td>
+          <td class="r">3.2 M</td>
+          <td class="r">¥ 38.0 M</td>
+        </tr>
+        <tr>
+          <td><span class="ix-x">DA·002</span><span class="nm-x">烛龙 · 风控</span><div class="sub-x">Risk Sentinel Agent</div></td>
+          <td>金融 · 银行</td>
+          <td><span class="pill-x">RUNNING</span></td>
+          <td class="r"><span class="bar-x"><i style="width: 78%"></i></span>78%</td>
+          <td class="r">8.4 M</td>
+          <td class="r">¥ 24.5 M</td>
+        </tr>
+        <tr>
+          <td><span class="ix-x">DA·003</span><span class="nm-x">烛龙 · 调度</span><div class="sub-x">Logistics Dispatch Agent</div></td>
+          <td>制造 · 物流</td>
+          <td><span class="pill-x">RUNNING</span></td>
+          <td class="r"><span class="bar-x"><i style="width: 64%"></i></span>64%</td>
+          <td class="r">1.1 M</td>
+          <td class="r">¥ 21.0 M</td>
+        </tr>
+        <tr>
+          <td><span class="ix-x">DA·004</span><span class="nm-x">烛龙 · 客服</span><div class="sub-x">Customer Care Agent</div></td>
+          <td>零售 · 服务</td>
+          <td><span class="pill-x">RUNNING</span></td>
+          <td class="r"><span class="bar-x"><i style="width: 56%"></i></span>56%</td>
+          <td class="r">12.6 M</td>
+          <td class="r">¥ 18.2 M</td>
+        </tr>
+        <tr>
+          <td><span class="ix-x">DA·005</span><span class="nm-x">烛龙 · 文档</span><div class="sub-x">Document Synthesis Agent</div></td>
+          <td>法务 · 合规</td>
+          <td><span class="pill-x">RUNNING</span></td>
+          <td class="r"><span class="bar-x"><i style="width: 48%"></i></span>48%</td>
+          <td class="r">0.7 M</td>
+          <td class="r">¥ 14.6 M</td>
+        </tr>
+        <tr>
+          <td><span class="ix-x">DA·006</span><span class="nm-x">烛龙 · 招聘</span><div class="sub-x">Talent Sourcing Agent</div></td>
+          <td>人力 · HR</td>
+          <td><span class="pill-x" style="opacity:0.6;">PILOT</span></td>
+          <td class="r"><span class="bar-x"><i style="width: 32%"></i></span>32%</td>
+          <td class="r">0.3 M</td>
+          <td class="r">¥ 11.4 M</td>
+        </tr>
+        <tr>
+          <td><span class="ix-x">DA·007</span><span class="nm-x">烛龙 · 制造</span><div class="sub-x">Plant Operations Agent</div></td>
+          <td>制造 · 工艺</td>
+          <td><span class="pill-x" style="opacity:0.6;">PILOT</span></td>
+          <td class="r"><span class="bar-x"><i style="width: 28%"></i></span>28%</td>
+          <td class="r">0.4 M</td>
+          <td class="r">¥ 8.8 M</td>
+        </tr>
+        <tr>
+          <td><span class="ix-x">DA·008</span><span class="nm-x">烛龙 · 基础</span><div class="sub-x">Base Foundation Agent</div></td>
+          <td>平台 · 基座</td>
+          <td><span class="pill-x">RUNNING</span></td>
+          <td class="r"><span class="bar-x"><i style="width: 100%"></i></span>100%</td>
+          <td class="r">— —</td>
+          <td class="r">¥ 2.3 M</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">合计 · TOTAL · 8 SPECIMENS</td>
+          <td class="r">26.7 M / mo</td>
+          <td class="r">¥ 135.6 M</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full-cutout.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>23</b> / 30</div>
+</section>
+
+<!-- 24 BLUEPRINT -->
+<div class="slide-label"><span class="num">24</span> BLUEPRINT <span class="desc">— technical schematic · grid paper · annotations</span></div>
+<section class="slide blueprint" data-screen-label="24 Blueprint">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">SCHEMATIC · 24 / TOPOLOGY</span><span class="r">DWG · DA·TOPO·R3</span></div>
+  <div class="stage">
+    <div class="head">
+      <div>
+        <div style="font-family: var(--da-font-mono); font-size: 11px; color: var(--da-red-600); letter-spacing: 0.22em; text-transform: uppercase;">Drawing No. DA·TOPO·R3 · 拓扑图</div>
+        <h1>智能体拓扑 · 责任域分隔。</h1>
+      </div>
+      <div class="scale-b">DRAWING · 1 : 1<b>REVISION · R3</b></div>
+    </div>
+    <div class="canvas-b">
+      <svg viewBox="0 0 1600 540" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#A8201A"/>
+          </marker>
+          <marker id="ad" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#2B2B2B"/>
+          </marker>
+        </defs>
+        <!-- swim lanes -->
+        <line x1="0" y1="120" x2="1600" y2="120" stroke="#D9D2C2" stroke-width="1" stroke-dasharray="2 4"/>
+        <line x1="0" y1="320" x2="1600" y2="320" stroke="#D9D2C2" stroke-width="1" stroke-dasharray="2 4"/>
+        <text x="14" y="40" font-family="JetBrains Mono" font-size="10" fill="#7A756E" letter-spacing="2">USER · 用户层</text>
+        <text x="14" y="200" font-family="JetBrains Mono" font-size="10" fill="#7A756E" letter-spacing="2">AGENT · 智能体层</text>
+        <text x="14" y="400" font-family="JetBrains Mono" font-size="10" fill="#7A756E" letter-spacing="2">DATA · 数据层</text>
+
+        <!-- user box -->
+        <rect x="120" y="50" width="200" height="50" fill="none" stroke="#2B2B2B" stroke-width="1.5"/>
+        <text x="220" y="74" text-anchor="middle" font-family="Noto Serif SC" font-weight="700" font-size="16" fill="#2B2B2B">业务专家</text>
+        <text x="220" y="92" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#7A756E" letter-spacing="2">DOMAIN · EXPERT</text>
+
+        <rect x="700" y="50" width="200" height="50" fill="none" stroke="#2B2B2B" stroke-width="1.5"/>
+        <text x="800" y="74" text-anchor="middle" font-family="Noto Serif SC" font-weight="700" font-size="16" fill="#2B2B2B">运维工程师</text>
+        <text x="800" y="92" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#7A756E" letter-spacing="2">SRE · OPS</text>
+
+        <rect x="1280" y="50" width="200" height="50" fill="none" stroke="#2B2B2B" stroke-width="1.5"/>
+        <text x="1380" y="74" text-anchor="middle" font-family="Noto Serif SC" font-weight="700" font-size="16" fill="#2B2B2B">合规审计</text>
+        <text x="1380" y="92" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#7A756E" letter-spacing="2">AUDIT · LEGAL</text>
+
+        <!-- agent core (red) -->
+        <rect x="600" y="190" width="400" height="100" fill="#A8201A" stroke="#A8201A"/>
+        <text x="800" y="225" text-anchor="middle" font-family="Noto Serif SC" font-weight="900" font-size="24" fill="#FAF7F2">烛龙 · 智能体核心</text>
+        <text x="800" y="250" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#FAF7F2" letter-spacing="3">DRAGONAI · CORE · v2.4</text>
+        <text x="800" y="275" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="rgba(250,247,242,0.75)" letter-spacing="2">PLAN · ACT · OBSERVE · REFLECT</text>
+
+        <!-- agent satellites -->
+        <rect x="200" y="200" width="180" height="80" fill="#FAF7F2" stroke="#2B2B2B" stroke-width="1.5"/>
+        <text x="290" y="232" text-anchor="middle" font-family="Noto Serif SC" font-weight="700" font-size="15">规范引擎</text>
+        <text x="290" y="252" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#7A756E" letter-spacing="2">SPECIMEN · ENG.</text>
+        <text x="290" y="270" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#A8201A" letter-spacing="2">M-01</text>
+
+        <rect x="1220" y="200" width="180" height="80" fill="#FAF7F2" stroke="#2B2B2B" stroke-width="1.5"/>
+        <text x="1310" y="232" text-anchor="middle" font-family="Noto Serif SC" font-weight="700" font-size="15">审计回放</text>
+        <text x="1310" y="252" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#7A756E" letter-spacing="2">REPLAY · LEDGER</text>
+        <text x="1310" y="270" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#A8201A" letter-spacing="2">M-02</text>
+
+        <!-- data nodes -->
+        <rect x="200" y="380" width="160" height="70" fill="none" stroke="#2B2B2B" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <text x="280" y="410" text-anchor="middle" font-family="Noto Serif SC" font-weight="700" font-size="14">企业数据</text>
+        <text x="280" y="430" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#7A756E" letter-spacing="2">PRIVATE · ERP</text>
+
+        <rect x="500" y="380" width="160" height="70" fill="none" stroke="#2B2B2B" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <text x="580" y="410" text-anchor="middle" font-family="Noto Serif SC" font-weight="700" font-size="14">行业知识</text>
+        <text x="580" y="430" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#7A756E" letter-spacing="2">VECTOR · KB</text>
+
+        <rect x="800" y="380" width="160" height="70" fill="none" stroke="#2B2B2B" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <text x="880" y="410" text-anchor="middle" font-family="Noto Serif SC" font-weight="700" font-size="14">外部 API</text>
+        <text x="880" y="430" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#7A756E" letter-spacing="2">EXT · GATEWAY</text>
+
+        <rect x="1100" y="380" width="160" height="70" fill="none" stroke="#2B2B2B" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <text x="1180" y="410" text-anchor="middle" font-family="Noto Serif SC" font-weight="700" font-size="14">日志归档</text>
+        <text x="1180" y="430" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#7A756E" letter-spacing="2">AUDIT · LOG</text>
+
+        <!-- arrows -->
+        <line x1="220" y1="100" x2="290" y2="200" stroke="#A8201A" stroke-width="1.5" marker-end="url(#ar)"/>
+        <line x1="800" y1="100" x2="800" y2="190" stroke="#A8201A" stroke-width="1.5" marker-end="url(#ar)"/>
+        <line x1="1380" y1="100" x2="1310" y2="200" stroke="#A8201A" stroke-width="1.5" marker-end="url(#ar)"/>
+        <line x1="380" y1="240" x2="600" y2="240" stroke="#2B2B2B" stroke-width="1.5" marker-end="url(#ad)"/>
+        <line x1="1000" y1="240" x2="1220" y2="240" stroke="#2B2B2B" stroke-width="1.5" marker-end="url(#ad)"/>
+        <line x1="700" y1="290" x2="280" y2="380" stroke="#2B2B2B" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#ad)"/>
+        <line x1="760" y1="290" x2="580" y2="380" stroke="#2B2B2B" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#ad)"/>
+        <line x1="840" y1="290" x2="880" y2="380" stroke="#2B2B2B" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#ad)"/>
+        <line x1="900" y1="290" x2="1180" y2="380" stroke="#2B2B2B" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#ad)"/>
+
+        <!-- annotation marks -->
+        <circle cx="450" cy="240" r="11" fill="#FAF7F2" stroke="#A8201A" stroke-width="1.5"/>
+        <text x="450" y="244" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#A8201A" font-weight="600">A</text>
+        <circle cx="1110" cy="240" r="11" fill="#FAF7F2" stroke="#A8201A" stroke-width="1.5"/>
+        <text x="1110" y="244" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#A8201A" font-weight="600">B</text>
+
+        <!-- dimension lines -->
+        <line x1="120" y1="510" x2="1480" y2="510" stroke="#7A756E" stroke-width="0.5"/>
+        <line x1="120" y1="500" x2="120" y2="520" stroke="#7A756E" stroke-width="0.5"/>
+        <line x1="1480" y1="500" x2="1480" y2="520" stroke="#7A756E" stroke-width="0.5"/>
+        <text x="800" y="528" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#7A756E" letter-spacing="2">FULL · TOPOLOGY · 1360 PX</text>
+      </svg>
+    </div>
+    <div class="legend-b">
+      <span class="lg-b r">主控信号 · CONTROL FLOW</span>
+      <span class="lg-b">数据通道 · DATA CHANNEL</span>
+      <span class="lg-b d">异步通道 · ASYNC · DASHED</span>
+      <span style="margin-left: auto; font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.14em;"><b style="color:var(--da-red-600); font-weight: 500;">A</b> · 规范引擎接入  ·  <b style="color:var(--da-red-600); font-weight: 500;">B</b> · 审计旁路</span>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full-cutout.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>24</b> / 30</div>
+</section>
+
+<!-- 25 MAGAZINE -->
+<div class="slide-label"><span class="num">25</span> MAGAZINE <span class="desc">— red feature panel · drop-cap · 2-col body · stat strip</span></div>
+<section class="slide mag" data-screen-label="25 Magazine">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">FEATURE · 25 / SPREAD</span><span class="r">VOL · 04 · 2026</span></div>
+  <div class="stage">
+    <div class="mag-l">
+      <div class="grid-m"></div>
+      <div class="seal-m">龙</div>
+      <div class="issue-m">VOL · 04 / 2026 · ISSUE</div>
+      <h2>责任,<br/>是一种<br/>设计选择。</h2>
+      <div class="deck-m">把责任前置到产品里 — 不是合规事后补丁,而是从架构第一天就写下的契约。</div>
+      <div class="meta-m">
+        <div><div class="k">Author</div><div class="v">陈 · 主编</div></div>
+        <div><div class="k">Filed</div><div class="v mono">2026·04·02</div></div>
+        <div><div class="k">Read</div><div class="v">12 分钟</div></div>
+        <div><div class="k">Section</div><div class="v">长读 · LONG-FORM</div></div>
+      </div>
+    </div>
+    <div class="mag-r">
+      <span class="col-counter">PAGE 25 · COL · 2 / 2</span>
+      <p class="lead-m">智能体不是更聪明的工具 — 它是一份被加签的契约,谁部署、谁负责、谁承担,在它启动之前,就必须被写清楚。</p>
+      <div class="body-m">
+        <p>过去的软件交付是这样的:产品发布,运营接管,事故由运营兜底。这套范式在智能体上行不通 — 因为智能体的<b>每一次行动</b>都可能改变业务状态。</p>
+        <p>我们做的第一件事,是把<b>责任域</b>变成一份可签署的文件。每一个上线的智能体都附带 Specimen,定义它的可执行域、阈值、回退、审计。</p>
+        <p>第二件事,是把<b>回放</b>做成日常。任何一次行动,都可以从原始上下文重放。回放不是事故现场,它是日常审查的入口。</p>
+        <p>第三件事,是把<b>失败</b>设计在最前面。系统的第一个版本必须包含回退路径 — 没有回退,就不上线。</p>
+        <p>这三件事合起来,就是我们说的「可托付」。它不是模型能力的进步,它是<b>责任设计</b>的进步。</p>
+      </div>
+      <div class="stats-m">
+        <div class="s-m"><div class="v">3<span class="u">·条</span></div><div class="k">CORE · PRINCIPLES</div></div>
+        <div class="s-m"><div class="v">27<span class="u">·套</span></div><div class="k">SPECIMENS · DEPLOYED</div></div>
+        <div class="s-m"><div class="v">100<span class="u">%</span></div><div class="k">REPLAY · COVERAGE</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full-cutout.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>25</b> / 30</div>
+</section>
+
+<!-- 26 MANIFESTO -->
+<div class="slide-label"><span class="num">26</span> MANIFESTO <span class="desc">— centered seal · double border · 3-word triad</span></div>
+<section class="slide manifesto" data-screen-label="26 Manifesto">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <span class="corner-orn tl"></span><span class="corner-orn tr"></span><span class="corner-orn bl"></span><span class="corner-orn br"></span>
+  <div class="topbar" style="left: 96px; right: 96px;"><span class="l">MANIFESTO · 26 / CREDO</span><span class="r">SEAL · OFFICIAL</span></div>
+  <div class="stage">
+    <div class="top-m">CREDO · 立约</div>
+    <div class="center-m">
+      <div class="seal-big">龙</div>
+      <h1>我们让 AI<br/>变得<em>可被托付</em>。</h1>
+      <div class="three-m">
+        <div class="w"><em>可解释</em></div>
+        <div class="sep">·</div>
+        <div class="w"><em>可回放</em></div>
+        <div class="sep">·</div>
+        <div class="w"><em>可承担</em></div>
+      </div>
+    </div>
+    <div class="bot-m">
+      <span><b>烛龙智元</b> · DragonAI</span>
+      <span style="font-family: var(--da-font-mono); color: var(--da-ink-3); font-size: 10px;">EST · 2024 · BEIJING</span>
+      <span><b>v 2.4</b></span>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full-cutout.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>26</b> / 30</div>
+</section>
+
+<!-- 27 COMPONENT LIBRARY · OVERVIEW -->
+<div class="slide-label"><span class="num">27</span> COMPONENT LIBRARY · OVERVIEW <span class="desc">— specimen catalog · 6 families · 50+ pieces</span></div>
+<section class="slide showcase-o" data-screen-label="27 Components overview">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <span class="dc-regmark tl"></span><span class="dc-regmark tr"></span><span class="dc-regmark bl"></span><span class="dc-regmark br"></span>
+  <div class="topbar"><span class="l">SPECIMEN BOOK · 27 / COMPONENT LIBRARY</span><span class="r">VERSION 1.0 · 50+ PIECES</span></div>
+  <div class="stage" style="padding: 56px 76px 96px; height:100%; display:flex; flex-direction:column;">
+
+    <div class="dc-deckline" style="margin-bottom: 28px;">
+      <span class="path">/slides/_components.css</span>
+      <span class="sep">·</span>
+      <span>50+ pieces · 6 families · namespace .dc-*</span>
+      <span class="end">v 1.0 · 2026.04</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: end; margin-bottom: 22px;">
+      <div>
+        <span class="dc-kicker">Specimen Catalog</span>
+        <h1 class="h-serif" style="font-size: 52px; font-weight: 900; margin: 14px 0 12px; line-height: 1.0;">让幻灯片<br/>像杂志一样<span style="color: var(--da-red-600)">考究</span>。</h1>
+        <p style="font-family: var(--da-font-han); font-size: 14px; color: var(--da-ink-2); line-height: 1.5; margin: 0; max-width: 32ch;">一套贯穿全册的版面零件 — 从印章到刻度,从分隔线到饰花。每一个组件,都可以在任何页面里被引用。</p>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(2,1fr); gap: 12px;">
+        <span class="dc-kpi-pill"><span class="k">FAMILIES</span><span class="v">6</span><span class="d up">+2</span></span>
+        <span class="dc-kpi-pill"><span class="k">PIECES</span><span class="v">52</span><span class="d up">+12</span></span>
+        <span class="dc-kpi-pill"><span class="k">TOKENS</span><span class="v">98</span><span class="d flat">±0</span></span>
+        <span class="dc-kpi-pill"><span class="k">NAMESPACE</span><span class="v">.dc-*</span></span>
+      </div>
+    </div>
+
+    <div class="dc-mast" style="margin-bottom: 18px;"></div>
+
+    <!-- 6 family cards -->
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+      <div class="dc-card" style="padding: 12px 16px;">
+        <div class="dc-card-numbered">
+          <div class="n">01</div>
+          <div>
+            <h3>Chrome</h3>
+            <p>frame · masthead · edition · regmarks · folio · ruler</p>
+            <div style="margin-top: 8px;"><span class="dc-edition"><span class="k">VOL 04</span><span>2026</span><span class="r">ISS·12</span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dc-card" style="padding: 12px 16px;">
+        <div class="dc-card-numbered">
+          <div class="n">02</div>
+          <div>
+            <h3>Type</h3>
+            <p>kicker · dropcap · pull · caption · marginalia · footnote</p>
+            <div style="margin-top: 8px;"><span class="dc-kicker">Eyebrow Kicker</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dc-card" style="padding: 12px 16px;">
+        <div class="dc-card-numbered">
+          <div class="n">03</div>
+          <div>
+            <h3>Data</h3>
+            <p>stat · kpi-pill · delta · ratio · meter · gauge · spark</p>
+            <div style="margin-top: 8px; display:flex; gap: 8px; align-items: center;">
+              <div class="dc-ratio thick" style="width: 80px;"><i style="width: 64%;"></i></div>
+              <span class="dc-delta up">+34%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dc-card" style="padding: 12px 16px;">
+        <div class="dc-card-numbered">
+          <div class="n">04</div>
+          <div>
+            <h3>Motif</h3>
+            <p>rule · tickrow · leaf · cross · diamond · numlist</p>
+            <div style="margin-top: 8px;"><div class="dc-leaf"><span class="g">✦</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="dc-card" style="padding: 12px 16px;">
+        <div class="dc-card-numbered">
+          <div class="n">05</div>
+          <div>
+            <h3>Tag</h3>
+            <p>status · phase · version · breadcrumb · hot/cold</p>
+            <div style="margin-top: 8px; display:flex; gap: 6px;">
+              <span class="dc-phase ga">GA</span>
+              <span class="dc-status live">Live</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dc-card" style="padding: 12px 16px;">
+        <div class="dc-card-numbered">
+          <div class="n">06</div>
+          <div>
+            <h3>Brand</h3>
+            <p>chop · seal · dragon · vol-issue · masthead</p>
+            <div style="margin-top: 8px;"><span class="dc-chop" style="width:36px; height:36px; font-size:20px;">龙</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full-cutout.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>27</b> / 30</div>
+</section>
+
+<!-- 28 SPECIMEN · CHROME + TYPE -->
+<div class="slide-label"><span class="num">28</span> SPECIMEN · CHROME + TYPE <span class="desc">— frames · marks · editorial type</span></div>
+<section class="slide showcase-a" data-screen-label="28 Components: chrome and type">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">SPECIMEN · 28 / CHROME · TYPE</span><span class="r">PLATE A · 18 PIECES</span></div>
+  <div class="stage" style="padding: 52px 64px 84px; height:100%; display:grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+
+    <!-- LEFT: chrome -->
+    <div style="display:flex; flex-direction:column; gap: 18px; min-height:0;">
+      <div class="dc-divide">A · CHROME</div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-deckline</span><span>HEADER RULE</span></div>
+        <div class="dc-deckline">
+          <span class="path">/agents/grid-inspect</span>
+          <span class="sep">·</span>
+          <span>Operations</span>
+          <span class="end">v 2.4</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-mast</span><span>SECTION BAR</span></div>
+        <div class="dc-mast"></div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-edition · .dc-volissue</span><span>FLAGSHIP STAMPS</span></div>
+        <div style="display:flex; gap: 12px; flex-wrap: wrap;">
+          <span class="dc-edition"><span class="k">VOL 04</span><span>2026</span><span class="r">ISS · 12</span></span>
+          <span class="dc-volissue"><span class="a">FILE</span><span class="b">DA·004</span><span class="c">RED</span></span>
+        </div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-folio · .dc-breadcrumb</span><span>NAV</span></div>
+        <div style="display:flex; gap: 18px; flex-wrap: wrap; align-items:center;">
+          <span class="dc-folio"><b>P28</b><i></i><span>SPECIMEN</span></span>
+          <span class="dc-breadcrumb"><b>DECK</b><i></i><b>LIBRARY</b><i></i><b class="cur">CHROME</b></span>
+        </div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-edge-ruler</span><span>CALIBRATED EDGE</span></div>
+        <div class="dc-edge-ruler red"></div>
+      </div>
+
+      <div style="margin-top:auto;">
+        <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-tabbar · .dc-pillrow</span><span>NAV CONTROLS</span></div>
+        <div style="display:flex; flex-direction: column; gap: 12px;">
+          <div class="dc-tabbar">
+            <a class="cur">Overview</a><a>Architecture</a><a>Pricing</a><a>Roadmap</a>
+          </div>
+          <div class="dc-pillrow">
+            <a class="cur">All</a><a>Energy</a><a>Manufacturing</a><a>Logistics</a><a>Government</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: type -->
+    <div style="display:flex; flex-direction:column; gap: 18px; min-height:0;">
+      <div class="dc-divide">B · TYPE</div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-kicker · .dc-pull</span><span>EDITORIAL VOICE</span></div>
+        <span class="dc-kicker">Field Voice · 03</span>
+        <blockquote class="dc-pull" style="font-size: 22px; margin: 14px 0 0;">Agent 在凌晨三点写完了那张工单。<cite>巡检主任 · 国网 · 2026.02</cite></blockquote>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-dropcap</span><span>OPENING PARAGRAPH</span></div>
+        <p class="dc-dropcap" style="font-family: var(--da-font-han); font-size: 13px; line-height: 1.6; color: var(--da-ink-1); margin: 0; max-width: 38ch;">在变电站的运维室里,Agent 不再只是被动响应 — 它先于人发现异常,主动起草工单。这不是一次升级,这是一次接管。</p>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-callout</span><span>CALLOUT NOTE</span></div>
+        <div class="dc-callout">
+          <span class="lbl">Note · Compliance</span>
+          所有 Agent 决策可追溯至原始视频帧 · 国密 SM4 加密存档 90 天。
+        </div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-footnote</span><span>FOOTNOTES</span></div>
+        <div style="display:flex; flex-direction: column; gap: 6px;">
+          <div class="dc-footnote" data-n="1">基于 38 站 18 个月生产数据,2024.10 → 2026.04</div>
+          <div class="dc-footnote" data-n="2">第三方审计:KPMG · 报告号 KP·2026·DA·004</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap: 18px; align-items: stretch; margin-top:auto;">
+        <div class="dc-marginalia" style="height: 80px;">FILED · DA·004 · CONFIDENTIAL</div>
+        <div style="flex:1;">
+          <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-masthead</span><span>NEWS HEADER</span></div>
+          <div class="dc-masthead">
+            <span class="nm">烛龙<em>·</em>速报</span>
+            <span class="meta">VOL 04 · ISSUE 12 · 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full-cutout.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>28</b> / 30</div>
+</section>
+
+<!-- 29 SPECIMEN · DATA -->
+<div class="slide-label"><span class="num">29</span> SPECIMEN · DATA <span class="desc">— stats · charts · meters · gauges</span></div>
+<section class="slide showcase-b" data-screen-label="29 Components: data">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">SPECIMEN · 29 / DATA DISPLAY</span><span class="r">PLATE B · 14 PIECES</span></div>
+  <div class="stage" style="padding: 56px 64px 96px; height:100%; display:flex; flex-direction:column; gap: 22px;">
+
+    <div class="dc-divide">C · DATA DISPLAY</div>
+
+    <!-- ROW 1: stat sizes -->
+    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: end; padding-bottom: 18px; border-bottom: 1px solid var(--da-line);">
+      <div class="dc-stat sm">
+        <span class="k">.dc-stat.sm</span>
+        <div class="v">+34<span class="u">%</span></div>
+        <div class="lbl">Detection rate</div>
+      </div>
+      <div class="dc-stat md">
+        <span class="k">.dc-stat.md</span>
+        <div class="v">−62<span class="u">%</span></div>
+        <div class="lbl">Field cost</div>
+      </div>
+      <div class="dc-stat lg">
+        <span class="k">.dc-stat.lg</span>
+        <div class="v">8<span class="u">分</span></div>
+        <div class="lbl">Mean response</div>
+      </div>
+      <div class="dc-stat xl">
+        <span class="k">.dc-stat.xl</span>
+        <div class="v">0</div>
+        <div class="lbl">Missed events · 30d</div>
+      </div>
+    </div>
+
+    <!-- ROW 2: pills, deltas, ratios, meter -->
+    <div style="display:grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 32px; padding-bottom: 18px; border-bottom: 1px solid var(--da-line);">
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 10px;"><span class="lbl">.dc-kpi-pill · .dc-delta</span><span>INLINE</span></div>
+        <div style="display:flex; flex-direction: column; gap: 8px;">
+          <div style="display:flex; gap: 8px; flex-wrap: wrap;">
+            <span class="dc-kpi-pill"><span class="k">Detections</span><span class="v">1,284</span><span class="d up">+12</span></span>
+            <span class="dc-kpi-pill"><span class="k">Latency</span><span class="v">240ms</span><span class="d dn">−18</span></span>
+          </div>
+          <div style="display:flex; gap: 14px; align-items:center;">
+            <span class="dc-delta up">+42%</span>
+            <span class="dc-delta dn">−8%</span>
+            <span class="dc-delta flat">0%</span>
+            <span class="dc-spark"><svg viewBox="0 0 64 18" preserveAspectRatio="none"><polyline fill="none" stroke="#A8201A" stroke-width="1.5" points="0,12 8,10 16,11 24,8 32,9 40,5 48,7 56,3 64,1"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 10px;"><span class="lbl">.dc-ratio</span><span>SHARES</span></div>
+        <div style="display:flex; flex-direction: column; gap: 10px;">
+          <div><div class="dc-ratio thin"><i style="width: 76%;"></i></div><div style="font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); margin-top: 4px; letter-spacing: 0.12em;">CPU UTIL · 76%</div></div>
+          <div><div class="dc-ratio"><i style="width: 48%;"></i></div><div style="font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); margin-top: 4px; letter-spacing: 0.12em;">DEPLOYED · 48%</div></div>
+          <div><div class="dc-ratio thick tick"><i style="width: 92%;"></i></div><div style="font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); margin-top: 4px; letter-spacing: 0.12em;">SLA · 92%</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 10px;"><span class="lbl">.dc-meter</span><span>THRESHOLD</span></div>
+        <div class="dc-meter" style="width:100%;">
+          <div class="track"></div>
+          <div class="fill" style="width: 64%;"></div>
+          <div class="threshold" style="left: 80%;"></div>
+          <div class="marker" data-v="64" style="left: 64%;"></div>
+        </div>
+        <div style="display:flex; justify-content: space-between; font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); margin-top: 22px; letter-spacing: 0.12em;">
+          <span>0</span><span>50</span><span style="color: var(--da-red-600);">80 · LIMIT</span><span>100</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 3: gauges, bars, heatdots, progress, tickrow -->
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1.4fr; gap: 32px; align-items: start;">
+      <div>
+        <div class="dc-caption" style="margin-bottom: 14px;"><span class="lbl">.dc-gauge</span><span>ARC GAUGE</span></div>
+        <div style="display:flex; gap: 16px;">
+          <div class="dc-gauge-wrap">
+            <div class="dc-gauge" style="--p: 64%;"></div>
+            <div class="lab"><div class="v">64</div><div class="k">SLA</div></div>
+          </div>
+          <div class="dc-gauge-wrap">
+            <div class="dc-gauge" style="--p: 92%;"></div>
+            <div class="lab"><div class="v">92</div><div class="k">UPTIME</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 14px;"><span class="lbl">.dc-bars</span><span>MICRO BARS</span></div>
+        <div class="dc-bars lg">
+          <i style="height:30%"></i><i style="height:38%"></i><i style="height:42%"></i><i style="height:48%"></i><i style="height:54%"></i><i style="height:62%"></i><i style="height:70%"></i><i class="hi" style="height:80%"></i><i class="hi" style="height:88%"></i><i class="hi" style="height:96%"></i>
+        </div>
+        <div style="font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); margin-top: 8px; letter-spacing: 0.12em;">M0 · · · · · · · · M9</div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 14px;"><span class="lbl">.dc-heatdots</span><span>ACTIVITY MAP</span></div>
+        <div class="dc-heatdots" id="heat-d"></div>
+        <div style="font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); margin-top: 8px; letter-spacing: 0.12em;">7 × 7 · 49 EVENTS</div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 14px;"><span class="lbl">.dc-progress-rule · .dc-tickrow</span><span>PROCESS · SCALE</span></div>
+        <div class="dc-progress-rule" style="margin-bottom: 18px;">
+          <i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i>
+        </div>
+        <div style="display:flex; justify-content: space-between; font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); margin-bottom: 12px; letter-spacing: 0.12em;">
+          <span style="color: var(--da-red-600);">DISCOVER</span><span style="color: var(--da-red-600);">POC</span><span>PILOT</span><span>GA</span><span>SCALE</span>
+        </div>
+        <div class="dc-tickrow red"></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full-cutout.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>29</b> / 30</div>
+</section>
+
+<!-- 30 SPECIMEN · MOTIFS + TAGS + BRAND -->
+<div class="slide-label"><span class="num">30</span> SPECIMEN · MOTIFS · TAGS · BRAND <span class="desc">— ornaments · pills · seals</span></div>
+<section class="slide showcase-c" data-screen-label="30 Components: motifs and tags">
+  <span class="corner-tick tl"></span><span class="corner-tick tr"></span><span class="corner-tick bl"></span><span class="corner-tick br"></span>
+  <div class="topbar"><span class="l">SPECIMEN · 30 / MOTIFS · TAGS · BRAND</span><span class="r">PLATE C · 20 PIECES</span></div>
+  <div class="stage" style="padding: 56px 64px 96px; height:100%; display:grid; grid-template-columns: 1fr 1fr 0.92fr; gap: 36px;">
+
+    <!-- COL 1: Motifs -->
+    <div style="display:flex; flex-direction:column; gap: 16px; min-height: 0;">
+      <div class="dc-divide">D · MOTIF</div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-rule · .dc-vrule</span><span>HORIZONTAL · VERTICAL</span></div>
+        <div class="dc-rule"></div>
+        <div class="dc-rule center"></div>
+        <div class="dc-rule thick"></div>
+        <div style="display:flex; gap: 12px; align-items:center; margin-top: 8px;">
+          <div class="dc-vrule" style="height: 60px;"></div>
+          <div style="font-family: var(--da-font-han); font-size: 13px; color: var(--da-ink-2);">Inline column<br/>separator with<br/>diamond cap</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-leaf · .dc-cross</span><span>ORNAMENTS</span></div>
+        <div class="dc-leaf" style="margin-bottom: 12px;"><span class="g">✦</span></div>
+        <div style="display:flex; gap: 10px; align-items:center;">
+          <span class="dc-cross"></span>
+          <span class="dc-cross" style="width: 22px; height: 22px;"></span>
+          <span class="da-diamond lg"></span>
+          <span class="da-diamond"></span>
+        </div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 8px;"><span class="lbl">.dc-bullet-list · .dc-numlist</span><span>LISTS</span></div>
+        <ul class="dc-bullet-list" style="margin-bottom: 8px;">
+          <li>语义可解释 · 决策可回放</li>
+          <li>国密 SM4 全链路加密</li>
+        </ul>
+        <ol class="dc-numlist">
+          <li>边缘节点感知</li>
+          <li>云端推理决策</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- COL 2: Tags -->
+    <div style="display:flex; flex-direction:column; gap: 16px; min-height: 0;">
+      <div class="dc-divide">E · TAG</div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 10px;"><span class="lbl">.dc-status</span><span>STATE</span></div>
+        <div style="display:flex; gap: 8px; flex-wrap: wrap;">
+          <span class="dc-status">Idle</span>
+          <span class="dc-status live">Live · 38 sites</span>
+          <span class="dc-status ok">Healthy</span>
+          <span class="dc-status warn">Degraded</span>
+          <span class="dc-status crit">Critical</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 10px;"><span class="lbl">.dc-phase · .dc-version</span><span>LIFECYCLE</span></div>
+        <div style="display:flex; gap: 10px; align-items:center; flex-wrap: wrap;">
+          <span class="dc-phase poc">PoC</span>
+          <span class="dc-phase beta">Beta</span>
+          <span class="dc-phase ga">GA</span>
+          <span class="dc-phase eol">EOL</span>
+          <span class="dc-version">2.4.1</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 10px;"><span class="lbl">.dc-hot · .dc-cold</span><span>TEMPERATURE</span></div>
+        <div style="display:flex; gap: 18px; align-items:center;">
+          <span class="dc-hot">HOT · 高温区</span>
+          <span class="dc-cold">COLD · 待机</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 6px;">
+        <div class="dc-caption" style="margin-bottom: 10px;"><span class="lbl">.dc-kv</span><span>KEY · VALUE</span></div>
+        <dl class="dc-kv">
+          <dt>Deploy</dt><dd>私有化 · 国密</dd>
+          <dt>Region</dt><dd>北京 · 上海 · 成都</dd>
+          <dt>Status</dt><dd style="color: var(--da-red-600); font-weight: 500;">PRODUCTION · GA</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- COL 3: Brand + cards -->
+    <div style="display:flex; flex-direction:column; gap: 16px; min-height: 0;">
+      <div class="dc-divide">F · BRAND</div>
+
+      <div>
+        <div class="dc-caption" style="margin-bottom: 12px;"><span class="lbl">.dc-chop · .dc-side-stamp · .dc-dragon-mini</span><span>SEALS</span></div>
+        <div style="display:flex; gap: 14px; align-items:center;">
+          <span class="dc-chop">龙</span>
+          <span class="dc-side-stamp">DA<span class="sub">2026 · 04</span></span>
+          <div class="dc-dragon-mini" style="flex-direction: column; align-items: flex-start; gap: 2px;">
+            <span class="ch">烛龙</span>
+            <span class="nm">智元</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dc-card-tab" data-tab="FEATURED · 03" style="background: var(--da-vellum); padding: 18px 18px 18px;">
+        <div class="dc-caption" style="margin-bottom: 10px;"><span class="lbl">.dc-card-tab</span><span>TABBED CARD</span></div>
+        <h3 style="font-family: var(--da-font-serif); font-weight: 700; font-size: 18px; margin: 0 0 6px; color: var(--da-ink);">国网试点 · 38 站</h3>
+        <p style="font-family: var(--da-font-han); font-size: 12px; line-height: 1.5; color: var(--da-ink-2); margin: 0;">巡检主任亲笔签发 · 已 18 个月 0 漏检。</p>
+      </div>
+
+      <div class="dc-vellum-card" style="padding: 16px 18px;">
+        <span class="dc-kicker" style="font-size: 10px;">Highlight</span>
+        <h3 style="font-family: var(--da-font-serif); font-weight: 900; font-size: 28px; margin: 8px 0 4px; color: var(--da-ink); line-height: 1.05;">不需要再被告知。</h3>
+        <p style="font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); letter-spacing: 0.16em; margin: 0; text-transform: uppercase;">.dc-vellum-card</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="mark"><img src="../assets/logo-dragonai-full-cutout.png"/><span class="nm">烛龙智元 · DragonAI</span><span class="ver">v 2.4</span></div>
+  <div class="pgnum"><b>30</b> / 30</div>
+</section>
+
+</div>
+<script>
+  // populate heatdots
+  const h = document.getElementById('heat-d');
+  if (h) {
+    const levels = [0,0,1,2,1,0,1, 0,1,2,3,2,1,0, 1,2,3,4,3,2,1, 2,3,4,4,4,3,2, 1,2,3,4,3,2,1, 0,1,2,3,2,1,0, 0,0,1,1,1,0,0];
+    for (let i = 0; i < 49; i++) {
+      const i2 = document.createElement('i');
+      if (levels[i] > 0) i2.setAttribute('data-l', String(levels[i]));
+      h.appendChild(i2);
+    }
+  }
+  lucide.createIcons();
+</script>
+</body></html>

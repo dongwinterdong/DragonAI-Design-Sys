@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Brand · Motifs</title><link rel="stylesheet" href="_base.css"><style>
+.grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px; }
+.bx { aspect-ratio: 1/1; background: var(--da-paper); border: 1px solid var(--da-line); position: relative; overflow: hidden; }
+.lab { position: absolute; bottom: 8px; left: 10px; font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.1em; text-transform: uppercase; background: var(--da-bg); padding: 2px 6px; }
+.num { position: absolute; top: 8px; left: 10px; font-family: var(--da-font-mono); font-size: 9px; color: var(--da-red-600); letter-spacing: 0.16em; font-weight: 500; }
+
+/* 1. corner facet */
+.f1::after { content:""; position:absolute; top:0; right:0; border-style:solid; border-width:0 44px 44px 0; border-color: transparent var(--da-red-600) transparent transparent; }
+
+/* 2. diagonal slash */
+.f2 { background: linear-gradient(135deg, var(--da-paper) 0%, var(--da-paper) 49%, var(--da-red-600) 49%, var(--da-red-600) 51%, var(--da-paper) 51%); }
+
+/* 3. low-poly facets */
+.f3 svg { position:absolute; inset:0; width:100%; height:100%; }
+
+/* 4. coordinate ticks */
+.f4 { background:
+  linear-gradient(to right, var(--da-line) 1px, transparent 1px) 0 0 / 18px 18px,
+  linear-gradient(to bottom, var(--da-line) 1px, transparent 1px) 0 0 / 18px 18px,
+  var(--da-paper);
+  background-position: 0 0, 0 0;
+}
+.f4 .tick { position: absolute; }
+.f4 .tick.l { left: 0; top: 50%; width: 14px; height: 1px; background: var(--da-red-600); }
+.f4 .tick.t { left: 50%; top: 0; width: 1px; height: 14px; background: var(--da-red-600); }
+.f4 .crosshair { position:absolute; top: 50%; left: 50%; width: 22px; height: 22px; transform: translate(-50%,-50%); }
+.f4 .crosshair::before, .f4 .crosshair::after { content:""; position:absolute; background: var(--da-ink-1); }
+.f4 .crosshair::before { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-0.5px); }
+.f4 .crosshair::after { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-0.5px); }
+.f4 .ring { position:absolute; top: 50%; left: 50%; width: 8px; height: 8px; transform: translate(-50%,-50%); border: 1.5px solid var(--da-red-600); border-radius: 999px; }
+
+/* 5. dotted constellation */
+.f5 { background-image: radial-gradient(circle, var(--da-ink-3) 0.8px, transparent 0.8px); background-size: 12px 12px; background-position: 0 0; }
+.f5 .seg { position: absolute; }
+.f5 .seg.a { left: 18%; top: 24%; width: 50%; height: 1px; background: var(--da-red-600); transform: rotate(28deg); transform-origin: 0 0; }
+.f5 .seg.b { left: 28%; top: 60%; width: 38%; height: 1px; background: var(--da-red-600); transform: rotate(-16deg); transform-origin: 0 0; }
+.f5 .dot { position:absolute; width: 5px; height: 5px; background: var(--da-red-600); transform: translate(-50%,-50%); }
+
+/* 6. concentric arc */
+.f6 svg { position:absolute; inset:0; width:100%; height:100%; }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left"><span class="eyebrow">MOTIFS · 几何母题</span></div>
+  <span class="coord">6 PRIMITIVES · ONE PER LAYOUT</span>
+</div>
+<div class="grid">
+  <div class="bx f1"><span class="num">01</span><span class="lab">CORNER FACET</span></div>
+  <div class="bx f2"><span class="num">02</span><span class="lab">DIAGONAL SLASH</span></div>
+  <div class="bx f3">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polygon points="0,0 65,0 32,42" fill="#A8201A" opacity="0.14"/>
+      <polygon points="65,0 100,0 100,58 32,42" fill="#A8201A" opacity="0.07"/>
+      <polygon points="100,58 100,100 50,100" fill="#E94E1B" opacity="0.10"/>
+      <polygon points="0,0 32,42 0,80" fill="#2B2B2B" opacity="0.04"/>
+    </svg>
+    <span class="num">03</span><span class="lab">LOW-POLY FILL</span>
+  </div>
+  <div class="bx f4">
+    <span class="tick l"></span><span class="tick t"></span>
+    <div class="crosshair"></div>
+    <div class="ring"></div>
+    <span class="num">04</span><span class="lab">COORDINATE TICKS</span>
+  </div>
+  <div class="bx f5">
+    <span class="seg a"></span><span class="seg b"></span>
+    <span class="dot" style="left:18%;top:24%"></span>
+    <span class="dot" style="left:62%;top:50%"></span>
+    <span class="dot" style="left:28%;top:60%"></span>
+    <span class="dot" style="left:62%;top:50%"></span>
+    <span class="dot" style="left:60%;top:80%; background: var(--da-orange-500);"></span>
+    <span class="num">05</span><span class="lab">CONSTELLATION</span>
+  </div>
+  <div class="bx f6">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <circle cx="78" cy="78" r="58" fill="none" stroke="#A8201A" stroke-width="0.6" opacity="0.45"/>
+      <circle cx="78" cy="78" r="42" fill="none" stroke="#A8201A" stroke-width="0.6" opacity="0.55"/>
+      <circle cx="78" cy="78" r="26" fill="none" stroke="#A8201A" stroke-width="0.6" opacity="0.7"/>
+      <circle cx="78" cy="78" r="10" fill="#A8201A"/>
+    </svg>
+    <span class="num">06</span><span class="lab">CONCENTRIC ARC</span>
+  </div>
+</div>
+<div class="foot"><span>ONE MOTIF PER LAYOUT · NEVER COMBINED</span><span>FACET · SLASH · FILL · COORD · CONST · ARC</span></div>
+</div></body></html>

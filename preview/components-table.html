@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Components · Table</title><link rel="stylesheet" href="_base.css"><style>
+table { width: 100%; border-collapse: collapse; background: var(--da-bg); font-family: var(--da-font-sans); font-size: 13px; }
+thead tr { border-bottom: 1.5px solid var(--da-ink-1); }
+th { text-align: left; font-family: var(--da-font-mono); font-weight: 500; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--da-red-600); padding: 12px 12px; }
+th.num { text-align: right; }
+th .han { font-family: var(--da-font-han); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.04em; display:block; margin-top: 2px; text-transform: none; }
+td { padding: 13px 12px; border-bottom: 1px solid var(--da-line); color: var(--da-ink-1); vertical-align: middle; }
+td.num { font-family: var(--da-font-mono); text-align: right; font-feature-settings: "tnum"; font-weight: 500; }
+td .han { font-family: var(--da-font-han); }
+td .id { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); display:block; margin-top: 1px; letter-spacing: 0.06em; }
+.bd { font-family: var(--da-font-mono); font-size: 9.5px; padding: 3px 9px; letter-spacing: 0.08em; text-transform: uppercase; display:inline-flex; align-items:center; gap: 5px; font-weight: 500; }
+.bd.run { background: var(--da-paper); border: 1px solid var(--da-red-600); color: var(--da-red-600); }
+.bd.run::before { content:""; width: 5px; height: 5px; background: var(--da-red-600); border-radius:50%; }
+.bd.hot { background: var(--da-red-600); color: #FAF7F2; }
+.bd.hot::before { content:""; width: 5px; height: 5px; background: var(--da-orange-400); border-radius:50%; animation: bl 1.4s infinite; }
+.bd.idle { background: transparent; border: 1px dashed var(--da-ink-3); color: var(--da-ink-3); }
+@keyframes bl { 50% { opacity: 0.3; } }
+.delta { font-family: var(--da-font-mono); font-size: 10.5px; }
+.delta.up { color: var(--da-ink-1); }
+.delta.up::before { content: "▲ "; color: var(--da-ink-1); }
+.delta.dn { color: var(--da-red-600); }
+.delta.dn::before { content: "▲ "; color: var(--da-red-600); }
+.spark { width: 60px; height: 16px; vertical-align: middle; }
+tbody tr:hover { background: var(--da-paper); }
+.row-num { color: var(--da-ink-3); font-family: var(--da-font-mono); font-size: 10px; letter-spacing: 0.08em; }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left"><span class="eyebrow">TABLE · 数据表格</span></div>
+  <span class="coord">5 ROWS · 7 COLS</span>
+</div>
+<table>
+  <thead><tr>
+    <th>#</th>
+    <th>AGENT<span class="han">名称</span></th>
+    <th>DOMAIN<span class="han">行业</span></th>
+    <th>STATE<span class="han">状态</span></th>
+    <th class="num">CALLS / 24H</th>
+    <th class="num">P95</th>
+    <th class="num">Δ</th>
+  </tr></thead>
+  <tbody>
+    <tr><td class="row-num">01</td><td><span class="han">智能排程</span><span class="id">schedule-v3</span></td><td><span class="han">制造</span></td><td><span class="bd run">RUNNING</span></td><td class="num">12,481</td><td class="num">340 MS</td><td class="num"><span class="delta up">+8.4%</span></td></tr>
+    <tr><td class="row-num">02</td><td><span class="han">电网巡检</span><span class="id">grid-inspect</span></td><td><span class="han">能源</span></td><td><span class="bd run">RUNNING</span></td><td class="num">8,902</td><td class="num">512 MS</td><td class="num"><span class="delta up">+2.1%</span></td></tr>
+    <tr><td class="row-num">03</td><td><span class="han">风控核查</span><span class="id">risk-core</span></td><td><span class="han">金融</span></td><td><span class="bd hot">PEAK</span></td><td class="num">42,103</td><td class="num">820 MS</td><td class="num"><span class="delta dn" style="transform:rotate(180deg);display:inline-block">+38%</span></td></tr>
+    <tr><td class="row-num">04</td><td><span class="han">客服分流</span><span class="id">cx-route</span></td><td><span class="han">金融</span></td><td><span class="bd run">RUNNING</span></td><td class="num">28,440</td><td class="num">210 MS</td><td class="num"><span class="delta up">+5.2%</span></td></tr>
+    <tr><td class="row-num">05</td><td><span class="han">合同审阅</span><span class="id">legal-review</span></td><td><span class="han">法务</span></td><td><span class="bd idle">IDLE</span></td><td class="num">120</td><td class="num">— —</td><td class="num"><span class="delta up">0%</span></td></tr>
+  </tbody>
+</table>
+<div class="foot"><span>MONO NUMERALS · TNUM</span><span>5 / 5 LIVE</span></div>
+</div></body></html>

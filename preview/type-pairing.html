@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Type · Pairing</title><link rel="stylesheet" href="_base.css"><style>
+.split { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
+.col { padding: 18px 20px 16px; background: var(--da-paper); border: 1px solid var(--da-line); position: relative; min-height: 156px; display: flex; flex-direction: column; justify-content: space-between; }
+.col .lab { font-family: var(--da-font-mono); font-size: 9.5px; color: var(--da-red-600); letter-spacing: 0.16em; text-transform: uppercase; font-weight:500; }
+.zh { font-family: var(--da-font-serif); font-weight: 900; font-size: 56px; line-height: 1.0; letter-spacing: -0.02em; color: var(--da-ink); margin: 14px 0 0; }
+.en { font-family: Inter; font-weight: 700; font-size: 36px; line-height: 1.0; letter-spacing: -0.025em; color: var(--da-ink); margin: 14px 0 0; }
+.col .meta { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--da-line); }
+.col .facet { position:absolute; top:0; right:0; border-style:solid; border-width: 0 18px 18px 0; border-color: transparent var(--da-red-600) transparent transparent; }
+.glue { font-family: Inter; font-weight: 600; font-size: 11px; letter-spacing: 0.22em; color: var(--da-ink-3); text-transform: uppercase; text-align: center; margin-top: 18px; display:flex; align-items: center; justify-content: center; gap: 14px; }
+.glue::before, .glue::after { content:""; height:1px; flex:1; background: var(--da-line); }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left"><span class="eyebrow">PAIRING · 中西并置</span></div>
+  <span class="coord">SERIF × SANS</span>
+</div>
+<div class="split">
+  <div class="col">
+    <div><span class="lab">中文 · 显示</span><div class="zh">东方</div></div>
+    <div class="meta">NOTO SERIF SC · 900</div>
+  </div>
+  <div class="col">
+    <div class="facet"></div>
+    <div><span class="lab">LATIN · DISPLAY</span><div class="en">Modern</div></div>
+    <div class="meta">INTER · 700 / -0.025em</div>
+  </div>
+</div>
+<div class="glue">SERIF FOR GRAVITY · SANS FOR CLARITY</div>
+</div></body></html>

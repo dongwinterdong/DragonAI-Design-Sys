@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Color · Semantic</title><link rel="stylesheet" href="_base.css"><style>
+.grid { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+.tok { padding: 12px 14px; background: var(--da-paper); border: 1px solid var(--da-line); display:flex; align-items: center; gap: 12px; }
+.tok .swp { width: 32px; height: 32px; flex-shrink: 0; position: relative; border: 1px solid rgba(0,0,0,0.06); }
+.tok .swp.outline { background: transparent; border: 1.5px solid var(--da-ink-1); }
+.tok .meta { display:flex; flex-direction: column; gap: 2px; min-width:0; flex: 1; }
+.tok .var { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-1); font-weight: 500; letter-spacing: 0.02em; }
+.tok .role { font-family: var(--da-font-han); font-size: 11px; color: var(--da-ink-2); }
+.tok .hx { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.04em; }
+.note { background: var(--da-bg-2); border-left: 2px solid var(--da-red-600); padding: 10px 14px; margin-top: 14px; }
+.note .ttl { font-family: var(--da-font-mono); font-size: 9.5px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color: var(--da-red-600); }
+.note .body { font-family: var(--da-font-han); font-size: 12px; color: var(--da-ink-2); margin-top: 4px; line-height: 1.55; }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left"><span class="eyebrow">SEMANTIC · 语义</span></div>
+  <span class="coord">NO GREEN · NO BLUE</span>
+</div>
+<div class="grid">
+  <div class="tok"><div class="swp" style="background:#2B2B2B"></div><div class="meta"><span class="var">--da-success</span><span class="role">完成 / sealed</span></div><span class="hx">ink-1</span></div>
+  <div class="tok"><div class="swp outline"></div><div class="meta"><span class="var">--da-warning</span><span class="role">注意 · 边框形态</span></div><span class="hx">outline</span></div>
+  <div class="tok"><div class="swp" style="background:#A8201A"></div><div class="meta"><span class="var">--da-danger</span><span class="role">错误 / blocking</span></div><span class="hx">red-600</span></div>
+  <div class="tok"><div class="swp" style="background:#EAE3D8"></div><div class="meta"><span class="var">--da-info</span><span class="role">提示 · 纸 3</span></div><span class="hx">bg-3</span></div>
+  <div class="tok"><div class="swp" style="background:#A8201A"></div><div class="meta"><span class="var">--da-accent</span><span class="role">焦点 / brand</span></div><span class="hx">red-600</span></div>
+  <div class="tok"><div class="swp" style="background:#E94E1B"></div><div class="meta"><span class="var">--da-accent-hi</span><span class="role">动态 · 强调</span></div><span class="hx">orange-600</span></div>
+</div>
+<div class="note">
+  <div class="ttl">DOCTRINE · 表达约束</div>
+  <div class="body">语义不依赖色相 — success 用墨而非绿,warning 用边框形态而非黄。系统只允许两个有彩色:深红 + 焰橙。</div>
+</div>
+<div class="foot"><span>FORM &gt; HUE</span><span>RED-INK ONLY</span></div>
+</div></body></html>

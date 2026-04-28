@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Components · Badges</title><link rel="stylesheet" href="_base.css"><style>
+.section-h { font-family: var(--da-font-mono); font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--da-red-600); margin: 4px 0 10px; font-weight:500; }
+.row { display:flex; gap: 8px; flex-wrap: wrap; align-items:center; }
+.bdg { font-family: var(--da-font-mono); font-size: 10px; font-weight: 500; padding: 4px 10px; letter-spacing: 0.1em; text-transform: uppercase; display:inline-flex; align-items:center; gap: 6px; }
+.bdg.solid { background: var(--da-red-600); color: #FAF7F2; }
+.bdg.dot::before { content:""; width: 6px; height: 6px; background: currentColor; }
+.bdg.outline { background: transparent; border: 1px solid var(--da-ink-1); color: var(--da-ink-1); }
+.bdg.ink { background: var(--da-red-600); color: #FAF7F2; }
+.bdg.warn { background: transparent; border: 1px solid var(--da-red-600); color: var(--da-red-600); }
+.bdg.success::before { background: var(--da-ink-1); }
+.bdg.live::before { background: var(--da-orange-500); animation: pulse 1.6s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+.tags { display:flex; gap: 6px; flex-wrap:wrap; }
+.tag { font-family: var(--da-font-han); font-size: 11px; color: var(--da-ink-1); padding: 4px 10px; background: var(--da-bg-2); border: 1px solid var(--da-line); }
+.tag.han { font-family: var(--da-font-han); }
+.chip { font-family: var(--da-font-mono); font-size: 11px; padding: 4px 12px; border-radius: 999px; }
+.chip.red { background: var(--da-red-100); color: var(--da-red-700); }
+.chip.ink { background: var(--da-red-600); color: #FAF7F2; }
+.chip.line { border: 1px solid var(--da-ink-1); color: var(--da-ink-1); }
+.kpi { font-family: var(--da-font-mono); font-size: 10px; padding: 3px 8px; background: var(--da-red-600); color: #FAF7F2; display:inline-flex; align-items:baseline; gap: 4px; }
+.kpi b { font-family: var(--da-font-serif); font-weight: 700; font-size: 13px; }
+</style></head><body><div class="card card-tight">
+<div class="head">
+  <div class="left"><span class="eyebrow">BADGES · 标签 / CHIPS / KPI</span></div>
+  <span class="coord">MONO + HAN MIXED</span>
+</div>
+<div class="section-h">STATUS</div>
+<div class="row">
+  <span class="bdg solid">PRIMARY</span>
+  <span class="bdg outline">OUTLINE</span>
+  <span class="bdg ink">INK</span>
+  <span class="bdg warn">! WARNING</span>
+  <span class="bdg outline dot success">SEALED · 完成</span>
+  <span class="bdg outline dot live">LIVE · 运行中</span>
+</div>
+<div class="section-h" style="margin-top:18px;">DOMAIN TAGS · 中文标签</div>
+<div class="tags">
+  <span class="tag han">智能制造</span>
+  <span class="tag han">金融风控</span>
+  <span class="tag han">能源调度</span>
+  <span class="tag han">合同审阅</span>
+  <span class="tag han">客户洞察</span>
+  <span class="tag han">研发助理</span>
+</div>
+<div class="section-h" style="margin-top:18px;">CHIPS · ROUNDED ALLOWED</div>
+<div class="row">
+  <span class="chip red">v 1.4</span>
+  <span class="chip ink">PRIVATE</span>
+  <span class="chip line">DOCUMENTED</span>
+  <span class="kpi">UPTIME <b>99.97%</b></span>
+  <span class="kpi" style="background: var(--da-red-600);">LATENCY <b>412 MS</b></span>
+</div>
+<div class="foot"><span>BADGES SHARP · CHIPS PILL ONLY</span><span>3 FAMILIES</span></div>
+</div></body></html>

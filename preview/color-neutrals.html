@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Color · Neutrals</title><link rel="stylesheet" href="_base.css"><style>
+.scale { display:grid; grid-template-columns: repeat(11, 1fr); gap: 3px; margin: 8px 0 2px; }
+.s { aspect-ratio: 1/1.4; padding:7px 6px; display:flex; flex-direction:column; justify-content: space-between; border: 1px solid rgba(0,0,0,0.04); }
+.s .nm { font-family: var(--da-font-mono); font-size: 9px; font-weight:500; }
+.s .hx { font-family: var(--da-font-mono); font-size: 8px; opacity: 0.7; }
+.s.dark { color:#FAF7F2; } .s.light { color: #2B2B2B; }
+.row2 { display:grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-top: 16px; }
+.paper-stack { padding: 14px; border: 1px solid var(--da-line); background: var(--da-bg); position: relative; }
+.paper-stack::before { content:""; position:absolute; inset: 4px; background: var(--da-paper); border: 1px solid var(--da-line); }
+.paper-stack > * { position: relative; z-index: 1; }
+.paper-stack .ttl { font-family: var(--da-font-han); font-size: 12px; font-weight:600; color: var(--da-ink); }
+.paper-stack .meta { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 14px; }
+.ink-list { display:flex; flex-direction:column; gap: 6px; padding: 8px 0; }
+.ink-list .l { display:flex; align-items:center; gap: 10px; }
+.ink-list .l .swp { width: 22px; height: 22px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.06); }
+.ink-list .l .nm { font-family: var(--da-font-han); font-size: 11.5px; color: var(--da-ink-1); }
+.ink-list .l .hx { font-family: var(--da-font-mono); font-size: 9.5px; color: var(--da-ink-3); margin-left:auto; }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left"><span class="eyebrow ink">PAPER &amp; INK · 暖纸 / 墨</span></div>
+  <span class="coord">11 STOPS · WARM TINT</span>
+</div>
+<div class="scale">
+  <div class="s light" style="background:#FFFFFF"><span class="nm">paper</span><span class="hx">#FFFFFF</span></div>
+  <div class="s light" style="background:#FCFAF5"><span class="nm">vellum</span><span class="hx">#FCFAF5</span></div>
+  <div class="s light" style="background:#FAF7F2"><span class="nm">bg ★</span><span class="hx">#FAF7F2</span></div>
+  <div class="s light" style="background:#F3EEE6"><span class="nm">bg-2</span><span class="hx">#F3EEE6</span></div>
+  <div class="s light" style="background:#EAE3D8"><span class="nm">bg-3</span><span class="hx">#EAE3D8</span></div>
+  <div class="s light" style="background:#E4DED3"><span class="nm">line</span><span class="hx">#E4DED3</span></div>
+  <div class="s light" style="background:#BFB9B0"><span class="nm">ink-4</span><span class="hx">#BFB9B0</span></div>
+  <div class="s dark" style="background:#8A8580"><span class="nm">ink-3</span><span class="hx">#8A8580</span></div>
+  <div class="s dark" style="background:#5C5C5C"><span class="nm">ink-2</span><span class="hx">#5C5C5C</span></div>
+  <div class="s dark" style="background:#2B2B2B"><span class="nm">ink-1 ★</span><span class="hx">#2B2B2B</span></div>
+  <div class="s dark" style="background:#161614"><span class="nm">ink</span><span class="hx">#161614</span></div>
+</div>
+<div class="row2">
+  <div class="paper-stack">
+    <div class="ttl">三层纸 · paper / vellum / bg</div>
+    <div class="meta">elevation by paper, not shadow</div>
+  </div>
+  <div class="ink-list">
+    <div class="l"><div class="swp" style="background:#2B2B2B"></div><div class="nm">正文 · body</div><div class="hx">ink-1 · #2B2B2B</div></div>
+    <div class="l"><div class="swp" style="background:#5C5C5C"></div><div class="nm">次级 · secondary</div><div class="hx">ink-2 · #5C5C5C</div></div>
+    <div class="l"><div class="swp" style="background:#8A8580"></div><div class="nm">辅助 · caption</div><div class="hx">ink-3 · #8A8580</div></div>
+  </div>
+</div>
+<div class="foot"><span>★ BG &amp; INK-1 · DEFAULTS</span><span>WARM HUE NOT GREY</span></div>
+</div></body></html>

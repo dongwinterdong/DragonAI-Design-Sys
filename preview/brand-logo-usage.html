@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Brand · Logo Usage</title><link rel="stylesheet" href="_base.css"><style>
+.grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.bx { aspect-ratio: 1/1; display:flex; align-items:center; justify-content:center; padding: 14px; position: relative; border: 1px solid var(--da-line); }
+.bx img { width: 72%; height:auto; }
+.bx.paper { background: var(--da-bg); }
+.bx.paper-2 { background: var(--da-paper); }
+.bx.tint { background: #F4DCDA; }
+.bx.grid-bg { background:
+  linear-gradient(to right,  rgba(43,43,43,0.06) 1px, transparent 1px) 0 0 / 18px 18px,
+  linear-gradient(to bottom, rgba(43,43,43,0.06) 1px, transparent 1px) 0 0 / 18px 18px,
+  var(--da-bg);
+}
+.bx.tech { background: var(--da-bg-2); position:relative; overflow:hidden; }
+.bx.tech::before { content:""; position:absolute; inset:0; background:
+  linear-gradient(135deg, transparent 0%, transparent 49%, rgba(168,32,26,0.10) 49%, rgba(168,32,26,0.10) 51%, transparent 51%); }
+.bx.bad { background: var(--da-red-600); }
+.bx.bad img { filter: grayscale(1) brightness(2.2); opacity: 0.85; }
+.bx.bad::after { content:"NO"; position: absolute; bottom: 6px; right: 8px; font-family: var(--da-font-mono); font-size: 9px; font-weight: 600; color: #FAF7F2; letter-spacing: 0.12em; }
+.bx.bad-2 { background: var(--da-bg); position:relative; }
+.bx.bad-2 img { transform: rotate(-12deg); }
+.bx.bad-2::after { content:"NO"; position: absolute; bottom: 6px; right: 8px; font-family: var(--da-font-mono); font-size: 9px; font-weight: 600; color: var(--da-red-600); letter-spacing: 0.12em; }
+.cap { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); text-align:left; margin-top: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
+.cap.ok { color: var(--da-ink-1); }
+.cap.ok::before { content: "✓ "; color: var(--da-ink-1); font-weight: 700; }
+.cap.no { color: var(--da-red-600); }
+.cap.no::before { content: "✗ "; font-weight: 700; }
+.rules { display:grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--da-line); margin-top: 16px; }
+.rules .r { padding: 10px 12px; border-right: 1px solid var(--da-line); }
+.rules .r:last-child { border-right: 0; }
+.rules .r .k { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-red-600); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; }
+.rules .r .v { font-family: var(--da-font-han); font-size: 12px; color: var(--da-ink-1); margin-top: 4px; }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left"><span class="eyebrow">LOGO USAGE · 使用规范</span></div>
+  <span class="coord">DO &amp; DON'T · 8 SAMPLES</span>
+</div>
+<div class="grid">
+  <div><div class="bx paper"><img src="../assets/logo-dragonai-full.png"/></div><div class="cap ok">PAPER · DEFAULT</div></div>
+  <div><div class="bx paper-2"><img src="../assets/logo-dragonai-full.png"/></div><div class="cap ok">VELLUM</div></div>
+  <div><div class="bx tint"><img src="../assets/logo-dragonai-full.png"/></div><div class="cap ok">RED · 100 TINT</div></div>
+  <div><div class="bx grid-bg"><img src="../assets/logo-dragonai-full.png"/></div><div class="cap ok">GRID SURFACE</div></div>
+  <div><div class="bx tech"><img src="../assets/logo-dragonai-full.png"/></div><div class="cap ok">TECH MOTIF</div></div>
+  <div><div class="bx bad"><img src="../assets/logo-dragonai-full.png"/></div><div class="cap no">DARK SURFACE</div></div>
+  <div><div class="bx bad-2"><img src="../assets/logo-dragonai-full.png" style="filter:grayscale(1)"/></div><div class="cap no">GRAYSCALE</div></div>
+  <div><div class="bx bad-2"><img src="../assets/logo-dragonai-full.png"/></div><div class="cap no">ROTATE</div></div>
+</div>
+<div class="rules">
+  <div class="r"><div class="k">MIN SIZE</div><div class="v">64 px / 18 mm</div></div>
+  <div class="r"><div class="k">CLEAR-SPACE</div><div class="v">= "A" cap-height</div></div>
+  <div class="r"><div class="k">NEVER</div><div class="v">recolor · UI icon</div></div>
+</div>
+<div class="foot"><span>5 OK · 3 NO</span><span>RULES OF USE</span></div>
+</div></body></html>

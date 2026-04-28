@@ -1,0 +1,731 @@
+/* ============================================================
+   DragonAI · Slide Component Library v1
+   ──────────────────────────────────────────────────────────────
+   Cross-slide reusable components. Namespace: .dc-*
+   Composes on top of colors_and_type.css tokens (--da-*) and
+   adds higher-level editorial / data / motif / chrome pieces.
+
+   FAMILIES
+     Chrome  ─ frame, mast, edition, registration, deckline, folio
+     Type    ─ kicker, dropcap, pull-quote, caption-rail
+     Data    ─ stat-bloc, kpi-pill, delta, sparkline, ratio-bar,
+              meter, gauge-arc, progress-rule
+     Motif   ─ rule-with-tick, ornament-leaf, cross-hair,
+              diamond-bullet, registration-cross, edge-ruler
+     Editorial ─ byline, masthead, redaction, marginalia, side-stamp
+     Tag     ─ status-badge, phase, version, hot/cold, breadcrumb-rail
+     Brand   ─ seal-stamp, vol-issue, dragon-mini, chop
+   ============================================================ */
+
+/* ─── 0 · BASE RESET FOR COMPONENT SCOPE ─── */
+.dc, [class*=" dc-"], [class^="dc-"] { box-sizing: border-box; }
+
+/* =============================================================
+   FAMILY · CHROME / FRAME
+   ============================================================= */
+
+/* dc-deckline ── thin red top rule with file-path metadata */
+.dc-deckline {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--da-font-mono); font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--da-ink-3);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--da-line);
+  position: relative;
+}
+.dc-deckline::before {
+  content: ""; position: absolute; left: 0; bottom: -1px;
+  width: 64px; height: 2px; background: var(--da-red-600);
+}
+.dc-deckline .path { color: var(--da-ink-1); font-weight: 500; }
+.dc-deckline .sep  { color: var(--da-ink-4); }
+.dc-deckline .end  { margin-left: auto; color: var(--da-red-600); }
+
+/* dc-mast ── thick red rule, used as section masthead bar */
+.dc-mast {
+  height: 4px; background: var(--da-red-600); position: relative;
+}
+.dc-mast::after {
+  content: ""; position: absolute; right: 0; top: 0; height: 4px;
+  width: 18%; background: var(--da-ink);
+}
+
+/* dc-edition ── volume / issue stamp, like magazine flag */
+.dc-edition {
+  display: inline-flex; align-items: stretch; gap: 0;
+  font-family: var(--da-font-mono); font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  border: 1px solid var(--da-ink-1);
+}
+.dc-edition > span {
+  padding: 5px 10px; display: inline-flex; align-items: center;
+  border-right: 1px solid var(--da-ink-1); color: var(--da-ink-1);
+}
+.dc-edition > span:last-child { border-right: 0; }
+.dc-edition > span.k { background: var(--da-ink); color: var(--da-bg); }
+.dc-edition > span.r { background: var(--da-red-600); color: var(--da-bg); border-color: var(--da-red-600); }
+
+/* dc-folio ── page folio with red diamond divider */
+.dc-folio {
+  font-family: var(--da-font-mono); font-size: 11px;
+  letter-spacing: 0.16em; color: var(--da-ink-3);
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.dc-folio b { color: var(--da-ink-1); font-weight: 500; }
+.dc-folio i {
+  width: 5px; height: 5px; background: var(--da-red-600);
+  transform: rotate(45deg); display: inline-block;
+}
+
+/* dc-regmark ── 4-corner registration cross marks (printer-style) */
+.dc-regmark {
+  position: absolute; width: 14px; height: 14px; pointer-events: none;
+}
+.dc-regmark::before, .dc-regmark::after {
+  content: ""; position: absolute; background: var(--da-ink-3);
+}
+.dc-regmark::before { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
+.dc-regmark::after  { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
+.dc-regmark.tl { top: 14px; left: 14px; }
+.dc-regmark.tr { top: 14px; right: 14px; }
+.dc-regmark.bl { bottom: 14px; left: 14px; }
+.dc-regmark.br { bottom: 14px; right: 14px; }
+.dc-regmark.red::before, .dc-regmark.red::after { background: var(--da-red-600); }
+
+/* dc-edge-ruler ── tiny tick ruler running along the edge */
+.dc-edge-ruler {
+  height: 12px; position: relative; overflow: hidden;
+  background:
+    repeating-linear-gradient(to right, var(--da-ink-3) 0 1px, transparent 1px 16px) 0 100%/100% 4px no-repeat,
+    repeating-linear-gradient(to right, var(--da-ink-3) 0 1px, transparent 1px 80px) 0 100%/100% 8px no-repeat;
+}
+.dc-edge-ruler.red {
+  background:
+    repeating-linear-gradient(to right, var(--da-red-600) 0 1px, transparent 1px 16px) 0 100%/100% 4px no-repeat,
+    repeating-linear-gradient(to right, var(--da-red-600) 0 1px, transparent 1px 80px) 0 100%/100% 8px no-repeat;
+}
+
+/* dc-corner-cut ── inset clipped corner block, top-right */
+.dc-corner-cut {
+  position: relative; background: var(--da-paper);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+/* =============================================================
+   FAMILY · TYPOGRAPHY
+   ============================================================= */
+
+/* dc-kicker ── strongly tracked uppercase eyebrow (bigger than .ov) */
+.dc-kicker {
+  font-family: var(--da-font-mono); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--da-red-600);
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.dc-kicker::before {
+  content: ""; width: 28px; height: 1.5px; background: var(--da-red-600);
+}
+
+/* dc-dropcap ── editorial drop-capital that floats first letter */
+.dc-dropcap::first-letter {
+  font-family: var(--da-font-serif); font-weight: 900;
+  font-size: 5.6em; float: left; line-height: 0.85;
+  margin: 6px 12px 0 0; color: var(--da-red-600);
+  letter-spacing: -0.04em;
+}
+
+/* dc-pull ── pull-quote with hanging serif quote glyph */
+.dc-pull {
+  position: relative;
+  font-family: var(--da-font-serif); font-weight: 700;
+  font-size: 28px; line-height: 1.32; letter-spacing: -0.01em;
+  color: var(--da-ink); padding-left: 38px;
+}
+.dc-pull::before {
+  content: "“"; position: absolute; left: 0; top: -10px;
+  font-size: 64px; line-height: 1; color: var(--da-red-600);
+  font-family: var(--da-font-serif); font-weight: 900;
+}
+.dc-pull cite {
+  display: block; margin-top: 16px; font-style: normal;
+  font-family: var(--da-font-mono); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--da-ink-3); padding-left: 0;
+}
+.dc-pull cite::before {
+  content: ""; display: inline-block; width: 24px; height: 1px;
+  background: var(--da-ink-3); vertical-align: middle; margin-right: 10px;
+}
+
+/* dc-caption ── image / figure caption with rule on top */
+.dc-caption {
+  border-top: 1px solid var(--da-ink-1); padding-top: 8px;
+  display: flex; justify-content: space-between; gap: 16px;
+  font-family: var(--da-font-mono); font-size: 10px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--da-ink-3);
+}
+.dc-caption .lbl { color: var(--da-ink-1); font-weight: 500; }
+
+/* dc-marginalia ── side-note, vertical, tracked */
+.dc-marginalia {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-family: var(--da-font-mono); font-size: 10px;
+  letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--da-ink-3);
+}
+
+/* dc-footnote ── superscripted ref + tiny body */
+.dc-footnote {
+  font-family: var(--da-font-mono); font-size: 10px; line-height: 1.5;
+  color: var(--da-ink-3); padding-left: 14px; position: relative;
+}
+.dc-footnote::before {
+  content: attr(data-n); position: absolute; left: 0; top: 0;
+  color: var(--da-red-600); font-weight: 500;
+}
+
+/* =============================================================
+   FAMILY · DATA DISPLAY
+   ============================================================= */
+
+/* dc-stat ── stat block (sm/md/lg) with red value + sub-label */
+.dc-stat { display: flex; flex-direction: column; gap: 6px; }
+.dc-stat .v {
+  font-family: var(--da-font-serif); font-weight: 900;
+  color: var(--da-red-600); line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.dc-stat .v .u { font-size: 0.4em; color: var(--da-ink-3); margin-left: 3px; letter-spacing: 0; }
+.dc-stat.sm .v { font-size: 36px; }
+.dc-stat.md .v { font-size: 56px; }
+.dc-stat.lg .v { font-size: 88px; }
+.dc-stat.xl .v { font-size: 144px; }
+.dc-stat .k {
+  font-family: var(--da-font-mono); font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--da-ink-3);
+}
+.dc-stat .lbl {
+  font-family: var(--da-font-han); font-size: 13px; line-height: 1.4;
+  color: var(--da-ink-2); padding-top: 8px; border-top: 1px solid var(--da-line);
+}
+
+/* dc-kpi-pill ── small inline pill: label + value + delta */
+.dc-kpi-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 12px; border: 1px solid var(--da-line-2);
+  font-family: var(--da-font-mono); font-size: 11px;
+  background: var(--da-paper);
+}
+.dc-kpi-pill .k { color: var(--da-ink-3); letter-spacing: 0.14em; text-transform: uppercase; }
+.dc-kpi-pill .v { color: var(--da-ink-1); font-weight: 500; }
+.dc-kpi-pill .d { color: var(--da-red-600); }
+.dc-kpi-pill .d.up::before  { content: "▲ "; }
+.dc-kpi-pill .d.dn::before  { content: "▼ "; }
+.dc-kpi-pill .d.flat::before{ content: "─ "; }
+
+/* dc-delta ── inline change indicator, mono */
+.dc-delta {
+  font-family: var(--da-font-mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--da-red-600);
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.dc-delta.up::before { content: "↗"; }
+.dc-delta.dn::before { content: "↘"; color: var(--da-ink-2); }
+.dc-delta.flat::before{ content: "→"; color: var(--da-ink-3); }
+.dc-delta.muted { color: var(--da-ink-2); }
+
+/* dc-spark ── tiny inline sparkline (svg slot) */
+.dc-spark { display: inline-block; vertical-align: middle; height: 18px; }
+.dc-spark svg { display: block; height: 18px; width: 64px; }
+.dc-spark.lg svg { height: 28px; width: 120px; }
+
+/* dc-ratio ── horizontal ratio bar (red fill on cream track) */
+.dc-ratio {
+  height: 6px; background: var(--da-bg-3); position: relative; overflow: hidden;
+}
+.dc-ratio > i { display:block; height: 100%; background: var(--da-red-600); }
+.dc-ratio.thick { height: 10px; }
+.dc-ratio.thin  { height: 3px; }
+.dc-ratio.split > i + i { background: var(--da-ink-1); }
+.dc-ratio.tick {
+  background:
+    repeating-linear-gradient(to right, var(--da-ink-4) 0 1px, transparent 1px 10%),
+    var(--da-bg-3);
+}
+
+/* dc-meter ── threshold meter with marker */
+.dc-meter { position: relative; height: 24px; }
+.dc-meter .track {
+  position: absolute; left: 0; right: 0; top: 50%; height: 3px;
+  background: var(--da-line); transform: translateY(-50%);
+}
+.dc-meter .fill {
+  position: absolute; left: 0; top: 50%; height: 3px;
+  background: var(--da-red-600); transform: translateY(-50%);
+}
+.dc-meter .marker {
+  position: absolute; top: 0; bottom: 0; width: 2px;
+  background: var(--da-ink); border-left: 2px solid var(--da-bg);
+}
+.dc-meter .marker::after {
+  content: attr(data-v); position: absolute; top: -16px; left: 50%;
+  transform: translateX(-50%); font-family: var(--da-font-mono);
+  font-size: 9px; color: var(--da-ink-1); letter-spacing: 0.06em;
+}
+.dc-meter .threshold {
+  position: absolute; top: -3px; bottom: -3px; width: 1px;
+  background: var(--da-red-600); opacity: 0.5;
+}
+
+/* dc-gauge ── arc gauge built with conic-gradient (no SVG) */
+.dc-gauge {
+  width: 96px; height: 96px; border-radius: 50%; position: relative;
+  background:
+    conic-gradient(var(--da-red-600) 0 var(--p, 64%), var(--da-bg-3) 0);
+  -webkit-mask: radial-gradient(circle at center, transparent 60%, #000 61%);
+          mask: radial-gradient(circle at center, transparent 60%, #000 61%);
+}
+.dc-gauge.lg { width: 144px; height: 144px; }
+.dc-gauge-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.dc-gauge-wrap .lab {
+  position: absolute; inset: 0; display:flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.dc-gauge-wrap .lab .v {
+  font-family: var(--da-font-serif); font-weight: 900; font-size: 28px;
+  color: var(--da-ink); line-height: 1;
+}
+.dc-gauge-wrap .lab .k {
+  font-family: var(--da-font-mono); font-size: 9px;
+  letter-spacing: 0.18em; color: var(--da-ink-3);
+  text-transform: uppercase; margin-top: 2px;
+}
+
+/* dc-progress-rule ── horizontal step progress (4 ticks) */
+.dc-progress-rule {
+  display: flex; align-items: center; height: 14px; position: relative;
+}
+.dc-progress-rule::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  height: 1px; background: var(--da-line); transform: translateY(-50%);
+}
+.dc-progress-rule i {
+  position: relative; z-index: 1; flex: 1; height: 14px; display: flex;
+  align-items: center; justify-content: center;
+}
+.dc-progress-rule i::after {
+  content: ""; width: 9px; height: 9px; background: var(--da-bg);
+  border: 1.5px solid var(--da-ink-4); border-radius: 50%;
+}
+.dc-progress-rule i.done::after { background: var(--da-red-600); border-color: var(--da-red-600); }
+.dc-progress-rule i.now::after  { background: var(--da-bg); border-color: var(--da-red-600); }
+
+/* dc-bars ── micro vertical bar series (svg-free, divs) */
+.dc-bars { display: flex; align-items: flex-end; gap: 3px; height: 48px; }
+.dc-bars i { width: 6px; background: var(--da-ink-4); }
+.dc-bars i.hi { background: var(--da-red-600); }
+.dc-bars.lg { height: 80px; }
+.dc-bars.lg i { width: 8px; }
+
+/* dc-heatdots ── 7×7 dot heatmap (calendar-style) */
+.dc-heatdots {
+  display: grid; grid-template-columns: repeat(7, 8px);
+  gap: 3px; width: max-content;
+}
+.dc-heatdots i {
+  width: 8px; height: 8px; background: var(--da-bg-3); border-radius: 1px;
+}
+.dc-heatdots i[data-l="1"] { background: var(--da-red-100); }
+.dc-heatdots i[data-l="2"] { background: var(--da-red-300); }
+.dc-heatdots i[data-l="3"] { background: var(--da-red-500); }
+.dc-heatdots i[data-l="4"] { background: var(--da-red-700); }
+
+/* =============================================================
+   FAMILY · MOTIFS
+   ============================================================= */
+
+/* dc-rule ── horizontal rule with inline red diamond */
+.dc-rule {
+  position: relative; height: 1px; background: var(--da-line); margin: 16px 0;
+}
+.dc-rule::before {
+  content: ""; position: absolute; left: 0; top: -3px;
+  width: 7px; height: 7px; background: var(--da-red-600);
+  transform: rotate(45deg);
+}
+.dc-rule.center::before { left: 50%; transform: translateX(-50%) rotate(45deg); }
+.dc-rule.right::before  { left: auto; right: 0; }
+.dc-rule.thick { background: var(--da-line-strong); height: 2px; }
+.dc-rule.thick::before { top: -3px; }
+
+/* dc-vrule ── vertical rule with diamond cap */
+.dc-vrule {
+  width: 1px; background: var(--da-line); position: relative; min-height: 60px;
+}
+.dc-vrule::before {
+  content: ""; position: absolute; top: 0; left: -3px;
+  width: 7px; height: 7px; background: var(--da-red-600);
+  transform: rotate(45deg);
+}
+
+/* dc-tickrow ── horizontal tick scale (calibrated metric look) */
+.dc-tickrow {
+  display: flex; align-items: flex-end; height: 12px;
+  border-bottom: 1px solid var(--da-line-strong);
+  gap: 0;
+}
+.dc-tickrow > i {
+  flex: 1; height: 5px;
+  border-left: 1px solid var(--da-ink-3);
+}
+.dc-tickrow > i:nth-child(5n+1) { height: 9px; border-left-color: var(--da-ink-1); }
+.dc-tickrow > i:last-child { border-right: 1px solid var(--da-ink-3); }
+.dc-tickrow.red > i:nth-child(5n+1) { border-left-color: var(--da-red-600); }
+
+/* dc-leaf ── small ornament leaf (✦-style) for serif breaks */
+.dc-leaf {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--da-font-serif); font-size: 18px;
+  color: var(--da-red-600);
+}
+.dc-leaf::before, .dc-leaf::after {
+  content: ""; height: 1px; flex: 1; background: var(--da-line); min-width: 20px;
+}
+.dc-leaf .g { line-height: 1; }
+
+/* dc-cross ── red plus / cross-hair marker, decorative anchor */
+.dc-cross {
+  width: 16px; height: 16px; position: relative; display: inline-block;
+}
+.dc-cross::before, .dc-cross::after {
+  content: ""; position: absolute; background: var(--da-red-600);
+}
+.dc-cross::before { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
+.dc-cross::after  { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
+
+/* dc-bullet ── diamond list bullet item */
+.dc-bullet-list { list-style: none; margin: 0; padding: 0; }
+.dc-bullet-list li {
+  position: relative; padding-left: 22px;
+  font-family: var(--da-font-han); font-size: 14px; line-height: 1.55;
+  color: var(--da-ink-1); padding-bottom: 10px;
+}
+.dc-bullet-list li::before {
+  content: ""; position: absolute; left: 0; top: 9px;
+  width: 6px; height: 6px; background: var(--da-red-600);
+  transform: rotate(45deg);
+}
+.dc-bullet-list.dash li::before {
+  width: 12px; height: 1px; background: var(--da-ink-3);
+  top: 12px; transform: none;
+}
+
+/* dc-numlist ── numbered list with red mono digit */
+.dc-numlist { counter-reset: n; list-style: none; margin: 0; padding: 0; }
+.dc-numlist li {
+  counter-increment: n; padding-left: 34px; position: relative;
+  font-family: var(--da-font-han); font-size: 14px; line-height: 1.5;
+  color: var(--da-ink-1); padding-bottom: 12px;
+  border-bottom: 1px solid var(--da-line); margin-bottom: 12px;
+}
+.dc-numlist li:last-child { border-bottom: 0; margin-bottom: 0; }
+.dc-numlist li::before {
+  content: counter(n, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--da-font-mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.1em; color: var(--da-red-600);
+}
+
+/* =============================================================
+   FAMILY · EDITORIAL
+   ============================================================= */
+
+/* dc-byline ── author / role / date triplet */
+.dc-byline {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--da-font-mono); font-size: 11px;
+  color: var(--da-ink-3); letter-spacing: 0.06em;
+}
+.dc-byline .nm { color: var(--da-ink-1); font-weight: 500; }
+.dc-byline .role { color: var(--da-ink-2); }
+.dc-byline .sep {
+  width: 1px; height: 10px; background: var(--da-line-2); display: inline-block;
+}
+
+/* dc-redact ── black-bar redaction box */
+.dc-redact {
+  display: inline-block; vertical-align: baseline;
+  background: var(--da-ink); color: transparent;
+  padding: 0 6px; user-select: none;
+}
+.dc-redact.red { background: var(--da-red-600); }
+
+/* dc-side-stamp ── circular chop stamp (decorative seal) */
+.dc-side-stamp {
+  width: 64px; height: 64px; border: 2px solid var(--da-red-600);
+  border-radius: 50%; display: inline-flex; align-items: center;
+  justify-content: center; flex-direction: column; gap: 2px;
+  color: var(--da-red-600); font-family: var(--da-font-serif);
+  font-weight: 900; font-size: 18px; line-height: 1;
+  position: relative; transform: rotate(-6deg);
+}
+.dc-side-stamp::before {
+  content: ""; position: absolute; inset: 4px; border: 1px solid var(--da-red-600);
+  border-radius: 50%; opacity: 0.5;
+}
+.dc-side-stamp .sub {
+  font-family: var(--da-font-mono); font-size: 7px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+}
+.dc-side-stamp.lg { width: 96px; height: 96px; font-size: 28px; }
+.dc-side-stamp.lg .sub { font-size: 9px; }
+
+/* dc-chop ── square red chop (Chinese seal style) with character */
+.dc-chop {
+  width: 56px; height: 56px; background: var(--da-red-600);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--da-font-serif); font-weight: 900;
+  font-size: 32px; color: var(--da-bg);
+  position: relative;
+}
+.dc-chop::after {
+  content: ""; position: absolute; inset: 3px;
+  border: 1px solid rgba(255,255,255,0.45);
+}
+.dc-chop.lg { width: 88px; height: 88px; font-size: 52px; }
+
+/* dc-masthead ── newspaper-style headline block */
+.dc-masthead {
+  border-top: 3px solid var(--da-ink); border-bottom: 1px solid var(--da-ink-1);
+  padding: 8px 0; display: flex; align-items: baseline; gap: 14px;
+}
+.dc-masthead .nm {
+  font-family: var(--da-font-serif); font-weight: 900; font-size: 24px;
+  letter-spacing: -0.02em; color: var(--da-ink); line-height: 1;
+}
+.dc-masthead .nm em { color: var(--da-red-600); font-style: normal; }
+.dc-masthead .meta {
+  font-family: var(--da-font-mono); font-size: 9px;
+  letter-spacing: 0.18em; color: var(--da-ink-3); text-transform: uppercase;
+  margin-left: auto;
+}
+
+/* =============================================================
+   FAMILY · TAGS / BADGES
+   ============================================================= */
+
+/* dc-status ── colored status pill with leading dot */
+.dc-status {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 4px 10px; border: 1px solid var(--da-line-2);
+  font-family: var(--da-font-mono); font-size: 10px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--da-ink-1); background: var(--da-paper);
+}
+.dc-status::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--da-ink-3);
+}
+.dc-status.live::before     { background: var(--da-red-600); animation: dc-pulse 2s ease-in-out infinite; }
+.dc-status.ok::before       { background: #2D7A52; }
+.dc-status.warn::before     { background: var(--da-orange-600); }
+.dc-status.crit             { color: var(--da-red-600); border-color: var(--da-red-600); }
+.dc-status.crit::before     { background: var(--da-red-600); }
+.dc-status.ghost            { background: transparent; }
+@keyframes dc-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* dc-phase ── phase tag (e.g. PoC / GA / EOL) */
+.dc-phase {
+  display: inline-block; padding: 3px 8px;
+  font-family: var(--da-font-mono); font-size: 10px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--da-bg); background: var(--da-ink-1);
+}
+.dc-phase.poc  { background: var(--da-ink-2); }
+.dc-phase.beta { background: var(--da-orange-600); }
+.dc-phase.ga   { background: var(--da-red-600); }
+.dc-phase.eol  { background: transparent; color: var(--da-ink-3); border: 1px solid var(--da-line-2); }
+
+/* dc-version ── version tag with leading "v" mark */
+.dc-version {
+  font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-2);
+  display: inline-flex; align-items: center; gap: 4px;
+  padding-left: 10px; border-left: 1px solid var(--da-line);
+}
+.dc-version::before { content: "v"; color: var(--da-red-600); font-weight: 500; }
+
+/* dc-breadcrumb ── slide breadcrumb / path */
+.dc-breadcrumb {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--da-font-mono); font-size: 10px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--da-ink-3);
+}
+.dc-breadcrumb b { color: var(--da-ink-1); font-weight: 500; }
+.dc-breadcrumb i {
+  width: 4px; height: 4px; background: var(--da-ink-4);
+  transform: rotate(45deg); display: inline-block;
+}
+.dc-breadcrumb b.cur { color: var(--da-red-600); }
+
+/* dc-hot / dc-cold ── leading temperature dot */
+.dc-hot, .dc-cold {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--da-font-mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--da-ink-2);
+}
+.dc-hot::before  { content: ""; width: 8px; height: 8px; background: var(--da-red-600); }
+.dc-cold::before { content: ""; width: 8px; height: 8px; background: var(--da-ink-3); }
+
+/* =============================================================
+   FAMILY · CARDS
+   ============================================================= */
+
+/* dc-card ── neutral card surface with hairline border */
+.dc-card {
+  background: var(--da-paper); border: 1px solid var(--da-line);
+  padding: 24px; position: relative;
+}
+.dc-card.vellum { background: var(--da-vellum); }
+.dc-card.warm   { background: var(--da-bg-2); }
+.dc-card.framed { border-color: var(--da-ink-1); }
+.dc-card.red    { background: var(--da-red-050); border-color: var(--da-red-200); }
+.dc-card.dark   { background: var(--da-ink); color: var(--da-bg); border-color: var(--da-ink); }
+.dc-card.dark .dc-kicker { color: var(--da-orange-400); }
+.dc-card.dark .dc-kicker::before { background: var(--da-orange-400); }
+
+/* dc-card-tab ── card with red tab affixed top-left */
+.dc-card-tab { position: relative; padding-top: 32px; }
+.dc-card-tab::before {
+  content: attr(data-tab); position: absolute; top: 0; left: -1px;
+  background: var(--da-red-600); color: var(--da-bg);
+  font-family: var(--da-font-mono); font-size: 10px; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 4px 12px;
+}
+
+/* dc-card-numbered ── card with prominent serif number */
+.dc-card-numbered {
+  display: grid; grid-template-columns: 44px 1fr; gap: 14px;
+  align-items: start;
+}
+.dc-card-numbered .n {
+  font-family: var(--da-font-serif); font-weight: 900; font-size: 44px;
+  color: var(--da-red-600); line-height: 0.85; letter-spacing: -0.04em;
+}
+.dc-card-numbered h3 {
+  font-family: var(--da-font-serif); font-weight: 700; font-size: 19px;
+  color: var(--da-ink); margin: 0 0 6px;
+}
+.dc-card-numbered p {
+  font-family: var(--da-font-han); font-size: 12.5px; line-height: 1.5;
+  color: var(--da-ink-2); margin: 0;
+}
+
+/* =============================================================
+   FAMILY · QUOTE / NOTES
+   ============================================================= */
+
+/* dc-callout ── red left-border note block */
+.dc-callout {
+  border-left: 3px solid var(--da-red-600); padding: 10px 16px;
+  background: var(--da-paper); font-family: var(--da-font-han);
+  font-size: 13.5px; line-height: 1.55; color: var(--da-ink-1);
+}
+.dc-callout .lbl {
+  font-family: var(--da-font-mono); font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--da-red-600); display: block; margin-bottom: 4px;
+}
+
+/* =============================================================
+   FAMILY · BRAND
+   ============================================================= */
+
+/* dc-dragon-mini ── minimal dragon glyph using 龙 + brand dot */
+.dc-dragon-mini {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--da-font-serif); font-weight: 900;
+}
+.dc-dragon-mini .ch { color: var(--da-red-600); font-size: 22px; line-height: 1; }
+.dc-dragon-mini .nm {
+  font-family: var(--da-font-han); font-size: 12px; font-weight: 600;
+  color: var(--da-ink-1); letter-spacing: 0.04em;
+}
+
+/* dc-volissue ── VOL · ISSUE stamp for editorial spreads */
+.dc-volissue {
+  display: inline-flex; align-items: stretch; font-family: var(--da-font-mono);
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  border: 1px solid var(--da-ink-1);
+}
+.dc-volissue > * { padding: 4px 10px; display: inline-flex; align-items: center; }
+.dc-volissue > .a { background: var(--da-ink); color: var(--da-bg); }
+.dc-volissue > .b { color: var(--da-ink-1); }
+.dc-volissue > .c { background: var(--da-red-600); color: var(--da-bg); }
+
+/* =============================================================
+   FAMILY · LAYOUT PRIMITIVES
+   ============================================================= */
+
+/* dc-divide ── inline section divider with serif label */
+.dc-divide {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--da-font-serif); font-weight: 700; font-size: 16px;
+  color: var(--da-ink); letter-spacing: 0.04em;
+}
+.dc-divide::before, .dc-divide::after {
+  content: ""; flex: 1; height: 1px; background: var(--da-line-strong);
+}
+
+/* dc-tabbar ── tabbed nav with active red underline */
+.dc-tabbar {
+  display: inline-flex; gap: 0; border-bottom: 1px solid var(--da-line);
+}
+.dc-tabbar > a {
+  padding: 8px 18px; font-family: var(--da-font-mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--da-ink-3);
+  text-decoration: none; border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.dc-tabbar > a.cur { color: var(--da-red-600); border-bottom-color: var(--da-red-600); }
+
+/* dc-pillrow ── filter row of tap pills */
+.dc-pillrow { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.dc-pillrow > a {
+  font-family: var(--da-font-mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--da-ink-2); border: 1px solid var(--da-line-2);
+  padding: 5px 11px; text-decoration: none; background: var(--da-paper);
+}
+.dc-pillrow > a.cur { border-color: var(--da-red-600); color: var(--da-red-600); }
+
+/* dc-key-value ── definition row, key | value */
+.dc-kv { display: grid; grid-template-columns: 100px 1fr; gap: 10px 16px; align-items: baseline; }
+.dc-kv dt {
+  font-family: var(--da-font-mono); font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--da-ink-3);
+}
+.dc-kv dd {
+  font-family: var(--da-font-han); font-size: 14px; color: var(--da-ink-1);
+  margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--da-line);
+}
+
+/* dc-grid-bg ── pure background grid utilities reused on slides */
+.dc-bg-grid { background: var(--da-grid); }
+.dc-bg-grid-warm { background: var(--da-grid-warm); }
+.dc-bg-grid-fine { background: var(--da-grid-fine); }
+.dc-bg-dot { background: var(--da-dot-grid); }
+.dc-bg-hatch::before {
+  content: ""; position: absolute; inset: 0; background: var(--da-hatch);
+  pointer-events: none; opacity: 0.5;
+}
+
+/* dc-vellum-card ── creamy panel for prominent facts */
+.dc-vellum-card {
+  background: var(--da-vellum); border: 1px solid var(--da-line-2);
+  padding: 28px; position: relative; box-shadow: var(--da-shadow-1);
+}

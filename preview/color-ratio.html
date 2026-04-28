@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Color · Ratio</title><link rel="stylesheet" href="_base.css"><style>
+.bar { display:flex; height: 64px; margin: 8px 0 14px; border: 1px solid var(--da-line); }
+.bar > div { display:flex; align-items: center; justify-content: center; font-family: var(--da-font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.1em; }
+.bar .a { background: var(--da-bg); flex: 70; color: var(--da-ink-3); border-right: 1px solid var(--da-line); }
+.bar .b { background: var(--da-red-600); flex: 20; color: #FAF7F2; }
+.bar .c { background: linear-gradient(90deg, #E94E1B, #F39200); flex: 5; color: #FAF7F2; }
+.bar .d { background: var(--da-ink-1); flex: 5; color: var(--da-bg); }
+.legend { display:grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-top: 4px; }
+.lg { padding: 10px 12px; background: var(--da-paper); border: 1px solid var(--da-line); }
+.lg .pct { font-family: var(--da-font-serif); font-weight: 900; font-size: 28px; line-height:1; color: var(--da-ink); letter-spacing: -0.02em; }
+.lg .pct .u { font-size: 14px; color: var(--da-ink-3); margin-left: 1px; font-weight: 500; }
+.lg .nm { font-family: var(--da-font-han); font-size: 11.5px; color: var(--da-ink-1); margin-top: 6px; font-weight:500; }
+.lg .role { font-family: var(--da-font-mono); font-size: 9px; color: var(--da-ink-3); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+.lg .dot { width: 10px; height: 10px; display:inline-block; margin-right: 6px; vertical-align: 1px; }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left"><span class="eyebrow">RATIO · 70 / 20 / 5 / 5</span></div>
+  <span class="coord">SURFACE DISCIPLINE</span>
+</div>
+<div class="bar">
+  <div class="a">70%</div>
+  <div class="b">20%</div>
+  <div class="c">5</div>
+  <div class="d">5</div>
+</div>
+<div class="legend">
+  <div class="lg"><div class="pct">70<span class="u">%</span></div><div class="nm"><span class="dot" style="background:#FAF7F2;border:1px solid #E4DED3"></span>暖白</div><div class="role">paper · breathe</div></div>
+  <div class="lg"><div class="pct">20<span class="u">%</span></div><div class="nm"><span class="dot" style="background:#A8201A"></span>烛龙红</div><div class="role">titles · accent</div></div>
+  <div class="lg"><div class="pct">5<span class="u">%</span></div><div class="nm"><span class="dot" style="background:linear-gradient(135deg,#E94E1B,#F39200)"></span>火焰橙</div><div class="role">motion only</div></div>
+  <div class="lg"><div class="pct">5<span class="u">%</span></div><div class="nm"><span class="dot" style="background:#2B2B2B"></span>墨</div><div class="role">body text</div></div>
+</div>
+<div class="foot"><span>RED + ORANGE ≤ 25% TOTAL</span><span>NEVER FILL · NEVER WALL</span></div>
+</div></body></html>

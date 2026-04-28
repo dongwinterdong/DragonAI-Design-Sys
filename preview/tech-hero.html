@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Tech · Hero</title><link rel="stylesheet" href="_base.css"><script src="https://unpkg.com/lucide@latest"></script><style>
+.frame {
+  width: 700px; height: 380px;
+  position: relative; overflow: hidden;
+  background: var(--da-bg);
+  background-image:
+    linear-gradient(to right,  rgba(43,43,43,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43,43,43,0.05) 1px, transparent 1px),
+    radial-gradient(700px 380px at 95% -10%, rgba(168,32,26,0.10), transparent 55%);
+  background-size: 28px 28px, 28px 28px, auto;
+  border: 1px solid var(--da-line);
+  padding: 36px 40px;
+  box-sizing: border-box;
+  color: var(--da-ink-1);
+}
+.brackets i { position:absolute; width:18px; height:18px; border: 1.5px solid var(--da-red-600); }
+.brackets i.tl { top:18px; left:18px; border-right:0; border-bottom:0; }
+.brackets i.tr { top:18px; right:18px; border-left:0; border-bottom:0; }
+.brackets i.bl { bottom:18px; left:18px; border-right:0; border-top:0; }
+.brackets i.br { bottom:18px; right:18px; border-left:0; border-top:0; }
+.coord-tl { position: absolute; top: 22px; left: 50px; font-family: var(--da-font-mono); font-size: 9.5px; letter-spacing:.18em; color: var(--da-ink-3); text-transform:uppercase; }
+.coord-tr { position: absolute; top: 22px; right: 50px; font-family: var(--da-font-mono); font-size: 9.5px; letter-spacing:.18em; color: var(--da-ink-3); text-transform:uppercase; }
+.tag { font-family: var(--da-font-mono); font-size: 10px; letter-spacing:.22em; color: var(--da-red-600); text-transform: uppercase; display:inline-flex; align-items:center; gap:8px; font-weight:500; }
+.tag::before { content:""; width:6px; height:6px; background: var(--da-red-600); transform: rotate(45deg); }
+h1 { font-family: var(--da-font-serif); font-weight: 900; font-size: 56px; line-height: 0.98; letter-spacing: -0.03em; color: var(--da-ink); margin: 50px 0 14px; max-width: 12ch; }
+h1 .accent { color: var(--da-red-600); }
+.sub { font-family: var(--da-font-han); font-size: 14px; color: var(--da-ink-2); max-width: 36ch; line-height: 1.55; }
+.dragon { position: absolute; right: -50px; top: 8px; width: 360px; opacity: 0.92; transform: rotate(-3deg); pointer-events: none; }
+.metrics { position:absolute; right: 50px; bottom: 90px; display: grid; grid-template-columns: repeat(3, auto); gap: 28px; z-index:2; text-align:right; }
+.m .k { font-family: var(--da-font-mono); font-size: 9px; letter-spacing:.18em; color: var(--da-ink-3); text-transform: uppercase; }
+.m .v { font-family: var(--da-font-mono); font-weight:500; font-size: 22px; color: var(--da-red-600); margin-top:4px; line-height:1; letter-spacing: -0.02em; }
+.m .v .u { color: var(--da-ink-3); font-size: 14px; margin-left:2px; }
+.timeline { position:absolute; left: 50px; right: 50px; bottom: 56px; height: 1px; background: var(--da-line); }
+.timeline i { position:absolute; top: -3px; width: 1px; height: 7px; background: var(--da-ink-4); }
+.timeline i.r { background: var(--da-red-600); height: 9px; top: -4px; }
+.timeline span { position: absolute; top: 10px; font-family: var(--da-font-mono); font-size: 8.5px; color: var(--da-ink-3); letter-spacing: 0.08em; transform: translateX(-50%); }
+.cta { position: absolute; left: 50px; bottom: 22px; display:inline-flex; align-items:center; gap:10px; font-family: var(--da-font-han); font-size: 13px; font-weight:500; padding: 11px 20px; background: var(--da-red-600); color: #FAF7F2; z-index:3; box-shadow: 0 8px 22px -10px rgba(168,32,26,0.5); }
+.cta i { width:14px; height:14px; stroke-width:2; }
+.spec { position: absolute; right: 50px; bottom: 26px; font-family: var(--da-font-mono); font-size: 9px; letter-spacing: 0.16em; color: var(--da-ink-3); text-transform: uppercase; }
+</style></head><body><div class="card" style="padding:0; background:transparent; border:0;">
+<div class="frame">
+  <img class="dragon" src="../assets/logo-dragonai-full-cutout.png" alt=""/>
+  <div class="brackets"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+  <span class="coord-tl">SYS · 02 / RUNTIME</span>
+  <span class="coord-tr">1280 × 0720 · Q2.2026</span>
+  <span class="tag" style="position:relative; z-index:2;">VERTICAL AGENT · PLATFORM</span>
+  <h1>东方力量,<br/><span class="accent">现代</span>智能</h1>
+  <div class="sub">Six agents online across manufacturing, energy &amp; finance — running on private compute, with full audit trail.</div>
+  <div class="metrics">
+    <div class="m"><div class="k">CALLS / 24H</div><div class="v">92.4<span class="u">K</span></div></div>
+    <div class="m"><div class="k">P95</div><div class="v">412<span class="u">MS</span></div></div>
+    <div class="m"><div class="k">UPTIME</div><div class="v">99.97<span class="u">%</span></div></div>
+  </div>
+  <div class="timeline">
+    <i style="left:0%"></i><span style="left:0%">00:00</span>
+    <i style="left:25%"></i><i class="r" style="left:50%"></i><span style="left:50%">12:00</span>
+    <i style="left:75%"></i><i style="left:100%"></i><span style="left:100%">24:00</span>
+  </div>
+  <div class="cta">REQUEST ACCESS <i data-lucide="arrow-right"></i></div>
+  <span class="spec">REV 2.4 · CN / EN</span>
+</div>
+<script>lucide.createIcons();</script>
+</div></body></html>

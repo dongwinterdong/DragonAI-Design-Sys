@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Tech · Data Tile</title><link rel="stylesheet" href="_base.css"><style>
+.grid { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { background: var(--da-paper); padding: 18px 20px 16px; position: relative; overflow: hidden; border: 1px solid var(--da-line); }
+.tile .lbl { font-family: var(--da-font-mono); font-size: 9px; letter-spacing: 0.2em; color: var(--da-ink-3); text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+.tile .lbl .l { display:inline-flex; align-items:center; gap: 6px; }
+.tile .lbl .l::before { content:""; width: 5px; height: 5px; background: var(--da-red-600); transform: rotate(45deg); }
+.tile .lbl .r { color: var(--da-ink-3); }
+.tile .v { font-family: var(--da-font-mono); font-weight: 500; font-size: 38px; color: var(--da-red-600); margin-top: 12px; line-height:1; letter-spacing: -0.025em; }
+.tile .v .u { font-size: 16px; color: var(--da-ink-3); margin-left: 4px; }
+.tile .delta { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-1); margin-top: 6px; letter-spacing: 0.06em; display:inline-flex; align-items:center; gap: 5px; }
+.tile .delta.down { color: var(--da-ink-1); }
+.tile .delta .tri { display:inline-block; width: 0; height: 0; border-style: solid; }
+.tile .delta.up .tri { border-width: 0 4px 6px 4px; border-color: transparent transparent var(--da-ink-1) transparent; }
+.tile .delta.down .tri { border-width: 6px 4px 0 4px; border-color: var(--da-ink-1) transparent transparent transparent; }
+.tile .delta .vs { color: var(--da-ink-3); margin-left: 4px; }
+.tile .spark { margin-top: 12px; height: 38px; width: 100%; }
+.tile .corner { position:absolute; top:0; right:0; border-style:solid; border-width:0 12px 12px 0; border-color: transparent var(--da-red-600) transparent transparent; }
+.tile.dom { background: var(--da-red-600); border-color: var(--da-red-600); color: #FAF7F2; }
+.tile.dom .lbl { color: rgba(250,247,242,0.7); }
+.tile.dom .v { color: var(--da-orange-400); }
+.tile.dom .delta { color: rgba(250,247,242,0.85); }
+.tile.dom .delta .tri { border-color: transparent transparent var(--da-orange-400) transparent; }
+.tile.dom .corner { border-color: transparent var(--da-orange-500) transparent transparent; }
+.tile .meta-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--da-line); }
+.tile.dom .meta-grid { border-top-color: rgba(250,247,242,0.14); }
+.mg .k { font-family: var(--da-font-mono); font-size: 8.5px; color: var(--da-ink-3); letter-spacing: 0.14em; text-transform: uppercase; }
+.mg .v2 { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-1); margin-top: 2px; font-weight: 500; }
+.tile.dom .mg .k { color: rgba(250,247,242,0.5); }
+.tile.dom .mg .v2 { color: #FAF7F2; }
+.bars { display:flex; gap: 2px; margin-top: 12px; align-items: end; height: 38px; }
+.bars b { display:block; flex: 1; background: var(--da-red-200); }
+.bars b.hot { background: var(--da-red-600); }
+.dial { position: relative; height: 38px; margin-top: 12px; display:flex; align-items:center; }
+.dial .bar { flex: 1; height: 6px; background: var(--da-bg-2); position: relative; }
+.dial .bar i { position:absolute; left: 0; top: 0; bottom: 0; background: var(--da-red-600); }
+.dial .pct { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-1); margin-left: 10px; font-weight: 500; }
+</style></head><body><div class="card">
+<div class="head">
+  <div class="left"><span class="eyebrow">DATA TILES · 数据卡</span></div>
+  <span class="coord">4 PATTERNS · LIGHT + INK</span>
+</div>
+<div class="grid">
+  <div class="tile"><div class="corner"></div>
+    <div class="lbl"><span class="l">CALLS / 24H</span><span class="r">L3 · MES</span></div>
+    <div class="v">12,481</div>
+    <div class="delta up"><span class="tri"></span>+8.4%<span class="vs">vs YESTERDAY</span></div>
+    <svg class="spark" viewBox="0 0 200 38" preserveAspectRatio="none">
+      <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#A8201A"/><stop offset="1" stop-color="#A8201A" stop-opacity="0"/></linearGradient></defs>
+      <polyline points="0,28 20,24 40,26 60,18 80,20 100,12 120,16 140,8 160,10 180,4 200,6 200,38 0,38" fill="url(#g1)" opacity="0.22"/>
+      <polyline points="0,28 20,24 40,26 60,18 80,20 100,12 120,16 140,8 160,10 180,4 200,6" fill="none" stroke="#A8201A" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="tile">
+    <div class="lbl"><span class="l">P95 LATENCY</span><span class="r">SCHEDULE · v3</span></div>
+    <div class="v" style="color: var(--da-ink-1)">340<span class="u">MS</span></div>
+    <div class="delta down"><span class="tri"></span>−12 ms<span class="vs">WITHIN SLA</span></div>
+    <svg class="spark" viewBox="0 0 200 38" preserveAspectRatio="none">
+      <line x1="0" y1="14" x2="200" y2="14" stroke="#E4DED3" stroke-dasharray="2 4" stroke-width="1"/>
+      <text x="194" y="11" font-family="JetBrains Mono" font-size="6" fill="#8A8580" text-anchor="end">SLA 500</text>
+      <polyline points="0,22 20,18 40,24 60,16 80,20 100,12 120,18 140,14 160,16 180,10 200,12" fill="none" stroke="#2B2B2B" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="tile dom"><div class="corner"></div>
+    <div class="lbl"><span class="l">REVENUE · CN</span><span class="r">FIN · L1</span></div>
+    <div class="v">¥ 2.84<span class="u">M</span></div>
+    <div class="delta up"><span class="tri"></span>+22.6%<span class="vs">vs Q1</span></div>
+    <div class="bars">
+      <b style="height:30%"></b><b style="height:42%"></b><b style="height:38%"></b>
+      <b style="height:55%"></b><b style="height:48%"></b><b style="height:62%"></b>
+      <b style="height:70%"></b><b class="hot" style="height:88%"></b>
+    </div>
+    <div class="meta-grid">
+      <div class="mg"><div class="k">PEAK</div><div class="v2">14:30</div></div>
+      <div class="mg"><div class="k">RUN ID</div><div class="v2">8a3f · 9421</div></div>
+    </div>
+  </div>
+  <div class="tile">
+    <div class="lbl"><span class="l">UPTIME</span><span class="r">CLUSTER · 02</span></div>
+    <div class="v" style="color: var(--da-ink-1)">99.97<span class="u">%</span></div>
+    <div class="delta up"><span class="tri"></span>+0.04 pp<span class="vs">30 D</span></div>
+    <div class="dial"><div class="bar"><i style="width: 99.97%"></i></div><span class="pct">99.97</span></div>
+    <div class="meta-grid">
+      <div class="mg"><div class="k">INCIDENTS</div><div class="v2">0 · 30 D</div></div>
+      <div class="mg"><div class="k">SLO</div><div class="v2">99.90 %</div></div>
+    </div>
+  </div>
+</div>
+<div class="foot"><span>MONO NUMERALS · UNIT MUTED</span><span>RED FOR ACCENT · INK FOR REST</span></div>
+</div></body></html>
